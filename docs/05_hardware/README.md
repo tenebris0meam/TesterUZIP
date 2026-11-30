@@ -1,4 +1,15 @@
-﻿
+﻿\page hardware Аппаратное обеспечение
+
+## Содержание
+
+1. \subpage stm32  
+2. \subpage highvoltage_generator  
+3. \subpage ina239_device  
+4. \subpage voltage_feedback  
+5. \subpage current_feedback  
+6. \subpage commutation_circuit  
+7. \subpage display  
+
 ## Аппаратная часть
 
 | Узел | Компонент | Назначение |

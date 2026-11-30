@@ -1,1 +1,2 @@
-﻿
+﻿\page dependencies Зависимости сборки
+

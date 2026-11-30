@@ -74,7 +74,7 @@ PROJECT_ICON           =
 # entered, it will be relative to the location where Doxygen was started. If
 # left blank the current directory will be used.
 
-OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_DIRECTORY       = build/doxygen
 
 # If the CREATE_SUBDIRS tag is set to YES then Doxygen will create up to 4096
 # sub-directories (in 2 levels) under the output directory of each output format
@@ -1014,7 +1014,7 @@ WARN_LINE_FORMAT       = "at line $line of file $file"
 # specified the warning and error messages are written to standard output
 # (stdout).
 
-WARN_LOGFILE           = docs/doxygen/warnings.log
+WARN_LOGFILE           = build/doxygen/warnings.log
 
 #---------------------------------------------------------------------------
 # Configuration options related to the input files
@@ -1026,7 +1026,14 @@ WARN_LOGFILE           = docs/doxygen/warnings.log
 # spaces. See also FILE_PATTERNS and EXTENSION_MAPPING
 # Note: If this tag is empty the current directory is searched.
 
-INPUT                  = code docs/doxygen
+INPUT                  = code \
+                         docs \
+                         config \
+                         tools/minify_json.py
+                         CMakeLists.txt \
+                         CMakePresets.json \
+                         arm-mome-eabi.cmake \
+                         STM32F103XB_FLASH.ld
 
 # This tag can be used to specify the character encoding of the source files
 # that Doxygen parses. Internally Doxygen uses the UTF-8 encoding. Doxygen uses
@@ -1066,7 +1073,7 @@ INPUT_FILE_ENCODING    =
 # provided as Doxygen C comment), *.py, *.pyw, *.f90, *.f95, *.f03, *.f08,
 # *.f18, *.f, *.for, *.vhd, *.vhdl, *.ucf, *.qsf and *.ice.
 
-FILE_PATTERNS          = *.c *.h *.dox
+FILE_PATTERNS          = *.c *.h *.dox *.md *.json *.py *.txt *.cmake 
 
 # The RECURSIVE tag can be used to specify whether or not subdirectories should
 # be searched for input files as well.
@@ -1088,7 +1095,10 @@ EXCLUDE                = code/lcd/Src/CGXYZLCD6x8.c \
                          code/core/Src/syscalls.c \
                          code/core/Inc/stm32f1xx_hal_conf.h \
                          code/core/Inc/stm32f1xx_it.h \
-                         code/core/Src/stm32f1xx_it.c
+                         code/core/Src/stm32f1xx_it.c \
+                         docs/doxygen \
+                         docs/markdown \
+                         docs/pdf
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded

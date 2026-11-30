@@ -1,4 +1,15 @@
-﻿
+﻿\page algorithms Алгоритмы
+
+## Содержание
+
+1. \subpage current_regulator  
+2. \subpage voltage_regulator  
+3. \subpage voltage_sweep  
+4. \subpage meas_proc  
+5. \subpage gdt_testing  
+6. \subpage tvs_var_testing  
+7. \subpage device_classification  
+
 ## Алгоритм проверки
 
 Для каждой пары выводов из конфигурации:

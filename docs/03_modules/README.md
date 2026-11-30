@@ -1,4 +1,19 @@
-﻿
+﻿\page modules Модули
+
+## Содержание
+
+1. \subpage buzzer  
+2. \subpage calc  
+3. \subpage commutator  
+4. \subpage configurator  
+5. \subpage core  
+6. \subpage generation  
+7. \subpage ina239_module  
+8. \subpage keyboard  
+9. \subpage lcd  
+10. \subpage proccessor  
+11. \subpage utils  
+
 ## Измерения и обратная связь
 
 - INA239 работает в режиме `CONT_SHUNT_BUS`. Таймер TIM3 каждые `(Tvbus + Tshunt) × AVG` мкс запускает обмен по DMA: кадр из 6 байт читает регистры `VBUS` (0x05) и `VSHUNT` (0x04).

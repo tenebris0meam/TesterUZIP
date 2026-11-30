@@ -1,4 +1,12 @@
-﻿
+﻿\page config Конфигурация
+
+## Содержание
+
+1. \subpage config_generator  
+2. \subpage config_format  
+3. \subpage flash_layout  
+4. \subpage json_schema  
+
 ## Конфигурация приборов
 
 Каталог приборов хранится в `config/new_config.json` и **не разбирается в рантайме**. При сборке `tools/minify_json.py` генерирует `build/config/config_data.c` с готовыми `const`-структурами, которые линкуются в секцию `.config` (регион `CONFIG`, 8 КБ Flash). Расход ОЗУ — ноль. Прошивка лишь проверяет сигнатуру и версию (`configurator_read_config()`).

@@ -1,4 +1,12 @@
-﻿
+﻿\page overview Краткий обзор
+
+## Содержание
+
+1. \subpage description  
+2. \subpage terminology  
+3. \subpage platform  
+4. \subpage soft_arch  
+
 ## Безопасность
 
 Это установка с высоким напряжением, порядок действий — не косметика:

@@ -1,4 +1,14 @@
-﻿
+﻿\page architecture Архитектура
+
+## Содержание
+
+1. \subpage startup  
+2. \subpage main_loop  
+3. \subpage interrupts  
+4. \subpage fsm  
+5. \subpage events_arch  
+6. \subpage module_deps  
+
 ## Архитектура прошивки
 
 Прошивка — главный цикл (`main.c`) плюс три прерывания, обслуживающие измерения. Операционной системы нет.

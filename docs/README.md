@@ -1,4 +1,18 @@
-﻿
+﻿\mainpage Тестер УЗИП  
+ 
+Прошивка настольного тестера устройств защиты от импульсных перенапряжений (УЗИП) на микроконтроллере **STM32F103C8T6**. Тестер подаёт на испытуемый прибор регулируемое высокое напряжение (до 550 В), измеряет напряжение и ток через прецизионный монитор **INA239** и выносит вердикт «исправно / неисправно» по каждой проверке. Результаты отображаются на графическом дисплее **MT-12864B** (контроллер NT75451).
+
+## Содержание
+
+1. \subpage overview  
+2. \subpage architecture 
+3. \subpage modules  
+4. \subpage algorithms 
+5. \subpage hardware 
+6. \subpage config  
+7. \subpage development  
+8. \subpage reference  
+
 ## Структура проекта
 
 Исходники разложены по модулям `code/<модуль>/{Inc,Src}`:
@@ -23,14 +37,3 @@
 - `*.ld` — скрипт линковщика (регион `CONFIG` под конфигурацию);
 - `firmware_stm32f103c8t6.ps1`, `erase_stm32f103c8t6.ps1`, `my_f103.cfg` — прошивка/стирание через OpenOCD + ST-Link;
 - `CMakeLists.txt`, `CMakePresets.json` — сборка.
-
-## Содержание
-
-1. [Краткий обзор](./01_overview/README.md)
-2. [Архитектура](./02_architecture/README.md)
-3. [Модули](./03_modules/README.md)
-4. [Алгоритмы](./04_algorithms/README.md)
-5. [Аппаратное обеспечение](./05_hardware/README.md)
-6. [Конфигурация](./06_configuration/README.md)
-7. [Разработка](./07_development/README.md)
-8. [Справка](./08_reference/README.md)

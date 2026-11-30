@@ -1,2 +1,2 @@
-﻿\page highvoltage_generator Высоковольтный генератор
+\page highvoltage_generator Высоковольтный генератор
 

@@ -1,2 +1,2 @@
-﻿\page generation Генерация
+\page generation Генерация
 

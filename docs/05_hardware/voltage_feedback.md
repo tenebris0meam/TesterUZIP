@@ -1,2 +1,2 @@
-﻿\page voltage_feedback Обратная связь по напряжению
+\page voltage_feedback Обратная связь по напряжению
 

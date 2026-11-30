@@ -1,2 +1,2 @@
-﻿\page display Дисплей MT-12684
+\page display Дисплей MT-12684
 

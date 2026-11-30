@@ -1,6 +1,4 @@
-﻿\page hardware Аппаратное обеспечение
-
-## Содержание
+\page hardware Аппаратное обеспечение
 
 1. \subpage stm32  
 2. \subpage highvoltage_generator  

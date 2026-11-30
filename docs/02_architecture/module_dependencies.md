@@ -1,2 +1,2 @@
-﻿\page module_deps Зависимости модулей
+\page module_deps Зависимости модулей
 

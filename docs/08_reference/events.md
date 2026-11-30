@@ -1,2 +1,2 @@
-﻿\page events_ref События
+\page events_ref События
 

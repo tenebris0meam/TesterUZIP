@@ -1,2 +1,2 @@
-﻿\page config_generator Генератор конфигурации
+\page config_generator Генератор конфигурации
 

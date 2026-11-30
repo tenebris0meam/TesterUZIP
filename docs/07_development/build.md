@@ -1,2 +1,2 @@
-﻿\page build Сборка
+\page build Сборка
 

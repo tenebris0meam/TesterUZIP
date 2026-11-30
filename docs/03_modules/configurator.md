@@ -1,2 +1,2 @@
-﻿\page configurator Конфигуратор
+\page configurator Конфигуратор
 

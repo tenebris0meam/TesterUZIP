@@ -1,2 +1,2 @@
-﻿\page json_schema JSON-schema конфигурации
+\page json_schema JSON-schema конфигурации
 

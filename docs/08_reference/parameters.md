@@ -1,2 +1,2 @@
-﻿\page parameters Параметры
+\page parameters Параметры
 

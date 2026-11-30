@@ -1,2 +1,2 @@
-﻿\page states Состояния
+\page states Состояния
 

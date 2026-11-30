@@ -1,2 +1,2 @@
-﻿\page voltage_sweep Развёртка по напряжению
+\page voltage_sweep Развёртка по напряжению
 

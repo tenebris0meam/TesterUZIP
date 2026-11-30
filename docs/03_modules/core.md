@@ -1,2 +1,2 @@
-﻿\page core Ядро
+\page core Ядро
 

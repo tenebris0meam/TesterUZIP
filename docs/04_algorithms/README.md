@@ -1,6 +1,4 @@
-﻿\page algorithms Алгоритмы
-
-## Содержание
+\page algorithms Алгоритмы
 
 1. \subpage current_regulator  
 2. \subpage voltage_regulator  

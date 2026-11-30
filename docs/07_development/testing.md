@@ -1,2 +1,2 @@
-﻿\page testing Тестирование
+\page testing Тестирование
 

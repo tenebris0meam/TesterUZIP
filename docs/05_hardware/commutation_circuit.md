@@ -1,2 +1,2 @@
-﻿\page commutation_circuit Цепи коммутации
+\page commutation_circuit Цепи коммутации
 

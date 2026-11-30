@@ -1,2 +1,2 @@
-﻿\page glossary Глоссарий
+\page glossary Глоссарий
 

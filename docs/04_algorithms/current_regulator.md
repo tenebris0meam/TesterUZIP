@@ -1,2 +1,2 @@
-﻿\page current_regulator Регулятор тока
+\page current_regulator Регулятор тока
 

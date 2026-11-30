@@ -1,2 +1,2 @@
-﻿\page utils Утилиты
+\page utils Утилиты
 

@@ -1,2 +1,2 @@
-﻿\page toolchain Тулчейн
+\page toolchain Тулчейн
 

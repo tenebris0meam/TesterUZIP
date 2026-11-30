@@ -1,6 +1,4 @@
-﻿\page development Разработка
-
-## Содержание
+\page development Разработка
 
 1. \subpage build  
 2. \subpage debugging  

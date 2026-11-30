@@ -1,2 +1,2 @@
-﻿\page proccessor Процессор
+\page proccessor Процессор
 

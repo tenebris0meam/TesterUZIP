@@ -1,2 +1,2 @@
-﻿\page error_codes Коды ошибок
+\page error_codes Коды ошибок
 

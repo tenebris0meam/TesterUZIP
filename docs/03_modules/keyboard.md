@@ -1,2 +1,2 @@
-﻿\page keyboard Клавиатура
+\page keyboard Клавиатура
 

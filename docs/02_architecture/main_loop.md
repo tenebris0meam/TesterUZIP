@@ -1,2 +1,2 @@
-﻿\page main_loop Главный цикл
+\page main_loop Главный цикл
 

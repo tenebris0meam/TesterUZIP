@@ -1,2 +1,2 @@
-﻿\page buzzer Звуковой сигнал
+\page buzzer Звуковой сигнал
 

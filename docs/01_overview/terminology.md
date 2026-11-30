@@ -1,2 +1,2 @@
-﻿\page terminology Терминология
+\page terminology Терминология
 

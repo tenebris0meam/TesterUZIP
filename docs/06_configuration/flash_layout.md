@@ -1,2 +1,2 @@
-﻿\page flash_layout Структура FLASH-памяти
+\page flash_layout Структура FLASH-памяти
 

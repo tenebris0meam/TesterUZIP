@@ -1,2 +1,2 @@
-﻿\page voltage_regulator Регулятор напряжения
+\page voltage_regulator Регулятор напряжения
 

@@ -1,6 +1,4 @@
-﻿\page modules Модули
-
-## Содержание
+\page modules Модули
 
 1. \subpage buzzer  
 2. \subpage calc  

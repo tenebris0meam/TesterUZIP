@@ -1,2 +1,2 @@
-﻿\page startup Инициализация
+\page startup Инициализация
 

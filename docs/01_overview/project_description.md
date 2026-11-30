@@ -1,4 +1,4 @@
-﻿\page description Описание
+\page description Описание
 
 ## Назначение
 

@@ -1,2 +1,2 @@
-﻿\page events_arch События
+\page events_arch События
 

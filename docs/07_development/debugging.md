@@ -1,2 +1,2 @@
-﻿\page debugging Отладка
+\page debugging Отладка
 

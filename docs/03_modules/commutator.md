@@ -1,2 +1,2 @@
-﻿\page commutator Коммутатор
+\page commutator Коммутатор
 

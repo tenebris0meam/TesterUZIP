@@ -1,6 +1,4 @@
-﻿\page config Конфигурация
-
-## Содержание
+\page config Конфигурация
 
 1. \subpage config_generator  
 2. \subpage config_format  

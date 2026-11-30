@@ -1,2 +1,2 @@
-﻿\page device_classification Классификация измерений
+\page device_classification Классификация измерений
 

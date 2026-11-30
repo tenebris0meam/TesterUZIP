@@ -1,2 +1,2 @@
-﻿\page config_format Формат конфигурации
+\page config_format Формат конфигурации
 

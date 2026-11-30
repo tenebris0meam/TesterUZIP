@@ -1,6 +1,4 @@
-﻿\page reference Справочник
-
-## Содержание
+\page reference Справочник
 
 1. \subpage glossary  
 2. \subpage parameters  

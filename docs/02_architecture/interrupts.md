@@ -1,2 +1,2 @@
-﻿\page interrupts Прерывания
+\page interrupts Прерывания
 

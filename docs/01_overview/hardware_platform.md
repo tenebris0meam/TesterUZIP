@@ -24,59 +24,110 @@
 
 ```mermaid
 flowchart TB
-    USB["USB Type-C<br/>VBUS 5 В"]
-    LDO["LDO<br/>3.3 В"]
-    FLY["Flyback 1:10:10<br/>60 кГц"]
-    DRV["Push-Pull драйвер<br/>+ MOSFET"]
-    MCU["STM32F103C8T6"]
-    HV["Высокое<br/>напряжение"]
-    ROUT["4 реле<br/>маршрутизации"]
-    PROBES["Щупы"]
-    MUXP["MUX+"]
-    MUXM["MUX−"]
-    RELAYS["16 реле линий<br/>+ 2 реле SHIELD"]
-    RJ45["Разъём RJ-45"]
-    DIV["Делитель<br/>напряжения"]
-    SHUNT["Шунт<br/>+ фильтр"]
-    INA["INA239"]
-    LCD["LCD 128×64"]
-    BTN["4 кнопки"]
+    subgraph MCUGND["Домен земли микроконтроллера"]
+        USB["USB Type-C<br/>VBUS"]
+        SEPIC["SEPIC<br/>5 В"]
+        LDO["LDO<br/>3.3 В"]
+        ISOPWR_L["Изолятор питания<br/>5 В -> 5 В<br/>PRI"]
+        FLY_L["Flyback 1:10:10<br/>60 кГц<br/>PRI"]
+        DRV["Push-Pull драйвер<br/>+ MOSFET"]
+        MCU["STM32F103C8T6"]
+        ROUT_L["4 реле<br/>маршрутизации<br/>PRI"]
+        MUXP["MUX+"]
+        MUXM["MUX−"]
+        RELAYS_L["16 реле линий<br/>+ 2 реле SHIELD<br/>PRI"]
+        ISOSPI_L["Изолятор цифровой<br/>PRI"]
+        LCD["LCD 128×64"]
+        BTN["4 кнопки"]
+    end
+    subgraph BARRIER[" "]
+        L1["Гальваническая изоляция"]
+        L2["Гальваническая изоляция"]
+        L3["Гальваническая изоляция"]
+        L4["Гальваническая изоляция"]
+        L5["Гальваническая изоляция"]
+    end
+    subgraph HVGND["Домен высоковольтной земли"]
+        ISOPWR_H["Изолятор питания<br/>5 В -> 5 В<br/>SEC"]
+        FLY_H["Flyback 1:10:10<br/>60 кГц<br/>SEC"]
+        HV["Высокое<br/>напряжение"]
+        ROUT_H["4 реле<br/>маршрутизации<br/>SEC"]
+        PROBES["Щупы"]
+        RELAYS_H["16 реле линий<br/>+ 2 реле SHIELD<br/>SEC"]
+        RJ45["Разъём RJ-45"]
+        DIV["Делитель<br/>напряжения"]
+        SHUNT["Шунт<br/>+ фильтр"]
+        INA["INA239"]
+        ISOSPI_H["Изолятор цифровой<br/>SEC"]
+        DUT["Устройство"]
+    end
+    
+    ISOPWR_L -.-> L1
+    L1 -.-> ISOPWR_H
 
-    USB --> LDO
-    USB --> FLY
+    FLY_L -.-> L2
+    L2 -.-> FLY_H
+
+    ROUT_L -.-> L3
+    L3 -.-> ROUT_H
+
+    RELAYS_L -.-> L4
+    L4 -.-> RELAYS_H
+
+    ISOSPI_L <-.-> L5
+    L5 <-.-> ISOSPI_H
+
+    USB --> SEPIC
+    SEPIC --> LDO
+    SEPIC --> FLY_L
+    SEPIC --> ISOPWR_L
     LDO --> MCU
-    LDO --> INA
+    ISOPWR_H --> INA
+    SEPIC --> ISOSPI_L
+    ISOPWR_H --> ISOSPI_H
     LDO --> LCD
-    LDO --> ROUT
+    LDO --> ROUT_L
     LDO --> MUXP
     LDO --> MUXM
-    LDO --> RELAYS
+    LDO --> RELAYS_L
 
     MCU -- "TIM1_CH1 PWM" --> DRV
-    DRV --> FLY
-    FLY --> HV
+    DRV --> FLY_L
+    FLY_H --> HV
 
-    HV --> ROUT
-    ROUT --> PROBES
-    ROUT --> RELAYS
-    MCU -- GPIO --> ROUT
+    HV --> ROUT_H
+    ROUT_H --> PROBES
+    ROUT_H --> RELAYS_H
+    MCU -- GPIO --> ROUT_L
     MCU -- GPIO --> MUXP
     MCU -- GPIO --> MUXM
 
-    MUXP --> RELAYS
-    MUXM --> RELAYS
-    MCU -- GPIO --> RELAYS
-    RELAYS --> RJ45
+    MUXP --> RELAYS_L
+    MUXM --> RELAYS_L
+    MCU -- GPIO --> RELAYS_L
+    RELAYS_H --> RJ45
+
+    PROBES --> DUT
+    RJ45 --> DUT
 
     HV --> DIV
-    DIV --> INA
-    RJ45 -. "обратный ток" .-> SHUNT
-    SHUNT --> INA
-    INA <-- SPI --> MCU
-    INA -- ALERT --> MCU
+    DIV -- Напряжение --> INA
+    DUT --> SHUNT
+    SHUNT -- Ток --> INA
+    INA <-- SPI --> ISOSPI_H
+    INA -- ALERT --> ISOSPI_H
+    ISOSPI_L <-- SPI --> MCU
+    ISOSPI_L -- ALERT --> MCU
 
     MCU -- SPI --> LCD
-    BTN --> MCU
+    BTN -- EXTI --> MCU
+    
+    classDef label fill:none,stroke:none,color:#ff6b6b,font-weight:bold
+    class L1,L2,L3,L4,L5 label
+
+    style BARRIER fill:none,stroke:none
+    style HVGND fill:none,stroke:#ff6b6b,stroke-width:2px,stroke-dasharray: 5 5
+    style MCUGND fill:none,stroke:#4dabf7,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Микроконтроллер

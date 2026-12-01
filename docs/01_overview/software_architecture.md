@@ -69,37 +69,31 @@
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Idle_Setting
+    HardReset --> Idle_Setting
 
     Idle_Setting --> Commutation : Enter на экране подтверждения теста
-    Commutation --> Generation : Линии выставлены, коммутация замкнута
-    Commutation --> MultiPoleWaitAlert : запуск проверки замыкания
+    Commutation --> Generation : RJ45/K1
+    Commutation --> MultiPoleWaitAlert : Щупы
+
+    MultiPoleWaitAlert --> MultiPoleCountdown : AlertActive (подтверждение готовности)
+    MultiPoleCountdown --> Generation : обратный отсчёт завершён
 
     Generation --> TestPassed : Ток в норме
     Generation --> TestFailed : Ток велик
-    Generation --> HardwareFail : AlertActive
 
     TestPassed --> Commutation : Проверки ещё остались
     TestPassed --> TestSequenceComplete : Проверок больше нет
 
     TestFailed --> Commutation : Проверки ещё остались
     TestFailed --> TestSequenceComplete : Проверок больше нет
-
     TestSequenceComplete --> Idle_Setting : Enter на экране завершения
-
-    MultiPoleWaitAlert --> MultiPoleCountdown : AlertActive (подтверждение готовности)
-    MultiPoleWaitAlert --> HardwareFail : ошибка инициализации INA239 / линии
-
-    MultiPoleCountdown --> Generation : обратный отсчёт завершён
-    MultiPoleCountdown --> HardwareFail : AlertActive
 
     HardwareFail --> Idle_Setting : оператор подтвердил, что увидел ошибку
 
-    note right of Generation
+    note right of HardwareFail
         Из любого состояния по AlertActive
         (аппаратная авария от ALERT INA239,
-        приходит из TIM1_BRK_IRQHandler)
-        уходим в HardwareFail.
+        приходит из TIM1_BRK_IRQHandler).
     end note
 ```
 
@@ -191,6 +185,7 @@ flowchart TB
             KEYB["keyboard.c"] ~~~
             BUZZ["buzzer.c"] 
         end
+        direction LR
         CALC["calc.c"] ~~~
         CONFIG["configurator.c"] ~~~
         COMMUT["commutator.c"]
@@ -211,7 +206,6 @@ flowchart TB
         CORE["core/<br/>CMSIS, LL, startup,<br/>stm32f1xx_it.c"]
     end
 
-    L2A ~~~ L2B
     L1 ~~~ L2 ~~~ L3 ~~~ L4
 ```
 

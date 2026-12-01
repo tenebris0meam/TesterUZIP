@@ -3002,7 +3002,7 @@ MERMAID_RENDER_MODE    = AUTO
 # The default value is:
 # https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs.
 
-MERMAID_JS_URL         = https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs
+MERMAID_JS_URL         = https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs
 
 # The MERMAIDFILE_DIRS tag can be used to specify one or more directories that
 # contain Mermaid files that are included in the documentation (see the

@@ -2,9 +2,8 @@
 
 0. \subpage quick_start
 1. \subpage description  
-2. \subpage terminology  
-3. \subpage platform  
-4. \subpage soft_arch  
+2. \subpage platform  
+3. \subpage soft_arch  
 
 ## Как использовать эту документацию
 

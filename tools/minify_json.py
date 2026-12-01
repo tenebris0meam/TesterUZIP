@@ -42,66 +42,106 @@ import sys
 
 # --- Границы, продублированные из прошивки -------------------------------- #
 
+## Максимальная длина имени, байт (params.h: MAX_NAME_SIZE).
 MAX_NAME_SIZE = 31          # params.h: MAX_NAME_SIZE
+## Максимальное напряжение теста, В (config_testerUZIP_schema.json).
 MAX_VOLTAGE = 550           # config_testerUZIP_schema.json
+## Максимальный ожидаемый ток, мА (hv_feedback.h: HV_SHUNT_MAX_CURRENT_nA).
 MAX_CURRENT_MA = 2          # code/Inc/hv_feedback.h: HV_SHUNT_MAX_CURRENT_nA = 2 000 000 нА = 2 мА
+## Наибольший номер вывода (ActiveLine_1..ActiveLine_9 в commutator.h).
 MAX_PIN = 8                 # ActiveLine_1..ActiveLine_9 в commutator.h
+## Наибольшее значение ConnectorID (K1 = 2).
 MAX_CONNECTOR_MASK = 2      # K1 = 2
+## Размер региона CONFIG во Flash, байт (STM32F103XB_FLASH.ld).
 CONFIG_REGION_SIZE = 8 * 1024   # секция CONFIG в STM32F103XB_FLASH.ld
+## Максимум проверок на прибор (разрядность маски результатов в model.h).
 MAX_SEQUENCES_PER_DEVICE = 32   # model.h: разрядность маски результатов
+## Число типов параметров теста (зафиксировано в params.h).
 TEST_PARAM_TYPES_COUNT = 3      # params.h: TEST_PARAM_TYPES_COUNT - число типов параметров теста (зафиксировано)
 
 # Значения CONFIG_MAGIC и CONFIG_VERSION берутся из макросов params.h прямо
 # в сгенерированном файле - дублировать их здесь незачем, разъехались бы.
 
 # --- Имена ключей для разбора JSON ---------------------------------------- #
+## Ключ каталога: число серий (необязательный счётчик).
 CATALOG_SERIES_AMOUNT = "SeriesAmount"
+## Ключ каталога: число групп (необязательный счётчик).
 CATALOG_GROUPS_AMOUNT = "GroupsAmount"
+## Ключ каталога: число приборов (необязательный счётчик).
 CATALOG_DEVICES_AMOUNT = "DevicesAmount"
+## Ключ каталога: число последовательностей (необязательный счётчик).
 CATALOG_SEQUENCES_AMOUNT = "SequencesAmount"
+## Ключ каталога: список имён приборов.
 CATALOG_DEVICES_NAMES = "DevicesNames"
+## Ключ каталога: список тестовых последовательностей.
 CATALOG_SEQUENCES = "Sequences"
+## Ключ последовательности: вывод, подключаемый к плюсу.
 CATALOG_SEQUENCES_INPUT_PIN = "InputPin"
+## Ключ последовательности: вывод, подключаемый к минусу.
 CATALOG_SEQUENCES_OUTPUT_PIN = "OutputPin"
 
+## Ключ каталога: параметры теста по типам компонентов.
 CATALOG_TEST_PARAMS = "TestParams"
+## Ключ параметра теста: нижняя граница напряжения, В.
 CATALOG_TEST_PARAMS_MINVOLTAGE = "MinVoltage"
+## Ключ параметра теста: верхняя граница напряжения, В.
 CATALOG_TEST_PARAMS_MAXVOLTAGE = "MaxVoltage"
+## Ключ каталога: счётчики параметров по типам (необязательный).
 CATALOG_TEST_PARAMS_COUNTS = "TestParamsCounts"   # массив чисел, по одному на тип
 
+## Ключ каталога: список серий с диапазонами групп.
 CATALOG_SERIES = "Series"
+## Ключ серии: имя.
 CATALOG_SERIA_NAME = "SeriaName"
+## Ключ серии: индекс первой группы.
 CATALOG_SERIES_GROUP_BEGIN = "GroupBeginID"
+## Ключ серии: число групп.
 CATALOG_SERIES_GROUP_COUNT = "GroupCount"
 
+## Ключ каталога: список групп с диапазонами приборов.
 CATALOG_GROUPS = "Groups"
+## Ключ группы: имя.
 CATALOG_GROUP_NAME = "GroupName"
+## Ключ группы: индекс первого прибора.
 CATALOG_GROUPS_DEVICE_BEGIN = "DeviceBeginID"
+## Ключ группы: число приборов.
 CATALOG_GROUPS_DEVICE_COUNT = "DeviceCount"
 
+## Ключ прибора: индекс серии.
 DEVICES_SERIA_ID = "SeriaID"
+## Ключ прибора: индекс группы.
 DEVICES_GROUP_ID = "GroupID"
+## Ключ прибора: индекс имени (обязан совпадать с позицией прибора).
 DEVICES_DEVICE_ID = "DeviceID"
+## Ключ прибора: массив «вёдер» тестовых шагов, по одному на тип параметров.
 DEVICES_TEST_SEQUENCES = "TestSequences"            # массив из TEST_PARAM_TYPES_COUNT "вёдер", по одному на тип
+## Ключ «ведра»: заявленное число шагов (сверяется с фактом).
 DEVICES_TEST_SEQUENCE_ITEM_AMOUNT = "TestSequenceAmount"
+## Ключ «ведра»: список шагов либо null.
 DEVICES_TEST_SEQUENCE_LIST = "TestSequence"          # список {SequenceID, TestID} внутри ведра, либо null
+## Ключ шага: индекс в списке Sequences.
 DEVICES_TEST_SEQUENCES_SEQ_ID = "SequenceID"
+## Ключ шага: индекс внутри TestParams нужного типа.
 DEVICES_TEST_SEQUENCES_TEST_ID = "TestID"
+## Ключ прибора: разъём (0 - щупы, 1 - RJ45, 2 - K1).
 DEVICES_CONNECTOR_ID = "ConnectorID"
 
 class ConfigError(Exception):
     """Ошибка, из-за которой сборку нужно остановить."""
 
 
+## Накопленные за прогон предупреждения.
 _warnings = []
 
 
 def warn(message: str):
+    """Запомнить и вывести предупреждение; сборку не останавливает."""
     _warnings.append(message)
     print(f"config: ПРЕДУПРЕЖДЕНИЕ: {message}", file=sys.stderr)
 
 
 def require(condition: bool, message: str):
+    """Бросить ConfigError с сообщением, если условие ложно."""
     if not condition:
         raise ConfigError(message)
 
@@ -109,6 +149,7 @@ def require(condition: bool, message: str):
 # --- Разбор и проверка ----------------------------------------------------- #
 
 def _get_int(obj, key, where, lo, hi):
+    """Прочитать целое поле объекта и проверить диапазон lo..hi."""
     require(key in obj, f"{where}: отсутствует поле '{key}'")
     val = obj[key]
     require(isinstance(val, int) and not isinstance(val, bool),
@@ -118,6 +159,7 @@ def _get_int(obj, key, where, lo, hi):
     return val
 
 def _get_str(obj, key, where):
+    """Прочитать строковое поле; проверить длину и символы шрифта."""
     require(key in obj, f"{where}: отсутствует поле '{key}'")
     val = obj[key]
     require(isinstance(val, str), 
@@ -134,6 +176,7 @@ def _get_str(obj, key, where):
     return val
 
 def _get_names(catalog, key, where):
+    """Прочитать список имён из каталога; проверить длины и символы шрифта."""
     require(key in catalog, f"{where}: отсутствует список имён '{key}'")
     names = catalog[key]
     require(isinstance(names, list), f"{where}: '{key}' должен быть массивом")
@@ -153,12 +196,14 @@ def _get_names(catalog, key, where):
 
 
 def _check_declared_count(catalog, key, actual, what):
+    """Предупредить, если заявленный в каталоге счётчик не совпадает с фактом."""
     if key in catalog and catalog[key] != actual:
         warn(f"каталог: {key} = {catalog[key]}, а в конфигурации {actual} {what}. "
              f"Использую фактическое значение {actual}")
 
 
 def parse_config(raw):
+    """Разобрать и проверить конфигурацию; вернуть данные для генерации."""
     require(isinstance(raw, list) and raw,
             "конфигурация должна быть непустым массивом")
 
@@ -487,6 +532,7 @@ def build_string_pool(cfg):
 
 
 def generate_c(cfg, source_name):
+    """Сформировать текст C-файла; вернуть (текст, оценка размера во Flash)."""
     pool, spans = build_string_pool(cfg)
 
     # TEST_PARAM_TYPES_COUNT отдельных плоских пулов - по одному на тип
@@ -661,6 +707,7 @@ def estimate_size(cfg, pool, test_seq_pools):
 # --- Точка входа ----------------------------------------------------------- #
 
 def main():
+    """Точка входа: разбор аргументов, проверка, запись C-файла; возвращает код выхода."""
     parser = argparse.ArgumentParser(
         description="Генерация C-структур конфигурации из JSON")
     parser.add_argument("-i", "--input", required=True,

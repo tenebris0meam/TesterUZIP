@@ -6,12 +6,14 @@
 
 extern volatile uint32_t mask;
 
+/** @brief Войти в критическую секцию: сохранить PRIMASK в общую переменную ::mask и запретить прерывания. Вложенность не поддерживается: сохранённое значение одно на всех. */
 static inline void enter_critsec (void) {
     mask = __get_PRIMASK();
     __disable_irq();
     return;
 }
 
+/** @brief Выйти из критической секции: восстановить PRIMASK из ::mask. */
 static inline void exit_critsec (void) {
     __set_PRIMASK(mask);
     return;

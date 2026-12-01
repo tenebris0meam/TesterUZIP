@@ -6,6 +6,10 @@
 #include "stm32f103xb.h"
 #include "stm32f1xx_ll_gpio.h"
 
+/**
+ * @brief Настроить порты A и B: кнопки, мультиплексоры, реле, дисплей, зуммер. Выходы приводятся в выключенное состояние.
+ * @return false при ошибке инициализации порта
+ */
 bool GPIO_Init (void);
 
 /** @brief Вывод микроконтроллера: порт и маска пина. */
@@ -41,12 +45,22 @@ extern const Pin_TypeDef BUTTON_ACCEPT;
 
 
 
+/**
+ * @brief Установить уровень на выводе.
+ * @param pin вывод
+ * @param state true - высокий уровень
+ */
 static inline void Pin_Set_State (const Pin_TypeDef *pin, bool state) {
     return (state ? 
             LL_GPIO_SetOutputPin(pin->port, pin->pin) : 
             LL_GPIO_ResetOutputPin(pin->port, pin->pin));
 }
 
+/**
+ * @brief Прочитать уровень на выводе.
+ * @param pin вывод
+ * @return true при высоком уровне
+ */
 static inline bool Pin_Get_State (const Pin_TypeDef *pin) {
     return (bool)(LL_GPIO_ReadInputPort(pin->port) & pin->pin);
 }

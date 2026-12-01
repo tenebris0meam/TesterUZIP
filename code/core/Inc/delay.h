@@ -9,12 +9,44 @@ typedef enum {
     Micros
 } DelayTimeType;
 
+/**
+ * @brief Включить счётчик тактов DWT->CYCCNT, рассчитать коэффициенты пересчёта и освободить все задачи.
+ * @param SystemCoreClock_Hz частота ядра, Гц
+ */
 void delay_init (uint32_t SystemCoreClock_Hz);
+/**
+ * @brief Зарегистрировать задачу отсчёта времени (всего 32).
+ * @param task_id [out] номер задачи
+ * @param delay длительность
+ * @param type_delay единицы: Millis или Micros
+ * @return false, если длительность не помещается в 32 бита тактов или нет свободной задачи
+ */
 bool delay_register_task (uint8_t *task_id, uint32_t delay, DelayTimeType type_delay);
+/**
+ * @brief Перезапустить отсчёт задачи с текущего момента.
+ * @param task_id номер задачи
+ */
 void delay_update_task (uint8_t task_id);
+/**
+ * @brief Освободить задачу.
+ * @param task_id номер задачи
+ */
 void delay_unregister_task (uint8_t task_id);
+/**
+ * @brief Проверить, не вышло ли время. По истечении задача освобождается.
+ * @param task_id номер задачи
+ * @return true, пока время не вышло
+ */
 bool delay_is_not_yet_expired (uint8_t task_id);
+/**
+ * @brief Блокирующая задержка. Если свободной задачи нет или время слишком велико, возвращается сразу.
+ * @param ms миллисекунды
+ */
 void delay_ms (uint32_t ms);
+/**
+ * @brief Блокирующая задержка. Если свободной задачи нет или время слишком велико, возвращается сразу.
+ * @param us микросекунды
+ */
 void delay_us (uint32_t us);
 
 #endif /* DELAY_H_ */

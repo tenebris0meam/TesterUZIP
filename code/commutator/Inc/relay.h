@@ -11,6 +11,10 @@ typedef enum {
     Relay_Count
 } Relay_TypeDef;
 
+/**
+ * @brief Состояние реле по внутреннему учёту.
+ * @return true, если реле включено
+ */
 bool relay_get_state (const Relay_TypeDef relay);
 
 /**

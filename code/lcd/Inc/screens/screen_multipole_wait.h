@@ -3,9 +3,16 @@
 
 #include "screens.h"
 
+/** @brief Вызывается при переходе на экран «Ожидание замыкания щупов». */
 void screen_multipole_wait_on_enter(void);
+/** @brief Вызывается при уходе с экрана «Ожидание замыкания щупов». */
 void screen_multipole_wait_on_exit(void);
+/** @brief Рисует экран «Ожидание замыкания щупов»; вызывается для каждой полосы кадра. */
 void screen_multipole_wait_render(void);
+/**
+ * @brief Разбирает событие ввода на экране «Ожидание замыкания щупов». Системное событие открывает отсчёт, аппаратная ошибка - экран ошибки, тройное Cancel отменяет тест.
+ * @return следующий экран; текущий, если переход не нужен
+ */
 ScreenID screen_multipole_wait_handle_event(InputEvent event);
 
 #endif /* SCREEN_MULTIPOLE_WAIT_H_ */

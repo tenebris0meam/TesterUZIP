@@ -139,6 +139,7 @@
 
 extern uint32_t SystemCoreClock;
 
+/** @brief Аварийный останов: запрещает прерывания и мигает зуммером с периодом 1 с. Не возвращается. */
 void Error_Handler (void);
 
 #endif /* MAIN_H_ */

@@ -4,9 +4,16 @@
 #include "screens.h"
 #include "input_events.h"
 
+/** @brief Установить курсор на текущий режим. */
 void screen_modes_on_enter (void);
+/** @brief Рисует экран «Выбор режима»; вызывается для каждой полосы кадра. */
 void screen_modes_render (void);
+/** @brief Вызывается при уходе с экрана «Выбор режима». */
 void screen_modes_on_exit (void);
+/**
+ * @brief Разбирает событие ввода на экране «Выбор режима». Prev/Next двигают курсор, Enter применяет режим (для вольтметра и омметра сразу запускает измерение), Cancel возвращает в главный экран.
+ * @return следующий экран; текущий, если переход не нужен
+ */
 ScreenID screen_modes_handle_event (InputEvent event);
 
 #endif /* SCREEN_MODES_H_ */

@@ -45,7 +45,16 @@ extern const Commutator_TypeDef commutator;
 
 
 
+/**
+ * @brief Выбрать активный разъём.
+ * @param new_active_interface щупы, RJ45 или K1
+ */
 void commutator_set_active_interface (Param_Connector new_active_interface);
+/**
+ * @brief Принять линию на полюс. Недопустимую для разъёма линию отвергает молча, поэтому результат проверяют через commutator_get_active_line().
+ * @param new_line линия
+ * @param line_type полюс: плюс или минус
+ */
 void commutator_set_active_line (Commutator_ActiveLine new_line, 
                                  enum Commutator_LineType line_type);
 /**
@@ -57,7 +66,9 @@ void commutator_set_active_line (Commutator_ActiveLine new_line,
  */
 Commutator_ActiveLine commutator_get_active_line (enum Commutator_LineType line_type);
 
+/** @brief Замкнуть коммутацию для активного разъёма. Содержит ожидание срабатывания реле, из прерывания вызывать нельзя. */
 void commutator_allow_commutation (void);
+/** @brief Штатно разомкнуть коммутацию с ожиданием срабатывания реле. Из прерывания нельзя: для аварии есть commutator_forcedeny_commutation(). */
 void commutator_deny_commutation (void);
 
 /**

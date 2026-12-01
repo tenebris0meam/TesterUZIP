@@ -138,6 +138,10 @@ typedef struct {
 /** @brief Единственная точка доступа к шине SPI2. */
 extern const SPIController_TypeDef spi2ctrl;
 
+/**
+ * @brief Инициализировать SPI2 и линии CS. Режим по умолчанию - INA239 (SPI mode 1, полный дуплекс).
+ * @return true, если шина включена
+ */
 bool SPI2_Init (void);
 
 #endif /* SPI_H */

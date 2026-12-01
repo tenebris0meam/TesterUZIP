@@ -4,9 +4,16 @@
 #include "input_events.h"
 #include "screens.h"
 
+/** @brief Вызывается при переходе на экран «Приветствие». */
 void screen_hello_on_enter (void);
+/** @brief Рисует экран «Приветствие»; вызывается для каждой полосы кадра. */
 void screen_hello_render (void);
+/**
+ * @brief Разбирает событие ввода на экране «Приветствие». Таймаут приветствия открывает выбор серии.
+ * @return следующий экран; текущий, если переход не нужен
+ */
 ScreenID screen_hello_handle_event (InputEvent);
+/** @brief Вызывается при уходе с экрана «Приветствие». */
 void screen_hello_on_exit (void);
 
 

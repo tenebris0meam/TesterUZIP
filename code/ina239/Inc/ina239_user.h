@@ -3,9 +3,27 @@
 
 #include "ina239.h"
 
+/**
+ * @brief Единственный хэндл INA239 в прошивке.
+ * @return указатель на хэндл
+ */
 INA239_Handle_t *INA239_GetInstance (void);
+/**
+ * @brief Полная инициализация INA239: проверка ID, сброс, режим shutdown (50 мкс на канал, без усреднения), SHUNT_CAL = 0, защёлка ALERT.
+ * @return false при ошибке обмена или неверном ID
+ */
 bool INA239_MainInit (void);
+/**
+ * @brief Прочитать режим АЦП.
+ * @param res [out] режим
+ * @return ::INA239_OK или ::INA239_ERROR_SPI
+ */
 INA239_Status_t INA239_GetMode (INA239_Mode_t* res);
+/**
+ * @brief Установить режим АЦП, остальные поля ADC_CONFIG сохраняются.
+ * @param new_mode режим
+ * @return ::INA239_OK или ::INA239_ERROR_SPI
+ */
 INA239_Status_t INA239_SetMode (INA239_Mode_t new_mode);
 
 /** @brief Длина кадра запроса и ответа INA239, байт. */

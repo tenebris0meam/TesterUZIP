@@ -20,17 +20,46 @@ typedef struct {
     uint8_t window_first;  /**< Индекс первого видимого пункта (прокрутка) */
 } Cursor_TypeDef;
 
+/**
+ * @brief Установить курсор на список.
+ * @param options прямоугольники пунктов
+ * @param amount_options число пунктов
+ * @param initial_index выбранный пункт (вне списка - 0)
+ * @param first_item первый видимый пункт
+ */
 void cursor_init (const OptionRect_TypeDef *options, 
                   uint8_t amount_options, 
                   uint8_t initial_index, 
                   uint8_t first_item);
+/**
+ * @brief Выделить (malloc) массив прямоугольников строк рабочей области. Первая строка отдаётся под заголовок, вторая пропускается.
+ * @param start_x_px левый край, пикселей
+ * @param start_y_px верхний край, пикселей
+ * @param workspace_width_px ширина области, пикселей
+ * @param workspace_height_px высота области, пикселей
+ * @param workspace_height_chars высота области, строк
+ * @return false, если памяти нет
+ */
 bool options_init (uint8_t start_x_px, 
                    uint8_t start_y_px, 
                    uint8_t workspace_width_px, 
                    uint8_t workspace_height_px,
                    uint8_t workspace_height_chars);
+/**
+ * @brief Сдвинуть курсор на один пункт.
+ * @param direction меньше нуля - вверх, больше нуля - вниз
+ * @return true, если курсор сдвинулся (для 0 всегда true)
+ */
 bool cursor_move (int8_t direction);
+/**
+ * @brief Прямоугольник выбранного пункта.
+ * @return прямоугольник или 0, если пункта нет или он вне видимой части
+ */
 const OptionRect_TypeDef *cursor_get_current_bounding_box (void);
+/**
+ * @brief Индекс выбранного пункта.
+ * @return индекс в списке
+ */
 uint8_t cursor_get_current_selected_index (void);
 
 /**
@@ -55,6 +84,10 @@ void cursor_draw_highlight_row (uint8_t row);
  */
 uint8_t cursor_get_window_first (void);
 
+/**
+ * @brief Изменить число видимых строк списка.
+ * @param options_amount_new число строк
+ */
 void cursor_set_options_amount (uint8_t options_amount_new);
 
 extern Cursor_TypeDef cursor;

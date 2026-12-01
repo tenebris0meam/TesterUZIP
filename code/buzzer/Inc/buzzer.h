@@ -9,9 +9,16 @@ typedef struct {
     const uint32_t beep_time_ms;  /**< Длительность одного сигнала, мс */
 } Buzzer_TypeDef;
 
+/** @brief Включить зуммер на время Buzzer_TypeDef::beep_time_ms. Если сигнал уже звучит или нет свободной задачи отсчёта времени, ничего не делает. */
 void buzzer_turn_on (void);
+/** @brief Выключить зуммер и сбросить признак звучания. */
 void buzzer_turn_off (void);
+/** @brief Обработка зуммера в главном цикле: выключает по истечении времени, а при нажатии кнопки включает. */
 void buzzer_routine (void);
+/**
+ * @brief Звучит ли зуммер сейчас.
+ * @return true, пока идёт сигнал
+ */
 bool buzzer_is_beep_in_operation (void);
 
 extern const Buzzer_TypeDef buzzer;

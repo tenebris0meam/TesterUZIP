@@ -25,10 +25,27 @@ typedef struct {
 extern const Multiplexer_TypeDef MUX_POS;
 extern const Multiplexer_TypeDef MUX_NEG;
 
+/**
+ * @brief Выставить адрес линии на входах A, B, C мультиплексора.
+ * @param mux мультиплексор
+ * @param new_activeline номер линии
+ */
 void mux_set_active_line (const Multiplexer_TypeDef *mux, 
                           MUX_ActiveLine new_activeline);
+/**
+ * @brief Разрешить работу мультиплексора (EN в низкий уровень) и выждать 1 мкс.
+ * @param mux мультиплексор
+ */
 void mux_enable_operation (const Multiplexer_TypeDef *mux);
+/**
+ * @brief Запретить работу мультиплексора и выждать 1 мкс.
+ * @param mux мультиплексор
+ */
 void mux_disable_operation (const Multiplexer_TypeDef *mux);
+/**
+ * @brief Запретить работу мультиплексора без задержки (для аварийного пути).
+ * @param mux мультиплексор
+ */
 void mux_forcedisable_operation (const Multiplexer_TypeDef *mux);
 
 #endif /* MUX_H */

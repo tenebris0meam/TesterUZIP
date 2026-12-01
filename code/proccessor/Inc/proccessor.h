@@ -91,14 +91,30 @@ void proccessor_init_state (void);
 State proccessor_get_state (void);
 /** @brief Записать новое состояние (on_exit/on_enter вызывает main). */
 void proccessor_change_state (State);
+/**
+ * @brief Номер вывода конфигурации (с нуля) в линию коммутатора.
+ * @param pin вывод 0...8
+ * @return ::ActiveLine_1...::ActiveLine_9 или ::ActiveLine_None, если вывод вне диапазона
+ */
 Commutator_ActiveLine proccessor_line_from_pin (uint8_t pin);
+/**
+ * @brief Остались ли невыполненные проверки у выбранного прибора.
+ * @return true, если остались
+ */
 bool proccessor_more_tests_left (void);
+/**
+ * @brief Подготовить коммутацию под очередную проверку. Если проверку выполнить нельзя (нет данных, неверное окно напряжений, вывод вне диапазона, одинаковые линии), напряжение не подаётся.
+ * @return true, если коммутатор принял обе линии
+ */
 bool proccessor_setup_lines (void);
 // bool proccessor_apply_setpoint (void);
+/** @brief После записи результата поднять ::TestResultRecorded или, если проверок больше нет, ::TestSequenceFinished. */
 void proccessor_raise_after_result (void);
+/** @brief Обесточить генерацию: остановить ШИМ, обнулить скважность, дождаться разряда конденсатора, остановить TIM3. Содержит ожидание (до 1 с), из прерывания не вызывать. */
 void proccessor_shutdown_generation (void);
 /** @brief Остановить ШИМ и обнулить скважность без ожидания разряда (для аварийного пути). */
 void proccessor_force_shutdown_generation (void);
+/** @brief Ждать (до 1 с), пока напряжение на входе INA239 не упадёт ниже 0.5 В, а ток - ниже 20 мкА. */
 void proccessor_wait_cap_discharge (void);
 
 /**

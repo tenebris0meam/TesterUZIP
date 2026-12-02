@@ -1,5 +1,6 @@
 #include "states/multipole_wait_alert.h"
 
+#include "buzzer.h"
 #include "commutator.h"
 #include "display.h"
 #include "ina239.h"
@@ -56,6 +57,7 @@ State proccessor_multipole_wait_alert_handle_event (Event event) {
              */
             TIM1_Stop_PWM();
             TIM1_set_CCR_value(0U);
+            buzzer_turn_on();
 
             if (!INA239_MainInit()) {
                 inputevent_enable_hardwarefail();

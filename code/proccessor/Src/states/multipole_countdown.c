@@ -1,5 +1,6 @@
 #include "states/multipole_countdown.h"
 
+#include "buzzer.h"
 #include "commutator.h"
 #include "display.h"
 #include "input_events.h"
@@ -17,7 +18,14 @@ void proccessor_multipole_countdown_on_exit (void) {
 }
 
 void proccessor_multipole_countdown_process (void) {
-    if (multi_pole_test_countdown_finished()) {
+    static uint8_t previous_sec = 0;
+    uint8_t current_sec = multi_pole_test_countdown_remaining();
+    if (current_sec != previous_sec) {
+        previous_sec = current_sec;
+        buzzer_turn_on();
+        return;
+    }
+    if (!current_sec) {
         proccessor_raise_event(CountdownComplete);
         inputevent_enable_systemevent();
     }

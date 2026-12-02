@@ -3,6 +3,7 @@
 #include "fonts.h"
 #include "input_events.h"
 #include "model.h"
+#include "multi_pole_test.h"
 #include "screens.h"
 #include "strbuf.h"
 #include "proccessor.h"
@@ -39,40 +40,46 @@ void screen_multipole_wait_render (void) {
     cur_y += 2 * cgxyz.height_px;
     // пропускаем 2 строки для красоты
 
-    fb_draw_string_centered_xy(workspace_start_x,
-                                workspace_width_in_px,
-                                cur_y,
-                                "Ondjk~whre yso{");
-    cur_y += cgxyz.height_px;
-
     strbuf_clear(&sb);
-    if (test_runtime.current_sequence != 0) {
-        strbuf_str(&sb, PROBERED_CYRILIC);
-        strbuf_str(&sb, " j ");
-        strbuf_u32(&sb, (uint32_t)test_runtime.current_sequence->input_pin + 1U, 0);
-        strbuf_str(&sb, ", ");
-        strbuf_str(&sb, PROBEBLACK_CYRILIC);
-        strbuf_str(&sb, " j ");
-        strbuf_u32(&sb, (uint32_t)test_runtime.current_sequence->output_pin + 1U, 0);
-    } else {
-        strbuf_str(&sb, PROBES_CYRILIC);
-        strbuf_str(&sb, ": --");
-    }
+    strbuf_str(&sb, "Sqr`mnbhre ");
+    strbuf_str(&sb, PROBEBLACK_CYRILIC);
+    strbuf_str(&sb, " m` ");
+    strbuf_u32(&sb, (uint32_t)test_runtime.current_sequence->output_pin + 1U, 0);
     fb_draw_string_centered_xy(workspace_start_x,
                                 workspace_width_in_px,
                                 cur_y,
                                 strbuf_cstr(&sb));
     cur_y += cgxyz.height_px;
 
-    fb_draw_string_centered_xy(workspace_start_x,
-                                workspace_width_in_px,
-                                cur_y,
-                                "Jp`rjn g`ljmhre");
+    strbuf_clear(&sb);
+    strbuf_str(&sb, "G`ljmhre ");
+    strbuf_str(&sb, PROBES_CYRILIC);
+    fb_draw_string_centered_xy(workspace_start_x, 
+                               workspace_width_in_px, 
+                               cur_y, 
+                               strbuf_cstr(&sb));
     cur_y += cgxyz.height_px;
-    fb_draw_string_centered_xy(workspace_start_x,
-                                workspace_width_in_px,
-                                cur_y,
-                                "yso{ dk qr`pr`");
+
+    strbuf_clear(&sb);
+    strbuf_str(&sb, "S B`q asder ");
+    strbuf_u32(&sb, MULTI_POLE_TEST_COUNTDOWN_SECONDS, 0);
+    strbuf_str(&sb, " qej m` ");
+    fb_draw_string_centered_xy(workspace_start_x, 
+                               workspace_width_in_px, 
+                               cur_y, 
+                               strbuf_cstr(&sb));
+    cur_y += cgxyz.height_px;
+
+    strbuf_clear(&sb);
+    strbuf_str(&sb, "sqr`mnbjs ");
+    strbuf_str(&sb, PROBERED_CYRILIC);
+    strbuf_str(&sb, " m` ");
+    strbuf_u32(&sb, (uint32_t)test_runtime.current_sequence->input_pin + 1U, 0);
+    fb_draw_string_centered_xy(workspace_start_x, 
+                               workspace_width_in_px, 
+                               cur_y, 
+                               strbuf_cstr(&sb));
+    return;
 }
 
 ScreenID screen_multipole_wait_handle_event (InputEvent event) {

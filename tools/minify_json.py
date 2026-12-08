@@ -169,7 +169,7 @@ def _get_str(obj, key, where):
                 f"{where}: '{key}' = {val!r} длиной {len(raw)} байт, "
                 f"максимум {MAX_NAME_SIZE}")
     for byte in raw:
-            if not (0x20 <= byte <= 0x7F):
+            if not ((0x20 <= byte <= 0x7F) or (byte == 0x0A)):
                 warn(f"{where}: '{key}' = {val!r} содержит байт 0x{byte:02X} "
                      f"вне диапазона шрифта 0x20..0x7F - на экране будет точка. "
                      f"Кириллицу задавать по docs/markdown/character_table.md")
@@ -188,7 +188,7 @@ def _get_names(catalog, key, where):
                 f"{where}: {key}[{idx}] = {name!r} длиной {len(raw)} байт, "
                 f"максимум {MAX_NAME_SIZE}")
         for byte in raw:
-            if not (0x20 <= byte <= 0x7F):
+            if not ((0x20 <= byte <= 0x7F) or (byte == 0x0A)):
                 warn(f"{where}: {key}[{idx}] = {name!r} содержит байт 0x{byte:02X} "
                      f"вне диапазона шрифта 0x20..0x7F - на экране будет точка. "
                      f"Кириллицу задавать по docs/markdown/character_table.md")

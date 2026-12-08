@@ -25,6 +25,9 @@ static const LL_SPI_InitTypeDef SPI2_InitTemplate = {
     .ClockPolarity = LL_SPI_POLARITY_LOW,
     .ClockPhase = LL_SPI_PHASE_2EDGE,
     .NSS = LL_SPI_NSS_SOFT,
+
+    // при SYSCLK=60МГц, baudrate=3.75МГц
+    // при SYSCLK=62.5МГц, baudrate=3.90625МГц
     .BaudRate = LL_SPI_BAUDRATEPRESCALER_DIV8,
     .BitOrder = LL_SPI_MSB_FIRST,
     .CRCCalculation = LL_SPI_CRCCALCULATION_DISABLE,

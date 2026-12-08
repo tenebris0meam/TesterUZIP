@@ -4,12 +4,16 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS YES)
 
 project(tester-uzip C CXX ASM)
 
+
+
 # ===========================
 # Пути к проекту и библиотеке
 # ===========================
-set(WORKSPACE_PATH     "C:/Users/A.Nitkin/MyWorkspace")
+set(WORKSPACE_PATH     "${CMAKE_CURRENT_SOURCE_DIR}/..")
 set(PROJ_ROOT          "${WORKSPACE_PATH}/tester-uzip")
 set(STM32CUBE_DRIVERS  "${WORKSPACE_PATH}/STM32CubeF1")
+
+
 
 # ===========================
 # ОБЩИЕ НАСТРОЙКИ ДЛЯ ВСЕХ ЦЕЛЕЙ
@@ -17,11 +21,11 @@ set(STM32CUBE_DRIVERS  "${WORKSPACE_PATH}/STM32CubeF1")
 
 add_compile_definitions(
     USE_FULL_LL_DRIVER
-    USE_HAL_DRIVER
     STM32F1
     STM32F103xB
     # TESTER_MODES
     $<$<CONFIG:Debug>:DEBUG>
+    $<$<CONFIG:Release>:HSE_VALUE=25000000>
 )
 
 add_compile_options(
@@ -39,10 +43,57 @@ add_compile_options(
     $<$<COMPILE_LANGUAGE:ASM>:-xassembler-with-cpp>
 )
 
-# ------------------------
-# Подключаем Cube
-# ------------------------
-add_subdirectory(${STM32CUBE_DRIVERS} stm32f1xx_drv)
+
+
+# === Добавляем библиотеку CMSIS ===
+add_library(cmsis_device INTERFACE)
+
+set(CMSIS_PATH "${STM32CUBE_DRIVERS}/Drivers/CMSIS")
+
+target_include_directories(cmsis_device INTERFACE 
+    ${CMSIS_PATH}/Include
+    ${CMSIS_PATH}/Device/ST/STM32F1xx/Include
+)
+
+# file(GLOB_RECURSE CMSIS_DSP_SRCS "${CMSIS_PATH}/DSP/Source/*/*.c")
+# file(GLOB_RECURSE CMSIS_DSP_ASM "${CMSIS_PATH}/DSP/Source/*/*.S")
+
+
+
+# === Добавляем библиотеку LL ===
+
+set(LL_PATH "${STM32CUBE_DRIVERS}/Drivers/STM32F1xx_HAL_Driver")
+
+# Записываем все .c файлы в переменную HAL_SRCS
+file(GLOB LL_SRCS "${LL_PATH}/Src/*.c")
+
+# Фильтруем LL_SRCS от template-файлов
+list(FILTER LL_SRCS EXCLUDE REGEX ".*template.*")
+
+# Фильтруем все hal исходники, оставляем только LL
+list(FILTER LL_SRCS EXCLUDE REGEX ".*_hal_*")
+
+# Убираем из сборки fsmc, sdmmc и usb, так как они не являются чистым LL
+list(FILTER LL_SRCS EXCLUDE REGEX ".*_(fsmc|sdmmc|usb)\\.c$")
+
+add_library(ll_driver STATIC ${LL_SRCS})
+
+# Подключаем все заголовочники
+target_include_directories(ll_driver PUBLIC ${LL_PATH}/Inc)
+
+target_link_libraries(ll_driver PUBLIC cmsis_device)
+
+
+
+# === Добавляем библиотеку для STM32
+add_library(stm32_drivers INTERFACE)
+
+target_link_libraries(stm32_drivers INTERFACE 
+    ll_driver
+    cmsis_device
+)
+
+
 
 # ------------------------
 # Поиск скрипта линкера
@@ -56,6 +107,8 @@ elseif(LD_COUNT GREATER 1)
     message(WARNING "Найдено несколько скриптов, используется первый: ${LD_SCRIPTS}")
 endif()
 set(LD_SCRIPT ${LD_SCRIPTS})
+
+
 
 # ------------------------
 # Исходники проекта
@@ -74,12 +127,9 @@ file(GLOB_RECURSE PROJECT_C_SOURCES CONFIGURE_DEPENDS
     "${PROJ_ROOT}/code/proccessor/Src/states/*.c"
     "${PROJ_ROOT}/code/utils/Src/*.c"
 )
-# lcd.c раньше собирался в составе цели glcd. От glcd отказались,
-# теперь это обычный исходник проекта.
-list(REMOVE_ITEM PROJECT_C_SOURCES 
-    "${PROJ_ROOT}/code/core/Src/example_usage.c"
-)
 file(GLOB_RECURSE PROJECT_ASM_SOURCES "${PROJ_ROOT}/code/core/Src/*.s")
+
+
 
 # === Конфигурация тестера ===
 #
@@ -87,7 +137,7 @@ file(GLOB_RECURSE PROJECT_ASM_SOURCES "${PROJ_ROOT}/code/core/Src/*.s")
 # const-структурами. Прошивка ничего не разбирает в рантайме: params лежит
 # во Flash в секции .config. Разбор JSON на месте требовал бы массива токенов
 # jsmn (порядка 1.7 КБ ОЗУ уже на текущем конфиге и не помещался бы вовсе на
-# конфиге в 8 КБ) - см. docs/markdown/ram_audit.md.
+# конфиге в 8 КБ)
 
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 
@@ -118,6 +168,8 @@ set_source_files_properties(${CONFIG_GENERATED} PROPERTIES GENERATED TRUE)
 # Исходники проекта плюс сгенерированная конфигурация
 add_executable(${PROJECT_NAME}.elf ${PROJECT_C_SOURCES} ${PROJECT_ASM_SOURCES})
 target_sources(${PROJECT_NAME}.elf PRIVATE ${CONFIG_GENERATED})
+
+
 
 # ------------------------
 # Подключаем конфиг, заголовки и библиотеки
@@ -156,6 +208,8 @@ target_link_options( ${PROJECT_NAME}.elf PRIVATE
     # -Wl,--verbose
 )
 
+
+
 # ===========================
 # Генерация bin и hex
 # ===========================
@@ -178,6 +232,25 @@ add_custom_command(TARGET ${PROJECT_NAME}.elf POST_BUILD
     COMMENT "Copy new compile_commands.json for clangd LSP"
 )
 
+
+
 # === Отладочная информация ===
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 message(STATUS "Toolchain: ${CMAKE_C_COMPILER}")
+
+
+
+# === Документация тестера ===
+
+find_package(Doxygen)
+
+if (DOXYGEN_FOUND)
+    add_custom_target(doc
+        COMMAND doxygen Doxyfile
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMENT "Генерация документации с помощью Doxygen"
+        VERBATIM
+    )
+else()
+    message(FATAL_ERROR "Генератор документации doxygen не найден!")
+endif()

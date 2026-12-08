@@ -4,6 +4,7 @@
 #include "stm32f1xx_ll_bus.h"
 #include "stm32f1xx_ll_rcc.h"
 #include "stm32f1xx_ll_tim.h"
+#include "stm32f1xx_ll_gpio.h"
 #include "keyboard.h"
 
 #include <stdbool.h>
@@ -42,7 +43,10 @@ bool TIM1_Init (void) {
     /* Настраиваем таймер на генерацию пилы */
     LL_TIM_InitTypeDef TIM_InitStruct = { 0 };
     TIM_InitStruct.Prescaler = 0;
-    TIM_InitStruct.Autoreload = 999; // 60 кГц
+    
+    // при SYSCLK=60МГц, F_fly=60кГц
+    // при SYSCLK=50МГц, F_fly=50кГц
+    TIM_InitStruct.Autoreload = 1000;
     TIM_InitStruct.CounterMode = LL_TIM_COUNTERMODE_UP;
     TIM_InitStruct.ClockDivision = LL_TIM_CLOCKDIVISION_DIV1;
     TIM_InitStruct.RepetitionCounter = 0;
@@ -127,7 +131,7 @@ uint32_t TIM1_get_clock_frequency (void) {
     LL_RCC_GetSystemClocksFreq(&Clocks_Struct);
 
     uint32_t timer_clk_freq = Clocks_Struct.PCLK2_Frequency;
-    if (LL_RCC_GetAPB1Prescaler() != LL_RCC_APB1_DIV_1) {
+    if (LL_RCC_GetAPB2Prescaler() != LL_RCC_APB2_DIV_1) {
         timer_clk_freq *= 2;
     }
 
@@ -170,8 +174,15 @@ bool TIM3_Init (void) {
     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM3);
 
     LL_TIM_InitTypeDef TIM_InitStruct = { 0 };
-    TIM_InitStruct.Prescaler = 29; // частота таймера 1 МГц
-    TIM_InitStruct.Autoreload = 99; // обновление с частотой 10 кГц (100 мкс - 2 преобразования по 50 мкс)
+
+    // частота таймера 1 МГц
+#if defined DEBUG
+    TIM_InitStruct.Prescaler = 59;
+#else
+    TIM_InitStruct.Prescaler = 49;
+#endif
+
+    TIM_InitStruct.Autoreload = 100; // обновление с частотой 10 кГц (100 мкс - 2 преобразования по 50 мкс)
     TIM_InitStruct.ClockDivision = LL_TIM_CLOCKDIVISION_DIV1;
     TIM_InitStruct.CounterMode = LL_TIM_COUNTERMODE_UP;
     TIM_InitStruct.RepetitionCounter = 0;
@@ -203,7 +214,7 @@ void TIM3_Stop_Count (void) {
 }
 
 void TIM3_Change_Update_Time (uint32_t new_update_time_us) {
-    LL_TIM_SetAutoReload(TIM3, new_update_time_us - 1);
+    LL_TIM_SetAutoReload(TIM3, new_update_time_us);
     return;
 }
 
@@ -212,8 +223,15 @@ bool TIM4_Init (void) {
     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM4);
 
     LL_TIM_InitTypeDef TIM_InitStruct = { 0 };
-    TIM_InitStruct.Prescaler = 29; // частота таймера 1 МГц, период 1 мкс
-    TIM_InitStruct.Autoreload = POLL_PERIOD_MS * 1000 - 1; // 10 мс
+
+    // частота таймера 1 МГц, период 1 мкс
+#if defined DEBUG
+    TIM_InitStruct.Prescaler = 59;
+#else
+    TIM_InitStruct.Prescaler = 49;
+#endif
+
+    TIM_InitStruct.Autoreload = POLL_PERIOD_MS * 1000; // 10 мс
     TIM_InitStruct.ClockDivision = LL_TIM_CLOCKDIVISION_DIV1;
     TIM_InitStruct.CounterMode = LL_TIM_COUNTERMODE_UP;
     TIM_InitStruct.RepetitionCounter = 0;
@@ -235,4 +253,41 @@ void TIM4_Start (void) {
 void TIM4_Stop (void) {
     NVIC_DisableIRQ(TIM4_IRQn);
     LL_TIM_DisableCounter(TIM4);
+}
+
+bool TIM2_Init (void) {
+    /* Включаем тактирование TIM2 */
+    LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_TIM2);
+
+    LL_TIM_InitTypeDef TIM_InitStruct = { 0 };
+
+    // частота таймера 1 кГц, период 1 мс
+#if defined DEBUG
+    TIM_InitStruct.Prescaler = 59999;
+#else
+    TIM_InitStruct.Prescaler = 49999;
+#endif
+    TIM_InitStruct.Autoreload = 60000; // период = 1мин
+    TIM_InitStruct.ClockDivision = LL_TIM_CLOCKDIVISION_DIV1;
+    TIM_InitStruct.CounterMode = LL_TIM_COUNTERMODE_UP;
+    TIM_InitStruct.RepetitionCounter = 0;
+    if (LL_TIM_Init(TIM2, &TIM_InitStruct) != SUCCESS) {
+        return false;
+    }
+    LL_TIM_ClearFlag_UPDATE(TIM2);
+    LL_TIM_EnableIT_UPDATE(TIM2);
+    NVIC_SetPriority(TIM2_IRQn, 15);
+    return true;
+}
+
+void TIM2_Start (void) {
+    NVIC_ClearPendingIRQ(TIM2_IRQn);
+    NVIC_EnableIRQ(TIM2_IRQn);
+    LL_TIM_SetCounter(TIM2, 0);
+    LL_TIM_EnableCounter(TIM2);
+}
+
+void TIM2_Stop (void) {
+    NVIC_DisableIRQ(TIM2_IRQn);
+    LL_TIM_DisableCounter(TIM2);
 }

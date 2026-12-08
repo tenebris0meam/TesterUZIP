@@ -63,6 +63,7 @@ void EXTI0_IRQHandler (void);
 void EXTI1_IRQHandler (void);
 void EXTI2_IRQHandler (void);
 void EXTI3_IRQHandler (void);
+void TIM2_IRQHandler (void);
 /* USER CODE END EFP */
 
 #ifdef __cplusplus

@@ -30,20 +30,10 @@ static bool is_data_old (void) {
     if (!data_was) {
         return false;
     }
-    uint32_t last_signalize_time = spi2ctrl.get_last_signalize_time();
-    uint32_t polling_period = LL_TIM_GetAutoReload(TIM3) + 1;
-    uint32_t timeout_time = last_signalize_time + polling_period * 100UL * (SystemCoreClock / 1000000UL);
+    uint32_t last_signalize_tick = spi2ctrl.get_last_signalize_time();
+    uint32_t polling_period_tick = LL_TIM_GetAutoReload(TIM3) * (SystemCoreClock / 1000000);
     uint32_t cur_CYCCNT = DWT->CYCCNT;
-    if (timeout_time > last_signalize_time) {
-        return (cur_CYCCNT > timeout_time);
-    }
-    // Время таймаута меньше времени последнего сигнала, будет переполнение
-    if (cur_CYCCNT < last_signalize_time) {
-        // произошло переполнение, ждём таймаута
-        return (cur_CYCCNT > timeout_time);
-    } else {
-        return false;
-    }
+    return (cur_CYCCNT - last_signalize_tick >= 1000 * polling_period_tick);
 }
 
 

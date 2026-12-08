@@ -1,6 +1,7 @@
 ﻿#include "main.h"
 #include <stdbool.h>
 
+#include "pwr.h"
 #include "stm32f1xx_ll_gpio.h"
 #include "stm32f1xx_ll_bus.h"
 #include "stm32f1xx_ll_system.h"
@@ -30,35 +31,38 @@ static void disable_JTAG (void) {
     return;
 }
 
-static void SystemClock_Config (void) {
+void SystemClock_Config (void) {
     LL_FLASH_SetLatency(LL_FLASH_LATENCY_2);
     while (LL_FLASH_GetLatency() != LL_FLASH_LATENCY_2) { }
 
     LL_RCC_HSE_Enable();
-
     while (LL_RCC_HSE_IsReady() != 1) { }
     
+#if defined DEBUG
     // Кварц на 8 МГц, после PLL будет: (8/2) * 15 = 60 МГц
     LL_RCC_PLL_ConfigDomain_SYS(LL_RCC_PLLSOURCE_HSE_DIV_2, LL_RCC_PLL_MUL_15);
+#else
+    // Кварц на 25 МГц, после PLL будет: (25/1) * 2 = 50 МГц
+    LL_RCC_PLL_ConfigDomain_SYS(LL_RCC_PLLSOURCE_HSE_DIV_1, LL_RCC_PLL_MUL_2);
+#endif
     LL_RCC_PLL_Enable();
-
     while (LL_RCC_PLL_IsReady() != 1) { }
-    // AHB шина 60 МГц
+
+    // AHB шина равна SYSCLK
     LL_RCC_SetAHBPrescaler(LL_RCC_SYSCLK_DIV_1);
-    // ABP1 шина 30 МГц
+    // APB1 шина равна SYSCLK/2
     LL_RCC_SetAPB1Prescaler(LL_RCC_APB1_DIV_2);
-    // APB2 шина 60 МГц
+    // APB2 шина равна SYSCLK
     LL_RCC_SetAPB2Prescaler(LL_RCC_APB2_DIV_1);
     LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_PLL);
-
-    /* Устанавливаем частоту ADC1 10 МГц (60/6=10) */
-    LL_RCC_SetADCClockSource(LL_RCC_ADC_CLKSRC_PCLK2_DIV_6);
-
     while (LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_PLL) { }
-    LL_SetSystemCoreClock(60000000);
-    LL_Init1msTick(SystemCoreClock);
 
-    delay_init(SystemCoreClock);
+#if defined DEBUG
+    LL_SetSystemCoreClock(60000000);
+#else 
+    LL_SetSystemCoreClock(50000000);
+#endif
+    LL_Init1msTick(SystemCoreClock);
     return;
 }
 
@@ -68,6 +72,10 @@ static bool Hardware_Init (void) {
     }
     
     if (!TIM1_Init()) {
+        return false;
+    }
+
+    if (!TIM2_Init()) {
         return false;
     }
 
@@ -110,6 +118,10 @@ static bool Software_Init () {
     keyboard_init();
 
     proccessor_init_state();
+
+    if (!power_manager_init()) {
+        return false;
+    }
     return true;
 }
 
@@ -118,9 +130,9 @@ static bool Software_Init () {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wmain-return-type"
 __attribute__((noreturn)) void main (void) {
-
     disable_JTAG();
     SystemClock_Config();
+    delay_init(SystemCoreClock);
 
     if (!Hardware_Init()) {
         Error_Handler();

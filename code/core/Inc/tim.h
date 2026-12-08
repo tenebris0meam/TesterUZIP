@@ -60,4 +60,8 @@ void TIM4_Start (void);
 /** @brief Выключить прерывание и счёт TIM4. */
 void TIM4_Stop (void);
 
+bool TIM2_Init (void);
+void TIM2_Start (void);
+void TIM2_Stop (void);
+
 #endif /* TIM_H */

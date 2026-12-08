@@ -139,6 +139,9 @@
 
 extern uint32_t SystemCoreClock;
 
+/** @brief Процедура конфигурации тактирования системы */
+void SystemClock_Config (void);
+
 /** @brief Аварийный останов: запрещает прерывания и мигает зуммером с периодом 1 с. Не возвращается. */
 void Error_Handler (void);
 

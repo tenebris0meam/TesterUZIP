@@ -5,6 +5,7 @@
 #include "proccessor.h"
 #include "model.h"
 #include "states/generation.h"
+#include <stddef.h>
 
 void proccessor_commutation_on_enter_checkdevice (void) {
     if (test_runtime.current_sequence == NULL) {

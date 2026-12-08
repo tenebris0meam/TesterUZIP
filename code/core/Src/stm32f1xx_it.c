@@ -23,10 +23,12 @@
 #include "commutator.h"
 #include "keyboard.h"
 #include "ina239_user.h"
+#include "pwr.h"
 #include "proccessor.h"
 #include "spi.h"
 #include "stm32f103xb.h"
 #include "stm32f1xx_ll_dma.h"
+#include "stm32f1xx_ll_exti.h"
 #include "stm32f1xx_ll_tim.h"
 #include <stdint.h>
 /* Private includes ----------------------------------------------------------*/
@@ -285,6 +287,32 @@ void TIM4_IRQHandler (void) {
 	LL_TIM_ClearFlag_UPDATE(TIM4);
 	keyboard_routine();
 	return; 
+}
+
+void EXTI0_IRQHandler (void) {
+	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_0);
+	return;
+}
+
+void EXTI1_IRQHandler (void) {
+	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_1);
+	return;
+}
+
+void EXTI2_IRQHandler (void) {
+	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_2);
+	return;
+}
+
+void EXTI3_IRQHandler (void) {
+	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_3);
+	return;
+}
+
+void TIM2_IRQHandler (void) {
+	LL_TIM_ClearFlag_UPDATE(TIM2);
+	cnt_minutes++;
+	return;
 }
 
 /* user code end 1 */

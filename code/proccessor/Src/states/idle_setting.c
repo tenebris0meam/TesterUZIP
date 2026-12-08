@@ -1,22 +1,28 @@
 ﻿#include "states/idle_setting.h"
 #include "calc.h"
+#include "keyboard.h"
 #include "model.h"
 #include "display.h"
 #include "params.h"
+#include "pwr.h"
 #include "proccessor.h"
 #include "resolver.h"
 #include "ina239.h"
 #include "ina239_user.h"
+#include "tim.h"
 
 void proccessor_idle_on_enter (void) {
     /* Restore the normal overcurrent threshold after leaving manual generation. */
     (void)INA239_WriteShuntOvervoltageLimit(INA239_GetInstance(), (int16_t)SOVL_MAX);
     (void)INA239_WriteShuntUndervoltageLimit(INA239_GetInstance(), (int16_t)SOVL_MIN);
     display_set_updatepolicy(DisplayUpdateEnable);
+    TIM2_Start();
     return;
 }
 
 void proccessor_idle_on_exit (void) {
+    TIM2_Stop();
+    cnt_minutes = 0;
     /*
      * Выйти из Idle можно только на запуск прогона, поэтому результаты
      * прошлого прогона обнуляем здесь - и счётчики, и указатель на
@@ -46,6 +52,10 @@ void proccessor_idle_on_exit (void) {
 }
 
 void proccessor_idle_proccess (void) {
+    if (keyboard_is_button_pressed()) {
+        power_manager_kick();
+    }
+    power_manager_tick();
     return;
 }
 

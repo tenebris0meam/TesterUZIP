@@ -32,11 +32,7 @@ void screen_hardwarefail_render (void) {
     y += 2 * cgxyz.height_px;
 
     if (typefail_screen & OverCurrent) {
-        strbuf_str(&sb, CURRENT_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, HIGHER_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, HIGHEGO_CYRILIC);
+        strbuf_str(&sb, "QKHXJNL");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -44,9 +40,16 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, THAN_LIMIT_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, SENSORA_CYRILIC);
+        strbuf_str(&sb, "ANK\\XNI");
+        fb_draw_string_centered_xy(workspace_start_x, 
+                                    workspace_width_in_px, 
+                                    y, 
+                                    strbuf_cstr(&sb));
+        strbuf_clear(&sb);
+        y += cgxyz.height_px;
+
+        
+        strbuf_str(&sb, "RNJ!");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -55,9 +58,7 @@ void screen_hardwarefail_render (void) {
         y += cgxyz.height_px;
         error_seen = true;
     } else if (typefail_screen & OverVoltage) {
-        strbuf_str(&sb, VOLTAGE_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, HIGHER_CYRILIC);
+        strbuf_str(&sb, "QKHXJNL");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -65,9 +66,7 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, HIGHEGO_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, THAN_LIMIT_CYRILIC);
+        strbuf_str(&sb, "B[QNJNE");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -75,7 +74,8 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, SENSORA_CYRILIC);
+        
+        strbuf_str(&sb, "M@OP_FEMHE!");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -84,11 +84,7 @@ void screen_hardwarefail_render (void) {
         y += cgxyz.height_px;
         error_seen = true;
     } else if (typefail_screen & UnderCurrent) {
-        strbuf_str(&sb, CURRENT_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, LOWER_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, LOWEGO_CYRILIC);
+        strbuf_str(&sb, "NRPHV@REKM[I");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -96,9 +92,7 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, THAN_LIMIT_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, SENSORA_CYRILIC);
+        strbuf_str(&sb, "RNJ!");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -107,9 +101,7 @@ void screen_hardwarefail_render (void) {
         y += cgxyz.height_px;
         error_seen = true;
     } else if (typefail_screen & UnderVoltage) {
-        strbuf_str(&sb, VOLTAGE_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, LOWER_CYRILIC);
+        strbuf_str(&sb, "NRPHV@REKMNE");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -117,17 +109,7 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, LOWEGO_CYRILIC);
-        strbuf_char(&sb, ' ');
-        strbuf_str(&sb, THAN_LIMIT_CYRILIC);
-        fb_draw_string_centered_xy(workspace_start_x, 
-                                    workspace_width_in_px, 
-                                    y, 
-                                    strbuf_cstr(&sb));
-        strbuf_clear(&sb);
-        y += cgxyz.height_px;
-
-        strbuf_str(&sb, SENSORA_CYRILIC);
+        strbuf_str(&sb, "M@OP_FEMHE!");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -136,7 +118,7 @@ void screen_hardwarefail_render (void) {
         y += cgxyz.height_px;
         error_seen = true;
     } else if (typefail_screen & MathOverflow) {
-        strbuf_str(&sb, OVERFLOW_CYRILIC);
+        strbuf_str(&sb, "Onkswemn qkhxjnl");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -144,15 +126,7 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, REGISTERS_CYRILIC);
-        fb_draw_string_centered_xy(workspace_start_x, 
-                                    workspace_width_in_px, 
-                                    y, 
-                                    strbuf_cstr(&sb));
-        strbuf_clear(&sb);
-        y += cgxyz.height_px;
-
-        strbuf_str(&sb, SENSORA_CYRILIC);
+        strbuf_str(&sb, "ank|xne gm`wemhe!");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -161,7 +135,7 @@ void screen_hardwarefail_render (void) {
         y += cgxyz.height_px;
         error_seen = true;
     } else if (typefail_screen & MemoryError) {
-        strbuf_str(&sb, MEMORY_ERROR_CYRILIC);
+        strbuf_str(&sb, "Wrn-rn onxkn");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 
@@ -169,7 +143,7 @@ void screen_hardwarefail_render (void) {
         strbuf_clear(&sb);
         y += cgxyz.height_px;
 
-        strbuf_str(&sb, SENSORA_CYRILIC);
+        strbuf_str(&sb, "me r`j!");
         fb_draw_string_centered_xy(workspace_start_x, 
                                     workspace_width_in_px, 
                                     y, 

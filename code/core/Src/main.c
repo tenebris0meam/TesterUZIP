@@ -95,6 +95,10 @@ static bool Hardware_Init (void) {
         return false;
     }
 
+    if (!power_manager_init()) {
+        return false;
+    }
+
     return true;
 }
 
@@ -119,9 +123,6 @@ static bool Software_Init () {
 
     proccessor_init_state();
 
-    if (!power_manager_init()) {
-        return false;
-    }
     return true;
 }
 

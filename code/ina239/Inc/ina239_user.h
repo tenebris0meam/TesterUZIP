@@ -11,6 +11,7 @@ INA239_Handle_t *INA239_GetInstance (void);
 /**
  * @brief Полная инициализация INA239: проверка ID, сброс, режим shutdown (50 мкс на канал, без усреднения), SHUNT_CAL = 0, защёлка ALERT.
  * @return false при ошибке обмена или неверном ID
+ * @mermaidfile ina239_maininit.mmd
  */
 bool INA239_MainInit (void);
 /**

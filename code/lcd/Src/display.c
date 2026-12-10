@@ -39,7 +39,7 @@ bool display_init (void) {
     workspace_width_in_chars = workspace_width_in_px / cgxyz.width_px;
     workspace_height_in_chars = workspace_height_in_px / cgxyz.height_px;
 
-    linebuffer_size = workspace_width_in_px + 1; // дополнительный '\0' для си-строк
+    linebuffer_size = workspace_width_in_chars + 1; // дополнительный '\0' для си-строк
     linebuffer = (char *)malloc(linebuffer_size);
     if (!linebuffer) {
         return false;

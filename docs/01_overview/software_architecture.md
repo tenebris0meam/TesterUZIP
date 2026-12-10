@@ -67,35 +67,7 @@
 
 ### Диаграмма переходов
 
-```mermaid
-stateDiagram-v2
-    HardReset --> Idle_Setting
-
-    Idle_Setting --> Commutation : Enter на экране подтверждения теста
-    Commutation --> Generation : RJ45/K1
-    Commutation --> MultiPoleWaitAlert : Щупы
-
-    MultiPoleWaitAlert --> MultiPoleCountdown : AlertActive (подтверждение готовности)
-    MultiPoleCountdown --> Generation : обратный отсчёт завершён
-
-    Generation --> TestPassed : Ток в норме
-    Generation --> TestFailed : Ток велик
-
-    TestPassed --> Commutation : Проверки ещё остались
-    TestPassed --> TestSequenceComplete : Проверок больше нет
-
-    TestFailed --> Commutation : Проверки ещё остались
-    TestFailed --> TestSequenceComplete : Проверок больше нет
-    TestSequenceComplete --> Idle_Setting : Enter на экране завершения
-
-    HardwareFail --> Idle_Setting : оператор подтвердил, что увидел ошибку
-
-    note right of HardwareFail
-        Из любого состояния по AlertActive
-        (аппаратная авария от ALERT INA239,
-        приходит из TIM1_BRK_IRQHandler).
-    end note
-```
+\mermaidfile states_diagram.mmd
 
 ### Ключевые переходы и их логика
 
@@ -163,51 +135,7 @@ stateDiagram-v2
 
 Код организован в четыре слоя, от бизнес-логики к аппаратуре. Такое разделение упрощает тестирование и замену компонентов.
 
-```mermaid
-flowchart TB
-    subgraph L1["Слой 1: Бизнес-логика (FSM)"]
-        direction LR
-        PROC["proccessor.c/.h"] ~~~
-        STATES["states/*.c"]
-    end
-
-    subgraph L2["Слой 2: Сервисы и модули"]
-        direction TB
-        subgraph L2A["Процессорные сервисы"]
-            direction LR
-            MODEL["model.c"] ~~~
-            RESOLVER["resolver.c"] ~~~
-            MULTI["multi_pole_test.c"]
-        end
-        subgraph L2B["Пользовательский интерфейс"]
-            direction LR
-            DISPLAY["display.c"] ~~~
-            KEYB["keyboard.c"] ~~~
-            BUZZ["buzzer.c"] 
-        end
-        direction LR
-        CALC["calc.c"] ~~~
-        CONFIG["configurator.c"] ~~~
-        COMMUT["commutator.c"]
-    end
-
-    subgraph L3["Слой 3: Драйверы и интерфейсы"]
-        direction LR
-        INA_USER["ina239_user.c"] ~~~
-        SPI["spi.c"] ~~~
-        DMA["dma.c"] ~~~
-        TIM["tim.c"] ~~~
-        GPIO["gpio.c"] ~~~
-        LCD["lcd/"]
-    end
-
-    subgraph L4["Слой 4: Аппаратура"]
-        direction LR
-        CORE["core/<br/>CMSIS, LL, startup,<br/>stm32f1xx_it.c"]
-    end
-
-    L1 ~~~ L2 ~~~ L3 ~~~ L4
-```
+\mermaidfile layers_diagram.mmd
 
 ### Соответствие модулей слоям
 

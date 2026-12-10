@@ -3008,7 +3008,7 @@ MERMAID_JS_URL         = https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.es
 # contain Mermaid files that are included in the documentation (see the
 # \mermaidfile command).
 
-MERMAIDFILE_DIRS       =
+MERMAIDFILE_DIRS       = docs/diagrams
 
 # The DOT_GRAPH_MAX_NODES tag can be used to set the maximum number of nodes
 # that will be shown in the graph. If the number of nodes in a graph becomes

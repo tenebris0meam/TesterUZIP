@@ -37,15 +37,18 @@ void screen_testconfirm_render (void) {
     cur_y += 2 * cgxyz.height_px;
     // пропускаем 2 строки для красоты
 
-    if (test_runtime.current_device->connector_id != (uint8_t)Probe) {
-        strbuf_clear(&sb);
-        strbuf_str(&sb, INTERFACE_CYRILIC);
-        fb_draw_string_centered_xy(workspace_start_x, 
-                                    workspace_width_in_px, 
-                                    cur_y, 
-                                    strbuf_cstr(&sb));
-        cur_y += cgxyz.height_px;
+    strbuf_clear(&sb);
+    switch (test_runtime.current_device->connector_id) {
+        case Probe: strbuf_str(&sb, "Yso|"); break;
+        case K1: strbuf_str(&sb, INTERFACE_CYRILIC); break;
+        case RJ45: strbuf_str(&sb, "O`rw-jnpd"); break;
+        default: break;
     }
+    fb_draw_string_centered_xy(workspace_start_x, 
+                               workspace_width_in_px, 
+                               cur_y, 
+                               strbuf_cstr(&sb));
+    cur_y += cgxyz.height_px;
 
     strbuf_clear(&sb);
     if (test_runtime.current_device->connector_id == RJ45) {

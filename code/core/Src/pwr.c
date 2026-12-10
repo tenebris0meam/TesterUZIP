@@ -64,6 +64,7 @@ static bool exti_config_pin (const Pin_TypeDef *pin) {
         // В pin->pin попало невалидное значение
         return false;
     }
+    NVIC_SetPriority(irq, 15);
     NVIC_EnableIRQ(irq);
     return true;
 }

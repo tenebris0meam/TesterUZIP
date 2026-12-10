@@ -3,6 +3,10 @@
 
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_MANUAL
+ * @{
+ */
 /** @brief Загрузить текущую уставку и выбрать старший разряд. */
 void screen_generator_settings_on_enter(void);
 /** @brief Вызывается при уходе с экрана «Настройка генератора». */
@@ -15,4 +19,5 @@ void screen_generator_settings_render(void);
  */
 ScreenID screen_generator_settings_handle_event(InputEvent event);
 
+/** @} */
 #endif /* SCREEN_GENERATOR_SETTINGS_H_ */

@@ -3,6 +3,16 @@
 
 #include "gpio.h"
 
+/**
+ * @defgroup COMMUTATOR_MUX Мультиплексоры
+ * @brief Два мультиплексора линий данных (плюс и минус).
+ * @ingroup COMMUTATOR
+ */
+/**
+ * @addtogroup COMMUTATOR_MUX
+ * @{
+ */
+/** @brief Адрес линии мультиплексора. */
 typedef enum {
     ActiveLine1,
     ActiveLine2,
@@ -22,8 +32,8 @@ typedef struct {
     const Pin_TypeDef *const C;  /**< Адресный вход C (старший разряд) */
 } Multiplexer_TypeDef;
 
-extern const Multiplexer_TypeDef MUX_POS;
-extern const Multiplexer_TypeDef MUX_NEG;
+extern const Multiplexer_TypeDef MUX_POS;  ///< Мультиплексор плюсовой линии.
+extern const Multiplexer_TypeDef MUX_NEG;  ///< Мультиплексор минусовой линии.
 
 /**
  * @brief Выставить адрес линии на входах A, B, C мультиплексора.
@@ -45,7 +55,9 @@ void mux_disable_operation (const Multiplexer_TypeDef *mux);
 /**
  * @brief Запретить работу мультиплексора без задержки (для аварийного пути).
  * @param mux мультиплексор
+ * @ingroup FAULT_HANDLING
  */
 void mux_forcedisable_operation (const Multiplexer_TypeDef *mux);
 
+/** @} */
 #endif /* MUX_H */

@@ -1,6 +1,11 @@
 ﻿#include "stm32f103xb.h"
 #include "delay.h"
 
+/**
+ * @addtogroup CORE_DELAY
+ * @{
+ */
+/** @brief Число задач отсчёта времени. */
 #define DELAY_MAX_TASKS (32)
 
 /** @brief Задача отсчёта времени по счётчику тактов DWT->CYCCNT. */
@@ -10,9 +15,12 @@ typedef struct {
     bool is_expired;  /**< Задача свободна или время вышло */
 } DelayTask;
 
+/** @brief Таблица задач. */
 static volatile DelayTask tasks[DELAY_MAX_TASKS] = { 0 };
 
+/** @brief Тактов ядра в микросекунде. */
 static uint32_t coeff_us2tick = 0;
+/** @brief Тактов ядра в миллисекунде. */
 static uint32_t coeff_ms2tick = 0;
 
 void delay_init (uint32_t SystemCoreClock_Hz) {
@@ -106,4 +114,4 @@ void delay_us (uint32_t us) {
         while (delay_is_not_yet_expired(delay_id)) {}
     }
     return;
-}
+}/** @} */

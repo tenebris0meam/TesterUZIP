@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_SELECTION
+ * @{
+ */
 /** @brief Скопировать выбор оператора и установить курсор на выбранную серию. */
 void screen_checkdevice_series_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Выбор серии». */
@@ -16,4 +20,5 @@ void screen_checkdevice_series_render (void);
  */
 ScreenID screen_checkdevice_series_handle_event (InputEvent);
 
+/** @} */
 #endif /* SCREEN_CHECKDEVICE_SERIES_H_ */

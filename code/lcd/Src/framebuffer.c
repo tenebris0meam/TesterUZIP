@@ -5,6 +5,10 @@
 #include <stdbool.h>
 
 /**
+ * @addtogroup LCD_FRAMEBUFFER
+ * @{
+ */
+/**
  * @brief Буфер одной полосы - единственная память кадра в ОЗУ.
  */
 static uint8_t band[FB_WIDTH];
@@ -17,9 +21,13 @@ static uint8_t band_top = 0;
 
 /** @brief Текущий шрифт. */
 static const uint8_t *font_table = 0;
+/** @brief Ширина знакоместа текущего шрифта. */
 static uint8_t font_width = 0;
+/** @brief Высота знакоместа текущего шрифта. */
 static uint8_t font_height = 0;
+/** @brief Код первого символа текущего шрифта. */
 static uint8_t font_first = 0;
+/** @brief Код последнего символа текущего шрифта. */
 static uint8_t font_last = 0;
 
 /** @brief Байт на колонку глифа: высота шрифта, округлённая вверх до байта. */
@@ -320,23 +328,38 @@ void fb_draw_bitmap (uint8_t x,
 }
 
 /* ===== Скроллбар: геометрия (правый край экрана) ===== */
+/** @brief Скроллбар: ширина зазора, пикселей. */
 #define SB_GAP_W      1u
+/** @brief Скроллбар: ширина левой рамки. */
 #define SB_FRAME_L_W  1u
+/** @brief Скроллбар: ширина трека. */
 #define SB_BAR_W      3u
+/** @brief Скроллбар: ширина правой рамки. */
 #define SB_FRAME_R_W  1u
+/** @brief Скроллбар: полная ширина. */
 #define SB_TOTAL_W    (SB_GAP_W + SB_FRAME_L_W + SB_BAR_W + SB_FRAME_R_W) /* 6 */
 
+/** @brief Скроллбар: x зазора. */
 #define SB_X_GAP      ((uint8_t)(FB_WIDTH - SB_TOTAL_W))              /* 122 */
+/** @brief Скроллбар: x левой рамки. */
 #define SB_X_FRAME_L  ((uint8_t)(SB_X_GAP + SB_GAP_W))                /* 123 */
+/** @brief Скроллбар: x левого края трека. */
 #define SB_X_BAR_L    ((uint8_t)(SB_X_FRAME_L + SB_FRAME_L_W))        /* 124 */
+/** @brief Скроллбар: x правого края трека. */
 #define SB_X_BAR_R    ((uint8_t)(SB_X_BAR_L + SB_BAR_W - 1u))         /* 126 */
+/** @brief Скроллбар: x правой рамки. */
 #define SB_X_FRAME_R  ((uint8_t)(SB_X_BAR_R + 1u))                    /* 127 */
 
+/** @brief Скроллбар: y верхней рамки. */
 #define SB_Y_FRAME_T  0u
+/** @brief Скроллбар: y верха трека. */
 #define SB_Y_BAR_T    1u
+/** @brief Скроллбар: y низа трека. */
 #define SB_Y_BAR_B    ((uint8_t)(FB_HEIGHT - 2u))                     /* 62 */
+/** @brief Скроллбар: y нижней рамки. */
 #define SB_Y_FRAME_B  ((uint8_t)(FB_HEIGHT - 1u))                     /* 63 */
 
+/** @brief Скроллбар: минимальная высота бегунка, пикселей. */
 #define SB_MIN_BAR_H  4u
 
 void fb_draw_scrollbar (uint16_t total, uint16_t first, uint16_t visible) {
@@ -397,4 +420,4 @@ void fb_draw_scrollbar (uint16_t total, uint16_t first, uint16_t visible) {
         }
     }
     return;
-}
+}/** @} */

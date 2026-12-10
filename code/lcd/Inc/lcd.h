@@ -6,6 +6,20 @@
 #include <stdint.h>
 
 /**
+ * @defgroup LCD Дисплей и интерфейс оператора
+ * @brief Драйвер дисплея, построчная отрисовка, шрифты, экраны и события ввода.
+ * @see @ref lcd
+ */
+/**
+ * @defgroup LCD_DRIVER Драйвер NT75451
+ * @brief Контроллер дисплея 128x64 по SPI2.
+ * @ingroup LCD
+ */
+/**
+ * @addtogroup LCD_DRIVER
+ * @{
+ */
+/**
  * @file lcd.h
  * @brief Драйвер контроллера NT75451 (монохромный экран 128x64) по SPI2.
  *
@@ -46,4 +60,5 @@ void lcd_command (uint8_t cmd);
  */
 void lcd_write_band (uint8_t bank, const uint8_t *data, uint8_t len);
 
+/** @} */
 #endif /* LCD_H_ */

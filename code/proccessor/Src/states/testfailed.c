@@ -2,6 +2,10 @@
 #include "model.h"
 #include "input_events.h"
 
+/**
+ * @addtogroup STATE_RESULT
+ * @{
+ */
 void proccessor_testfailed_on_enter (void) {
     model_handle_test_result();
     return;
@@ -26,4 +30,4 @@ State proccessor_testfailed_handle_event (Event event) {
         case TestDeniedByUser: return Idle_Setting;
         default: return TestFailed;
     }
-}
+}/** @} */

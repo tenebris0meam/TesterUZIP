@@ -6,8 +6,18 @@
 #include "stm32f103xb.h"
 #include "stm32f1xx.h"
 
-#define FLASH_PAGE_LEN (0x0400UL)
+/**
+ * @defgroup CORE_FLASH Flash
+ * @brief Стирание и запись внутренней Flash-памяти.
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_FLASH
+ * @{
+ */
+#define FLASH_PAGE_LEN (0x0400UL)  ///< Размер страницы Flash, байт.
 
+/** @brief Результат операции с Flash. */
 typedef enum {
     Flash_OK, 
     Flash_Busy, 
@@ -109,4 +119,5 @@ static inline void *flash_get_address (uint8_t page_id) {
     return (void *)(FLASH_BASE + page_id * FLASH_PAGE_LEN);
 }
 
+/** @} */
 #endif /* FLASH_H_ */

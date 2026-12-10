@@ -11,6 +11,10 @@
 
 
 
+/**
+ * @addtogroup CORE_TIM
+ * @{
+ */
 bool TIM1_Init (void) {
     /* Включаем тактирование TIM1 */
     LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_TIM1);
@@ -291,3 +295,5 @@ void TIM2_Stop (void) {
     NVIC_DisableIRQ(TIM2_IRQn);
     LL_TIM_DisableCounter(TIM2);
 }
+
+/** @} */

@@ -4,9 +4,19 @@
 #include "proccessor.h"
 #include "model.h"
 
-extern int32_t voltage_max_uV;
-extern int32_t voltage_max_buf[MAX_TESTS_FOR_ONE_GDT];
-extern volatile uint8_t test_id;
+/**
+ * @defgroup STATE_GENERATION Generation
+ * @brief Генерация напряжения: проверка TVS, варисторов, разрядников и ручные режимы.
+ * @ingroup PROC_STATES
+ * @see @ref generation
+ */
+/**
+ * @addtogroup STATE_GENERATION
+ * @{
+ */
+extern int32_t voltage_max_uV;  ///< Максимум напряжения текущего пуска разрядника, мкВ.
+extern int32_t voltage_max_buf[MAX_TESTS_FOR_ONE_GDT];  ///< Максимумы напряжения по пускам разрядника, мкВ.
+extern volatile uint8_t test_id;  ///< Номер текущего пуска разрядника.
 
 /** @brief Подготовка генерации для проверки: регулятор, режим calc (для разрядника - порог шунта 2 мА), окно напряжений, развёртка, INA239, TIM3 и ШИМ. При любой ошибке обесточивает генерацию и поднимает ::ReturnToIdle. */
 void proccessor_generation_on_enter_checkdevice (void);
@@ -30,6 +40,7 @@ State proccessor_generation_handle_event_checkdevice_for_GDT (Event);
 /** @brief Выход из Generation для разрядника: обесточивает генерацию, переводит INA239 в shutdown, размыкает коммутацию, сбрасывает регулятор. */
 void proccessor_generation_on_exit_checkdevice_for_GDT (void);
 
+/** @brief Статус измерения омметра. */
 typedef enum {
     Ommeter_Invalid,
     Ommeter_Valid,
@@ -92,4 +103,5 @@ void proccessor_generation_proccess_generator (void);
  */
 State proccessor_generation_handle_event_generator (Event);
 
+/** @} */
 #endif /* GENERATION_H_ */

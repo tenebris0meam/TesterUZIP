@@ -6,9 +6,29 @@
 
 #include <stdbool.h>
 
+/**
+ * @defgroup PROCCESSOR Автомат проверки
+ * @brief Конечный автомат проверки прибора и модель данных.
+ * @see @ref proccessor
+ */
+/**
+ * @defgroup PROC_FSM Автомат: состояния и события
+ * @brief Таблица состояний, события, очередь событий и общие шаги проверки.
+ * @ingroup PROCCESSOR
+ */
+/**
+ * @defgroup PROC_STATES Состояния автомата
+ * @brief Обработчики состояний on_enter, on_exit, proccess и handle_event.
+ * @ingroup PROCCESSOR
+ */
+/**
+ * @addtogroup PROC_FSM
+ * @{
+ */
 /** @brief Сколько шагов укладывается в диапазон MiV..MaV. */
 #define GENERATION_MAX_STEPS (10U)
 
+/** @brief Состояния автомата проверки. */
 typedef enum {
     Idle_Setting, 
     Commutation, 
@@ -57,6 +77,10 @@ typedef enum {
     Event_Count
 } Event;
 
+/**
+ * @brief Причины аппаратной аварии (битовая маска).
+ * @ingroup FAULT_HANDLING
+ */
 typedef enum {
     NoFail,
     UnderCurrent = (1UL << 0), 
@@ -80,6 +104,10 @@ typedef struct {
 extern FiniteStateMachine proccessor[State_Count];
 /** @brief Событие, ожидающее разбора; ::Event_Count - события нет. */
 extern volatile Event current_event;
+/**
+ * @brief Причины аппаратной аварии (маска ::TypeFail).
+ * @ingroup FAULT_HANDLING
+ */
 extern volatile TypeFail typefail;
 // extern uint8_t generation_step;
 
@@ -112,7 +140,10 @@ bool proccessor_setup_lines (void);
 void proccessor_raise_after_result (void);
 /** @brief Обесточить генерацию: остановить ШИМ, обнулить скважность, дождаться разряда конденсатора, остановить TIM3. Содержит ожидание (до 1 с), из прерывания не вызывать. */
 void proccessor_shutdown_generation (void);
-/** @brief Остановить ШИМ и обнулить скважность без ожидания разряда (для аварийного пути). */
+/**
+ * @brief Остановить ШИМ и обнулить скважность без ожидания разряда (для аварийного пути).
+ * @ingroup FAULT_HANDLING
+ */
 void proccessor_force_shutdown_generation (void);
 /** @brief Ждать (до 1 с), пока напряжение на входе INA239 не упадёт ниже 0.5 В, а ток - ниже 20 мкА. */
 void proccessor_wait_cap_discharge (void);
@@ -139,7 +170,10 @@ static inline bool proccessor_raise_event (Event event) {
     }
 }
 
-/** @brief Поднять событие, вытеснив то, что ждало разбора. Для аварии. */
+/**
+ * @brief Поднять событие, вытеснив то, что ждало разбора. Для аварии.
+ * @ingroup FAULT_HANDLING
+ */
 static inline void proccessor_force_raise_event (Event event) {
     enter_critsec();
     current_event = event;
@@ -174,4 +208,5 @@ static inline Event proccessor_take_event (void) {
     return event;
 }
 
+/** @} */
 #endif /* PROCCESSOR_H_ */

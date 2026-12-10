@@ -68,11 +68,21 @@
 
 /* USER CODE END EV */
 
+/**
+ * @defgroup CORE_IRQ Прерывания и исключения
+ * @brief Обработчики исключений Cortex-M3 и прерываний периферии.
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_IRQ
+ * @{
+ */
 /******************************************************************************/
 /*           Cortex-M3 Processor Interruption and Exception Handlers          */
 /******************************************************************************/
 /**
  * @brief This function handles Non maskable interrupt.
+ * @ingroup FAULT_HANDLING
  */
 void NMI_Handler(void)
 {
@@ -88,6 +98,7 @@ void NMI_Handler(void)
 
 /**
  * @brief This function handles Hard fault interrupt.
+ * @ingroup FAULT_HANDLING
  */
 void HardFault_Handler(void)
 {
@@ -103,6 +114,7 @@ void HardFault_Handler(void)
 
 /**
  * @brief This function handles Memory management fault.
+ * @ingroup FAULT_HANDLING
  */
 void MemManage_Handler(void)
 {
@@ -118,6 +130,7 @@ void MemManage_Handler(void)
 
 /**
  * @brief This function handles Prefetch fault, memory access fault.
+ * @ingroup FAULT_HANDLING
  */
 void BusFault_Handler(void)
 {
@@ -133,6 +146,7 @@ void BusFault_Handler(void)
 
 /**
  * @brief This function handles Undefined instruction or illegal state.
+ * @ingroup FAULT_HANDLING
  */
 void UsageFault_Handler(void)
 {
@@ -206,6 +220,10 @@ void SysTick_Handler(void)
 /******************************************************************************/
 
 /* USER CODE BEGIN 1 */
+/**
+ * @brief Аппаратная авария: Break TIM1 по ALERT INA239. Запрещает собственное прерывание, мгновенно размыкает коммутацию (commutator_forcedeny_commutation()) и поднимает ::AlertActive поверх любого события.
+ * @ingroup FAULT_HANDLING
+ */
 void TIM1_BRK_IRQHandler(void) {
 	/*
 	 * Сразу запрещаем собственное прерывание. У INA239 включена защёлка
@@ -227,6 +245,7 @@ void TIM1_BRK_IRQHandler(void) {
 	return;
 }
 
+/** @brief Запрос измерения у INA239 по периоду TIM3: берёт шину SPI2 и запускает обмен по DMA; если шина занята, такт пропускается. */
 void TIM3_IRQHandler (void) {
 	/* сбрасываем флаг обновления таймера */
 	LL_TIM_ClearFlag_UPDATE(TIM3);
@@ -254,6 +273,7 @@ void TIM3_IRQHandler (void) {
 	return;
 }
 
+/** @brief Канал 4 DMA1 (приём SPI2): по TC завершает обмен, по TE освобождает шину. */
 void DMA1_Channel4_IRQHandler (void) {
 	if (LL_DMA_IsActiveFlag_TE4(DMA1)) {
 		LL_DMA_ClearFlag_TE4(DMA1);
@@ -268,6 +288,7 @@ void DMA1_Channel4_IRQHandler (void) {
 	}
 }
 
+/** @brief Канал 5 DMA1 (передача SPI2): по TC завершает обмен, по TE освобождает шину. */
 void DMA1_Channel5_IRQHandler (void) {
 	if (LL_DMA_IsActiveFlag_TE5(DMA1)) {
 		LL_DMA_ClearFlag_TE5(DMA1);
@@ -282,6 +303,7 @@ void DMA1_Channel5_IRQHandler (void) {
 	}
 }
 
+/** @brief Опрос клавиатуры каждые ::POLL_PERIOD_MS. */
 void TIM4_IRQHandler (void) {
 	/* сбрасываем флаг обновления таймера */
 	LL_TIM_ClearFlag_UPDATE(TIM4);
@@ -316,3 +338,4 @@ void TIM2_IRQHandler (void) {
 }
 
 /* user code end 1 */
+/** @} */

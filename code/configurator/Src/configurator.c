@@ -4,6 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @addtogroup CONFIG_VALIDATION
+ * @{
+ */
 bool configurator_read_config (void) {
     if (params.magic != CONFIG_MAGIC) {
         return false;
@@ -43,3 +47,4 @@ bool configurator_read_config (void) {
 
     return true;
 }
+/** @} */

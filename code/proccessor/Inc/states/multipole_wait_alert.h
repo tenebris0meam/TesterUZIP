@@ -3,8 +3,17 @@
 
 #include "proccessor.h"
 
+/**
+ * @defgroup STATE_MULTIPOLE Многополюсная проверка щупами
+ * @brief Ожидание замыкания щупов по ALERT и последующий отсчёт.
+ * @ingroup PROC_STATES
+ */
+/**
+ * @addtogroup STATE_MULTIPOLE
+ * @{
+ */
 /* Значение 20U не работает */
-#define CCR_VAL_MULTIPOLE (21U)
+#define CCR_VAL_MULTIPOLE (21U)  ///< Скважность минимальной генерации при ожидании замыкания щупов.
 
 /** @brief Включает обновление экрана и запускает минимальную генерацию (::CCR_VAL_MULTIPOLE, порог шунта 500 нА), чтобы замыкание щупов вызвало ALERT. */
 void proccessor_multipole_wait_alert_on_enter(void);
@@ -18,4 +27,5 @@ void proccessor_multipole_wait_alert_process(void);
  */
 State proccessor_multipole_wait_alert_handle_event(Event event);
 
+/** @} */
 #endif /* MULTIPOLE_WAIT_ALERT_H_ */

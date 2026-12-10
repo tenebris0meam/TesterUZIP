@@ -3,10 +3,19 @@
 
 #include <stdint.h>
 
-#define FONT_FIRST_CHAR (0x20)
-#define FONT_LAST_CHAR (0x7F)
-#define FONT_CHAR_COUNT (FONT_LAST_CHAR + 1 - FONT_FIRST_CHAR)
-#define FONT_BYTES_PER_CHAR(width) (1 + 2*width)
+/**
+ * @defgroup LCD_FONTS Шрифты и логотип
+ * @brief Таблицы глифов и растр логотипа.
+ * @ingroup LCD
+ */
+/**
+ * @addtogroup LCD_FONTS
+ * @{
+ */
+#define FONT_FIRST_CHAR (0x20)  ///< Код первого символа таблицы.
+#define FONT_LAST_CHAR (0x7F)  ///< Код последнего символа таблицы.
+#define FONT_CHAR_COUNT (FONT_LAST_CHAR + 1 - FONT_FIRST_CHAR)  ///< Число символов в таблице.
+#define FONT_BYTES_PER_CHAR(width) (1 + 2*width)  ///< Байт на глиф: байт ширины и по 2 байта на колонку.
 
 /** @brief Шрифт: размер знакоместа и таблицы глифов. */
 typedef struct {
@@ -16,7 +25,8 @@ typedef struct {
     const uint8_t *font_lat;  /**< Таблица с латиницей */
 } Font_TypeDef;
 
-extern const Font_TypeDef cgxyz;
-extern const Font_TypeDef jetbrains;
+extern const Font_TypeDef cgxyz;  ///< Шрифт 6x8.
+extern const Font_TypeDef jetbrains;  ///< Шрифт JetBrains Mono (знакоместо 7x14).
 
+/** @} */
 #endif /* FONTS_H_ */

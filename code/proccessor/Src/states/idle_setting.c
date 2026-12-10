@@ -11,6 +11,11 @@
 #include "ina239_user.h"
 #include "tim.h"
 
+/**
+ * @addtogroup STATE_IDLE
+ * @{
+ */
+
 void proccessor_idle_on_enter (void) {
     /* Restore the normal overcurrent threshold after leaving manual generation. */
     (void)INA239_WriteShuntOvervoltageLimit(INA239_GetInstance(), (int16_t)SOVL_MAX);
@@ -69,3 +74,5 @@ State proccessor_idle_handle_event (Event event) {
         default: return Idle_Setting;
     }
 }
+
+/** @} */

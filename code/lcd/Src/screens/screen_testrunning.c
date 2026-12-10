@@ -7,6 +7,10 @@
 #include "framebuffer.h"
 #include "fonts.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 void screen_testrunning_on_enter (void) {
     return;
 }
@@ -61,4 +65,4 @@ ScreenID screen_testrunning_handle_event (InputEvent event) {
             return ScreenTestDenied;
         default: return ScreenTestRunning;
     }
-}
+}/** @} */

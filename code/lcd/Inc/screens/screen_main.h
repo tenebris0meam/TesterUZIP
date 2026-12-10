@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_SYSTEM
+ * @{
+ */
 /** @brief Установить курсор главного меню под текущий режим. */
 void screen_main_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Главный». */
@@ -16,4 +20,5 @@ void screen_main_render (void);
  */
 ScreenID screen_main_handle_event (InputEvent);
 
+/** @} */
 #endif /* SCREEN_MAIN_H_ */

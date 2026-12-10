@@ -28,6 +28,10 @@
 
 #include <stdint.h>
 
+/**
+ * @addtogroup LCD_SCREENS
+ * @{
+ */
 const Screen_TypeDef screens[ScreenCount] = {
     [ScreenHello] = {
         .on_enter = screen_hello_on_enter,
@@ -317,4 +321,4 @@ void screen_render_name_list (const char *first_word,
         fb_draw_scrollbar(cursor.count, cursor.window_first, workspace_height_in_chars - 2);
     }
     return;
-}
+}/** @} */

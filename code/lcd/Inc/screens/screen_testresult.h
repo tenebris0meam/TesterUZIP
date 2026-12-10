@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 /** @brief Установить курсор на ранее выбранную проверку. */
 void screen_testresult_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Итоги». */
@@ -16,4 +20,5 @@ void screen_testresult_render (void);
  */
 ScreenID screen_testresult_handle_event (InputEvent);
 
+/** @} */
 #endif /* SCREEN_TESTRESULT_H_ */

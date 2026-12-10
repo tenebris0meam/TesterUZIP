@@ -7,6 +7,10 @@
 /* ----------------------- Public Functions --------------------------- */
 /* -------------------------------------------------------------------- */
 
+/**
+ * @addtogroup PROC_RESOLVER
+ * @{
+ */
 void resolver_set_GDT (void) {
     proccessor[Generation].proccess = proccessor_generation_proccess_checkdevice_for_GDT;
     proccessor[Generation].handle_event = proccessor_generation_handle_event_checkdevice_for_GDT;
@@ -111,4 +115,5 @@ void resolver_set_new_mode (Modes_TypeDef new_mode) {
         default: return;
     }
 }
+/** @} */
 #endif

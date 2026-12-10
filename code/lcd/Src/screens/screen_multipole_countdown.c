@@ -8,6 +8,10 @@
 #include "proccessor.h"
 #include "strings_def.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 void screen_multipole_countdown_on_enter(void) {
     return;
 }
@@ -59,3 +63,4 @@ ScreenID screen_multipole_countdown_handle_event (InputEvent event) {
         default: return ScreenMultiPoleCountdown;
     }
 }
+/** @} */

@@ -3,6 +3,10 @@
 
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 /** @brief Вызывается при переходе на экран «Отсчёт после замыкания щупов». */
 void screen_multipole_countdown_on_enter(void);
 /** @brief Вызывается при уходе с экрана «Отсчёт после замыкания щупов». */
@@ -15,4 +19,5 @@ void screen_multipole_countdown_render(void);
  */
 ScreenID screen_multipole_countdown_handle_event(InputEvent event);
 
+/** @} */
 #endif /* SCREEN_MULTIPOLE_COUNTDOWN_H_ */

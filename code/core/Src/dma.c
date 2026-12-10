@@ -7,14 +7,25 @@
 #include <stdint.h>
 #include "critical_section.h"
 
+/**
+ * @addtogroup CORE_DMA
+ * @{
+ */
+/** @brief CYCCNT начала ожидания. */
 uint32_t start_tick_dma;
+/** @brief Время ожидания канала DMA, тактов ядра (500 мкс). */
 const uint32_t dma_delay_tick = 30000; // 500 мкс
 
+/** @brief Запомнить момент начала ожидания. */
 static inline void dma_update_watchdog (void) {
     start_tick_dma = DWT->CYCCNT;
     return;
 }
 
+/**
+ * @brief Проверить, не вышло ли время ожидания включения или выключения канала.
+ * @return true, если время вышло
+ */
 static inline bool dma_is_expired_watchdog (void) {
     uint32_t cur_tick = DWT->CYCCNT;
     if (start_tick_dma > cur_tick) {
@@ -200,4 +211,4 @@ bool DMA1_SPI2TX_Stop (void) {
         exit_critsec();
         return false;
     }
-}
+}/** @} */

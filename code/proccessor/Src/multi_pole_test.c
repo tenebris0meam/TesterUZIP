@@ -2,7 +2,13 @@
 #include "stm32f103xb.h"
 #include "system_stm32f1xx.h"
 
+/**
+ * @addtogroup STATE_MULTIPOLE
+ * @{
+ */
+/** @brief CYCCNT начала отсчёта. */
 static uint32_t countdown_started_cycles;
+/** @brief Запущен ли отсчёт. */
 static bool countdown_started;
 
 void multi_pole_test_start_countdown(void)
@@ -31,3 +37,4 @@ bool multi_pole_test_countdown_finished(void)
 {
     return countdown_started && (multi_pole_test_countdown_remaining() == 0U);
 }
+/** @} */

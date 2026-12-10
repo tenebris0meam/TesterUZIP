@@ -24,13 +24,19 @@
 #include "proccessor.h"
 
 
+/**
+ * @addtogroup CORE
+ * @{
+ */
 
+/** @brief Отключить JTAG, оставить SWD: освобождает PA15, PB3 и PB4. */
 static void disable_JTAG (void) {
     LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_AFIO);
     LL_GPIO_AF_Remap_SWJ_NOJTAG();
     return;
 }
 
+/** @brief Настройка тактирования: HSE через PLL до 60 МГц, APB1 30 МГц, APB2 60 МГц, два такта ожидания Flash; инициализирует delay. */
 void SystemClock_Config (void) {
     LL_FLASH_SetLatency(LL_FLASH_LATENCY_2);
     while (LL_FLASH_GetLatency() != LL_FLASH_LATENCY_2) { }
@@ -66,6 +72,10 @@ void SystemClock_Config (void) {
     return;
 }
 
+/**
+ * @brief Инициализация периферии: GPIO, TIM1, TIM3, TIM4, SPI2, DMA1.
+ * @return false при первой ошибке
+ */
 static bool Hardware_Init (void) {
     if (!GPIO_Init()) {
         return false;
@@ -102,6 +112,10 @@ static bool Hardware_Init (void) {
     return true;
 }
 
+/**
+ * @brief Инициализация программной части: конфигурация, INA239, дисплей, регулятор, клавиатура, автомат.
+ * @return false при первой ошибке
+ */
 static bool Software_Init () {
     if (!configurator_read_config()) {
         return false;
@@ -130,6 +144,7 @@ static bool Software_Init () {
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wmain-return-type"
+/** @brief Точка входа: тактирование, инициализация и главный цикл (события автомата, зуммер, дисплей). Не возвращается. */
 __attribute__((noreturn)) void main (void) {
     disable_JTAG();
     SystemClock_Config();
@@ -173,3 +188,5 @@ __attribute__((noreturn)) void Error_Handler (void) {
         delay_ms(500);
     }
 }
+
+/** @} */

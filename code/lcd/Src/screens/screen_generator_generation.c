@@ -10,6 +10,15 @@
 #include "strings_def.h"
 #include <string.h>
 
+/**
+ * @addtogroup SCREENS_MANUAL
+ * @{
+ */
+/**
+ * @brief Нарисовать строку по центру экрана.
+ * @param text строка
+ * @param y координата y
+ */
 static void draw_centered_generator(const char *text, uint8_t y) {
     uint8_t x;
     screen_get_center_from_string(&x, (uint8_t)strlen(text));
@@ -78,4 +87,5 @@ ScreenID screen_generator_generation_handle_event(InputEvent event) {
         default: return ScreenGeneratorGeneration;
     }
 }
+/** @} */
 #endif

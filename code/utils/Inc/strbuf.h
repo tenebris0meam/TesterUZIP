@@ -4,6 +4,15 @@
 #include <stdint.h>
 
 /**
+ * @defgroup UTILS_STRBUF Построитель строк
+ * @brief Сборка строк с проверкой границ буфера.
+ * @ingroup UTILS
+ */
+/**
+ * @addtogroup UTILS_STRBUF
+ * @{
+ */
+/**
  * @brief Построитель строк с проверкой границ буфера.
  * @details Замена sprintf/strcpy/strcat для отрисовки экранов.
  */
@@ -39,6 +48,8 @@ void strbuf_strn (StrBuf_TypeDef *sb, const char *str, uint32_t len);
 
 /**
  * @brief Дописать беззнаковое число в десятичном виде.
+ * @param sb построитель
+ * @param val значение
  * @param min_digits минимальное число разрядов, слева дополняется нулями
  *                   (min_digits = 3 даёт поведение "%03u", 0 или 1 - "%u")
  */
@@ -49,4 +60,5 @@ static inline char *strbuf_cstr (StrBuf_TypeDef *sb) {
     return sb->buf;
 }
 
+/** @} */
 #endif /* STRBUF_H_ */

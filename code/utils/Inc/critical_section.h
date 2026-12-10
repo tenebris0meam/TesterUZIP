@@ -4,7 +4,16 @@
 #include "cmsis_compiler.h"
 #include <stdbool.h>
 
-extern volatile uint32_t mask;
+/**
+ * @defgroup UTILS_CRITSEC Критические секции
+ * @brief Запрет и восстановление прерываний.
+ * @ingroup UTILS
+ */
+/**
+ * @addtogroup UTILS_CRITSEC
+ * @{
+ */
+extern volatile uint32_t mask;  ///< Сохранённое значение PRIMASK.
 
 /** @brief Войти в критическую секцию: сохранить PRIMASK в общую переменную ::mask и запретить прерывания. Вложенность не поддерживается: сохранённое значение одно на всех. */
 static inline void enter_critsec (void) {
@@ -19,4 +28,5 @@ static inline void exit_critsec (void) {
     return;
 }
 
+/** @} */
 #endif /* CRITICAL_SECTION_H_ */

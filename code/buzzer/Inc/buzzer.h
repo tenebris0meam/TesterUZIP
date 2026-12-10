@@ -3,6 +3,15 @@
 
 #include "gpio.h"
 
+/**
+ * @defgroup BUZZER Зуммер
+ * @brief Звуковой сигнал.
+ * @see @ref buzzer
+ */
+/**
+ * @addtogroup BUZZER
+ * @{
+ */
 /** @brief Описание зуммера. */
 typedef struct {
     const Pin_TypeDef *const pin;  /**< Пин зуммера (открытый сток, звук при низком уровне) */
@@ -21,6 +30,7 @@ void buzzer_routine (void);
  */
 bool buzzer_is_beep_in_operation (void);
 
-extern const Buzzer_TypeDef buzzer;
+extern const Buzzer_TypeDef buzzer;  ///< Зуммер платы.
 
+/** @} */
 #endif /* BUZZER_H_ */

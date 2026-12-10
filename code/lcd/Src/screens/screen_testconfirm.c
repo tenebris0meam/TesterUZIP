@@ -1,11 +1,17 @@
 ﻿#include "screens/screen_testconfirm.h"
+#include "params.h"
 #include "screens.h"
+#include "strbuf.h"
 #include "strings_def.h"
 #include "fonts.h"
 #include "framebuffer.h"
 #include "proccessor.h"
 #include "model.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 void screen_testconfirm_on_enter (void) {
     return;
 }
@@ -95,4 +101,4 @@ ScreenID screen_testconfirm_handle_event (InputEvent event) {
             }
         default: return ScreenTestConfirm;
     }
-}
+}/** @} */

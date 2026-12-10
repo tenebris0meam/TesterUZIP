@@ -4,6 +4,10 @@
 #include <stdint.h>
 
 /**
+ * @addtogroup LCD_FONTS
+ * @{
+ */
+/**
  * @file tachyon_logo.h
  * @brief Логотип экрана приветствия.
  * @details Сам массив лежит в tachyon_logo.c. Раскладка совпадает с раскладкой
@@ -20,4 +24,5 @@
 /** @brief Растр логотипа экрана приветствия. */
 extern const uint8_t logo[LOGO_WIDTH * LOGO_HEIGHT / 8];
 
+/** @} */
 #endif /* TACHYON_LOGO_H_ */

@@ -4,6 +4,15 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @defgroup LCD_CURSOR Курсор и списки
+ * @brief Прямоугольники пунктов списка и состояние курсора.
+ * @ingroup LCD
+ */
+/**
+ * @addtogroup LCD_CURSOR
+ * @{
+ */
 /** @brief Прямоугольник одного пункта списка на экране. */
 typedef struct {
     uint8_t x;  /**< Левый край, пикселей */
@@ -90,8 +99,9 @@ uint8_t cursor_get_window_first (void);
  */
 void cursor_set_options_amount (uint8_t options_amount_new);
 
-extern Cursor_TypeDef cursor;
-extern OptionRect_TypeDef *options_strg;
-extern uint8_t options_amount;
+extern Cursor_TypeDef cursor;  ///< Курсор текущего списка.
+extern OptionRect_TypeDef *options_strg;  ///< Прямоугольники строк рабочей области (создаются в options_init()).
+extern uint8_t options_amount;  ///< Число строк списка, доступных курсору.
 
+/** @} */
 #endif /* CURSOR_H_ */

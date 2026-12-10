@@ -3,6 +3,10 @@
 
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 /** @brief Вызывается при переходе на экран «Ожидание замыкания щупов». */
 void screen_multipole_wait_on_enter(void);
 /** @brief Вызывается при уходе с экрана «Ожидание замыкания щупов». */
@@ -15,4 +19,5 @@ void screen_multipole_wait_render(void);
  */
 ScreenID screen_multipole_wait_handle_event(InputEvent event);
 
+/** @} */
 #endif /* SCREEN_MULTIPOLE_WAIT_H_ */

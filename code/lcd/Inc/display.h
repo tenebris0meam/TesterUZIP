@@ -5,6 +5,16 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @defgroup LCD_DISPLAY Дисплей и события ввода
+ * @brief Смена экранов, отрисовка и формирование событий ввода.
+ * @ingroup LCD
+ */
+/**
+ * @addtogroup LCD_DISPLAY
+ * @{
+ */
+/** @brief Политика обновления дисплея. */
 typedef enum {
     DisplayUpdateEnable,
     DisplayUpdateSuspended
@@ -28,4 +38,5 @@ void display_routine (void);
  */
 void display_set_updatepolicy (const DisplayUpdatePolicy new_policy);
 
+/** @} */
 #endif /* DISPLAY_H_ */

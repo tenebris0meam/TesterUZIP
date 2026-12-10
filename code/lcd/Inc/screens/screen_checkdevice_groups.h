@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_SELECTION
+ * @{
+ */
 /** @brief Установить курсор на выбранную группу серии. */
 void screen_checkdevice_groups_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Выбор группы». */
@@ -16,4 +20,5 @@ void screen_checkdevice_groups_render (void);
  */
 ScreenID screen_checkdevice_groups_handle_event (InputEvent);
 
+/** @} */
 #endif /* SCREEN_CHECKDEVICE_GROUPS_H_ */

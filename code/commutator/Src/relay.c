@@ -2,13 +2,29 @@
 #include "gpio.h"
 #include "delay.h"
 
+/**
+ * @addtogroup COMMUTATOR_RELAY
+ * @{
+ */
+/** @brief Время срабатывания реле, мс. */
 #define RELAY_SETTLE_TIME_MS (5)
 
+/** @brief Учёт состояния реле экрана RJ45 (плюс). */
 static volatile bool is_turn_on_rj45_pe_pos = false;
+/** @brief Учёт состояния реле экрана RJ45 (минус). */
 static volatile bool is_turn_on_rj45_pe_neg = false;
+/** @brief Учёт состояния реле щупов. */
 static volatile bool is_turn_on_probe_enable = false;
+/** @brief Учёт состояния реле разъёма. */
 static volatile bool is_turn_on_rj45_enable = false;
 
+/**
+ * @brief По реле найти его пин управления и флаг учёта состояния.
+ * @param relay реле
+ * @param nEnable [out] пин управления
+ * @param is_turn_on [out] флаг состояния
+ * @return false для неизвестного реле
+ */
 static bool relay_resolve (const Relay_TypeDef relay, 
                            const Pin_TypeDef **nEnable, 
                            volatile bool **is_turn_on) {
@@ -87,3 +103,4 @@ void relay_force_off_all (void) {
     relay_force_off(RJ45Shield_Neg);
     return;
 }
+/** @} */

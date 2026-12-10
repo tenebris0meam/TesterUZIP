@@ -3,6 +3,10 @@
 
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_MANUAL
+ * @{
+ */
 /** @brief Вызывается при переходе на экран «Генерация». */
 void screen_generator_generation_on_enter(void);
 /** @brief Вызывается при уходе с экрана «Генерация». */
@@ -15,4 +19,5 @@ void screen_generator_generation_render(void);
  */
 ScreenID screen_generator_generation_handle_event(InputEvent event);
 
+/** @} */
 #endif /* SCREEN_GENERATOR_GENERATION_H_ */

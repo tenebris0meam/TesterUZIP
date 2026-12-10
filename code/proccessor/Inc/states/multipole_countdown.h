@@ -3,6 +3,10 @@
 
 #include "proccessor.h"
 
+/**
+ * @addtogroup STATE_MULTIPOLE
+ * @{
+ */
 /** @brief Запустить неблокирующий отсчёт ::MULTI_POLE_TEST_COUNTDOWN_SECONDS. */
 void proccessor_multipole_countdown_on_enter(void);
 /** @brief Приостановить обновление экрана на время генерации. */
@@ -15,4 +19,5 @@ void proccessor_multipole_countdown_process(void);
  */
 State proccessor_multipole_countdown_handle_event(Event event);
 
+/** @} */
 #endif /* MULTIPOLE_COUNTDOWN_H_ */

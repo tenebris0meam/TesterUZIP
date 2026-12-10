@@ -3,6 +3,15 @@
 
 #include "proccessor.h"
 
+/**
+ * @defgroup STATE_COMMUTATION Commutation
+ * @brief Подготовка и замыкание коммутации очередной проверки.
+ * @ingroup PROC_STATES
+ */
+/**
+ * @addtogroup STATE_COMMUTATION
+ * @{
+ */
 /** @brief Вход в Commutation для проверки прибора: включает обновление экрана, готовит линии (proccessor_setup_lines()) и замыкает коммутацию. Если проверку выполнить нельзя, засчитывает её проваленной без подачи напряжения; если проверок нет - поднимает ::TestSequenceFinished. */
 void proccessor_commutation_on_enter_checkdevice (void);
 /** @brief Вход в Commutation для ручных режимов (только TESTER_MODES): активный разъём - щупы, коммутация замыкается. */
@@ -17,4 +26,5 @@ void proccessor_commutation_proccess_default (void);
  */
 State proccessor_commutation_handle_event_default (Event);
 
+/** @} */
 #endif /* COMMUTATION_H_ */

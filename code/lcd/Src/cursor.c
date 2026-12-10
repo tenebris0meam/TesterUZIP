@@ -2,6 +2,10 @@
 #include "framebuffer.h"
 #include <stdlib.h>
 
+/**
+ * @addtogroup LCD_CURSOR
+ * @{
+ */
 Cursor_TypeDef cursor = { 0 };
 
 OptionRect_TypeDef *options_strg = 0;
@@ -111,4 +115,4 @@ void cursor_draw_highlight_row (uint8_t row) {
 void cursor_set_options_amount (uint8_t options_amount_new) {
     options_amount = options_amount_new;
     return;
-}
+}/** @} */

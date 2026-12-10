@@ -2,6 +2,10 @@
 
 #include <string.h>
 
+/**
+ * @addtogroup UTILS_WINDOW
+ * @{
+ */
 void window_init (Window_TypeDef *hfilt, 
                   uint32_t el_size, 
                   uint32_t num_el, 
@@ -27,6 +31,11 @@ void window_push (Window_TypeDef *hfilt, void *element) {
     return;
 }
 
+/**
+ * @brief Извлечь самый старый элемент окна.
+ * @param hfilt окно
+ * @param element [out] приёмник элемента
+ */
 void window_pop (Window_TypeDef *hfilt, void *element) {
     if (hfilt->cnt > 0) {
         memcpy(element, hfilt->buf + hfilt->beg, hfilt->element_size);
@@ -50,4 +59,4 @@ void window_reset (Window_TypeDef *hfilt) {
     hfilt->num_elements = 0;
     hfilt->buf = NULL;
     return;
-}
+}/** @} */

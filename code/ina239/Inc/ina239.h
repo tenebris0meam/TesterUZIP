@@ -28,6 +28,40 @@ extern "C" {
 #include <stddef.h>
 #include "stm32f103xb.h"
 
+/**
+ * @defgroup INA239 Монитор INA239
+ * @brief Драйвер монитора тока и напряжения INA239 (SPI) и его настройка под тестер.
+ * @see @ref ina239_module
+ */
+/**
+ * @defgroup INA239_REGISTERS Регистры и идентификаторы
+ * @brief Адреса регистров и ожидаемые значения ID.
+ * @ingroup INA239
+ */
+/**
+ * @defgroup INA239_BITFIELDS Поля регистров
+ * @brief Позиции и маски полей CONFIG, ADC_CONFIG и DIAG_ALRT.
+ * @ingroup INA239
+ */
+/**
+ * @defgroup INA239_SCALE Масштаб и пороги
+ * @brief LSB измерений, SHUNT_CAL и пороги защиты.
+ * @ingroup INA239
+ */
+/**
+ * @defgroup INA239_TYPES Типы драйвера
+ * @brief Режимы, время преобразования, усреднение, код результата и хэндл.
+ * @ingroup INA239
+ */
+/**
+ * @defgroup INA239_DRIVER Функции драйвера
+ * @brief Обмен по SPI и доступ к регистрам.
+ * @ingroup INA239
+ */
+/**
+ * @addtogroup INA239_SCALE
+ * @{
+ */
 // #define SHUNT_MAX_CURRENT_nA (1500000) // nA
 // #define SHUNT_CURRENT_LSB (46) // nA/LSB
 // #define SHUNT_CONDUCTANCE_mS (45455) // mS (1 / kOhm)
@@ -46,6 +80,11 @@ extern "C" {
 
 #define VBUS_IMPEDANCE_Ohm 0x000F4240L ///< Входное сопротивление VBUS, Ом (1МОм)
 
+/** @} */
+/**
+ * @addtogroup INA239_REGISTERS
+ * @{
+ */
 /* =========================================================================
  *  Адреса регистров (datasheet Table 7-3)
  * ========================================================================= */
@@ -71,6 +110,11 @@ extern "C" {
 #define INA239_MANUFACTURER_ID_VALUE 0x5449U  /**< ASCII "TI" */
 #define INA239_DEVICE_ID_VALUE       0x2391U  /**< DIEID=0x239, REV_ID=0x1 */
 
+/** @} */
+/**
+ * @addtogroup INA239_SCALE
+ * @{
+ */
 /* =========================================================================
  *  LSB / масштабные коэффициенты (datasheet Table 8-1, Section 7.6.1.x)
  * ========================================================================= */
@@ -84,6 +128,11 @@ extern "C" {
 #define INA239_CURRENT_LSB_nA        32U  /**< 32 nA/LSB */
 #endif
 
+/** @} */
+/**
+ * @addtogroup INA239_BITFIELDS
+ * @{
+ */
 /* =========================================================================
  *  CONFIG register (0x00) — битовые поля (datasheet 7.6.1.1)
  * ========================================================================= */
@@ -94,12 +143,22 @@ extern "C" {
 #define INA239_CONFIG_ADCRANGE_Pos   4U  /**< Позиция поля ADCRANGE в регистре CONFIG */
 #define INA239_CONFIG_ADCRANGE_Msk   (1U << INA239_CONFIG_ADCRANGE_Pos)  /**< Маска поля ADCRANGE в регистре CONFIG */
 
+/** @} */
+/**
+ * @addtogroup INA239_TYPES
+ * @{
+ */
 /** @brief Диапазон измерений падения напряжения на шунте */
 typedef enum {
     INA239_ADCRANGE_163_84_MV = 0, /* ±163.84 mV, 5 uV/LSB    */
     INA239_ADCRANGE_40_96_MV  = 1  /* ±40.96 mV,  1.25 uV/LSB */
 } INA239_AdcRange_t;
 
+/** @} */
+/**
+ * @addtogroup INA239_BITFIELDS
+ * @{
+ */
 /* =========================================================================
  *  ADC_CONFIG register (0x01) — битовые поля (datasheet 7.6.1.2)
  * ========================================================================= */
@@ -114,6 +173,11 @@ typedef enum {
 #define INA239_ADCCFG_AVG_Pos        0U  /**< Позиция поля AVG в регистре ADC_CONFIG */
 #define INA239_ADCCFG_AVG_Msk        (0x7U << INA239_ADCCFG_AVG_Pos)  /**< Маска поля AVG в регистре ADC_CONFIG */
 
+/** @} */
+/**
+ * @addtogroup INA239_TYPES
+ * @{
+ */
 /* MODE (bits 15-12) */
 /** @brief Режим работы АЦП (ADC_CONFIG.MODE). */
 typedef enum {
@@ -161,6 +225,11 @@ typedef enum {
     INA239_AVG_1024 = 0x7
 } INA239_Avg_t;
 
+/** @} */
+/**
+ * @addtogroup INA239_BITFIELDS
+ * @{
+ */
 /* =========================================================================
  *  DIAG_ALRT register (0x0B) — битовые поля (datasheet 7.6.1.9)
  * ========================================================================= */
@@ -191,6 +260,11 @@ typedef enum {
 #define INA239_DIAG_MEMSTAT_Pos    0U  /**< Позиция поля MEMSTAT в регистре DIAG_ALRT */
 #define INA239_DIAG_MEMSTAT_Msk    (1U << INA239_DIAG_MEMSTAT_Pos)  /**< Маска поля MEMSTAT в регистре DIAG_ALRT */
 
+/** @} */
+/**
+ * @addtogroup INA239_TYPES
+ * @{
+ */
 /* =========================================================================
  *  Коды результата операций драйвера
  * ========================================================================= */
@@ -213,6 +287,11 @@ typedef struct {
     uint32_t           timeout; /**< таймаут SPI-транзакций, мс (например, 100) */
 } INA239_Handle_t;
 
+/** @} */
+/**
+ * @addtogroup INA239_DRIVER
+ * @{
+ */
 /* =========================================================================
  *  Инициализация / базовые операции
  * ========================================================================= */
@@ -344,9 +423,15 @@ INA239_Status_t INA239_ReadShuntCal(INA239_Handle_t *hdev, uint16_t *shunt_cal);
 /** @brief Записать SHUNT_CAL (0x02). Бит 15 зарезервирован и маскируется. */
 INA239_Status_t INA239_WriteShuntCal(INA239_Handle_t *hdev, uint16_t shunt_cal);
 
-/** @brief Чтение регистра диагностики/алертов DIAG_ALRT (0x0B). Чтение сбрасывает защёлкнутые флаги (если ALATCH=1). */
+/**
+ * @brief Чтение регистра диагностики/алертов DIAG_ALRT (0x0B). Чтение сбрасывает защёлкнутые флаги (если ALATCH=1).
+ * @ingroup FAULT_HANDLING
+ */
 INA239_Status_t INA239_ReadDiagAlert(INA239_Handle_t *hdev, uint16_t *diag_alrt);
-/** @brief Запись конфигурационных битов DIAG_ALRT (ALATCH, CNVR, SLOWALERT, APOL). */
+/**
+ * @brief Запись конфигурационных битов DIAG_ALRT (ALATCH, CNVR, SLOWALERT, APOL).
+ * @ingroup FAULT_HANDLING
+ */
 INA239_Status_t INA239_WriteDiagAlert(INA239_Handle_t *hdev, uint16_t diag_alrt);
 
 /** @brief Пороговые регистры — прямой read/write "сырых" кодов (datasheet 7.6.1.10-7.6.1.15). */
@@ -367,6 +452,7 @@ INA239_Status_t INA239_ReadManufacturerId(INA239_Handle_t *hdev, uint16_t *manuf
 /** @brief Чтение DEVICE_ID (0x3F) — ожидается 0x2391. */
 INA239_Status_t INA239_ReadDeviceId(INA239_Handle_t *hdev, uint16_t *device_id);
 
+/** @} */
 #ifdef __cplusplus
 }
 #endif

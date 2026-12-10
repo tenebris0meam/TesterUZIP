@@ -5,6 +5,20 @@
 #include "ina239.h"
 
 /**
+ * @defgroup UTILS Утилиты
+ * @brief Вспомогательные средства без привязки к узлу схемы.
+ * @see @ref utils
+ */
+/**
+ * @defgroup UTILS_MATH Вспомогательные функции
+ * @brief Преобразования кодов INA239 и линий, целочисленный корень.
+ * @ingroup UTILS
+ */
+/**
+ * @addtogroup UTILS_MATH
+ * @{
+ */
+/**
  * @brief Время преобразования INA239 по коду из ADC_CONFIG.
  * @param conv_time_enum код времени
  * @return время, мкс
@@ -32,4 +46,5 @@ Commutator_ActiveLine convert_activeline_mux2commutator (MUX_ActiveLine);
  */
 uint64_t uint64_sqrt (uint64_t n);
 
+/** @} */
 #endif /* UTILS_H */

@@ -14,6 +14,10 @@
 #include <stdint.h>
 
 /**
+ * @addtogroup CORE_SPI
+ * @{
+ */
+/**
  * @brief Неизменяемая часть настроек SPI2.
  * @details Лежит во Flash. Меняются только полярность, фаза и направление -
  *          их накладываем поверх шаблона на стеке.
@@ -40,13 +44,19 @@ static const LL_SPI_InitTypeDef SPI2_InitTemplate = {
  *          рассчитывает застать шину готовой.
  */
 #define SPI2_DEFAULT_MODE (SPI01)
+/** @brief Направление обмена по умолчанию. */
 #define SPI2_DEFAULT_DIRECTION (SPI_FullDuplex)
 
+/** @brief Текущий режим SPI. */
 static uint8_t current_mode = (uint8_t)SPI2_DEFAULT_MODE;
+/** @brief Текущее направление обмена. */
 static uint8_t current_direction = (uint8_t)SPI2_DEFAULT_DIRECTION;
 
+/** @brief Занята ли шина. */
 static volatile bool captured = false;
+/** @brief Устройство-владелец шины. */
 static volatile SPIDevices holded_device = INA239;
+/** @brief Флаг владельца, взводимый по завершении обмена. */
 static volatile bool *signal = NULL;
 
 /** @brief DMA закончил перекладывать байты. Сдвиговый регистр ещё может быть занят. */
@@ -218,6 +228,11 @@ const SPIController_TypeDef spi2ctrl = {
 
 
 
+/**
+ * @brief Взять шину атомарно, не отбирая её у владельца.
+ * @param requested_device устройство, под которое настраивается шина
+ * @return ::SPICtrlStatus_Allow или ::SPICtrlStatus_Deny
+ */
 static SPIController_Status spi2_capture (SPIDevices requested_device) {
     /*
      * Проверка и установка флага - одной неделимой операцией. capture()
@@ -248,6 +263,7 @@ static SPIController_Status spi2_capture (SPIDevices requested_device) {
     return SPICtrlStatus_Allow;
 }
 
+/** @brief Отдать шину: снять CS, остановить DMA, вернуть режим по умолчанию. */
 static void spi2_release (void) {
     /* Отпускать невзятую шину нечего: обработчики DMA зовут release()
      * безусловно, а прерывание может прийти и на уже свободную шину. */
@@ -297,6 +313,15 @@ static void spi2_release (void) {
     return;
 }
 
+/**
+ * @brief Запустить обмен по DMA; вызывать только владельцу шины.
+ * @param data передаваемые байты
+ * @param datasize их число
+ * @param ans приёмный буфер
+ * @param anssize его размер
+ * @param timeout не используется
+ * @return ::SPICtrlStatus_Allow или ::SPICtrlStatus_Deny
+ */
 static SPIController_Status spi2_operate (const uint8_t *data, 
                                           const uint32_t datasize, 
                                           uint8_t *ans, 
@@ -369,8 +394,10 @@ static SPIController_Status spi2_operate (const uint8_t *data,
     }
 }
 
+/** @brief Время последнего взведения флага, тактов. */
 static volatile uint32_t last_signalize_time = 0;
 
+/** @brief Взвести флаг владельца и запомнить время. */
 static void spi2_signalize (void) {
     if (signal) {
         *signal = true;
@@ -379,10 +406,15 @@ static void spi2_signalize (void) {
     return;
 }
 
+/**
+ * @brief Время последнего взведения флага.
+ * @return значение DWT->CYCCNT
+ */
 static uint32_t spi2_get_last_signalize_time (void) {
     return last_signalize_time;
 }
 
+/** @brief DMA выложил байты: отметить завершение и, если политика ::SPI2_ReleaseInIsr, отпустить шину. */
 static void spi2_complete (void) {
     xfer_done = true;
     spi2_signalize();
@@ -393,10 +425,18 @@ static void spi2_complete (void) {
     return;
 }
 
+/**
+ * @brief Занята ли шина.
+ * @return true, если занята
+ */
 static bool spi2_is_busy (void) {
     return captured;
 }
 
+/**
+ * @brief Передать флаг, взводимый при завершении обмена.
+ * @param user_signal флаг владельца
+ */
 static void spi2_set_signal (volatile bool *user_signal) {
     if (user_signal) {
         signal = user_signal;
@@ -404,6 +444,11 @@ static void spi2_set_signal (volatile bool *user_signal) {
     return;
 }
 
+/**
+ * @brief Дождаться конца обмена, довести его и отпустить шину. Только из главного цикла.
+ * @param timeout_ms предельное время, мс
+ * @return ::SPICtrlStatus_Allow, ::SPICtrlStatus_Timeout (шина отпущена принудительно) или ::SPICtrlStatus_Deny
+ */
 static SPIController_Status spi2_wait_done (uint32_t timeout_ms) {
     uint8_t delay_id = 0;
     if (delay_register_task(&delay_id, timeout_ms, Millis)) {
@@ -438,3 +483,4 @@ static SPIController_Status spi2_wait_done (uint32_t timeout_ms) {
         return SPICtrlStatus_Deny;
     }
 }
+/** @} */

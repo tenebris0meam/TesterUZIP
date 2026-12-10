@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 /** @brief Вызывается при переходе на экран «Подтверждение теста». */
 void screen_testconfirm_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Подтверждение теста». */
@@ -16,4 +20,5 @@ void screen_testconfirm_render (void);
  */
 ScreenID screen_testconfirm_handle_event (InputEvent);
 
+/** @} */
 #endif /* SCREEN_TESTCONFIRM_H_ */

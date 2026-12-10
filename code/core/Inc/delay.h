@@ -4,6 +4,16 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @defgroup CORE_DELAY Задержки и таймауты
+ * @brief Неблокирующий отсчёт времени по DWT->CYCCNT и блокирующие задержки.
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_DELAY
+ * @{
+ */
+/** @brief Единицы времени задержки. */
 typedef enum {
     Millis,
     Micros
@@ -49,4 +59,5 @@ void delay_ms (uint32_t ms);
  */
 void delay_us (uint32_t us);
 
+/** @} */
 #endif /* DELAY_H_ */

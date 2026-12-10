@@ -3,6 +3,20 @@
 
 #include "proccessor.h"
 
+/**
+ * @defgroup FAULT_HANDLING Обработка аварий
+ * @brief Объекты аварийного отключения, фиксации и показа причин аварии. Каждый объект входит и в свою модульную группу.
+ */
+/**
+ * @defgroup STATE_HARDWARE_FAIL HardwareFail
+ * @brief Обесточивание, чтение причины из DIAG_ALRT и показ ошибки.
+ * @ingroup PROC_STATES
+ * @ingroup FAULT_HANDLING
+ */
+/**
+ * @addtogroup STATE_HARDWARE_FAIL
+ * @{
+ */
 /** @brief Вход в HardwareFail: обесточивает генерацию и коммутацию, читает DIAG_ALRT (до 3 с), снимает флаг Break и заполняет ::typefail; включает дисплей и зуммер. */
 void proccessor_hardwarefail_on_enter_default (void);
 /** @brief Выход из HardwareFail: сбрасывает причины аварии; при ::MathOverflow и ::MemoryError переинициализирует INA239 (при неудаче вызывает Error_Handler()). */
@@ -27,4 +41,5 @@ void proccessor_hardwarefail_proccess_for_GDT (void);
  */
 State proccessor_hardwarefail_handle_event_for_GDT (Event);
 
+/** @} */
 #endif /* HARDWARE_FAIL_H_ */

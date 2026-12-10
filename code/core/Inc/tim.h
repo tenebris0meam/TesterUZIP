@@ -3,6 +3,16 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+ 
+/**
+ * @defgroup CORE_TIM Таймеры
+ * @brief TIM1 - ШИМ генератора и Break, TIM2 - таймер активности, TIM3 - опрос INA239, TIM4 - опрос клавиатуры.
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_TIM
+ * @{
+ */
 
 /**
  * @brief Настроить TIM1: ШИМ 50 кГц на PA8 (канал 1) и вход аварийной остановки BKIN на PB12 (ALERT INA239). Выход остаётся отключённым и в низком уровне до TIM1_Start_PWM().
@@ -73,5 +83,7 @@ bool TIM2_Init (void);
 void TIM2_Start (void);
 /** @brief Выключить прерывание и счёт TIM2. */
 void TIM2_Stop (void);
+
+/** @} */
 
 #endif /* TIM_H */

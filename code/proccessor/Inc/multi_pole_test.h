@@ -4,6 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @addtogroup STATE_MULTIPOLE
+ * @{
+ */
 /** Длительность паузы после ожидаемого ALERT, секунд. */
 #define MULTI_POLE_TEST_COUNTDOWN_SECONDS (3U)
 
@@ -19,4 +23,5 @@ bool multi_pole_test_countdown_finished(void);
 /** Сколько секунд осталось (округление вверх), 0 после завершения. */
 uint8_t multi_pole_test_countdown_remaining(void);
 
+/** @} */
 #endif /* MULTI_POLE_TEST_H_ */

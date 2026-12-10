@@ -59,6 +59,10 @@
  *              никогда, и без сторожа напряжение осталось бы на выходе.
  */
 
+/**
+ * @addtogroup PROC_FSM
+ * @{
+ */
 /** @brief Шаг подъёма уставки, процентов от ширины диапазона из конфига. */
 #define GENERATION_STEP_PERCENT (10U)
 
@@ -268,4 +272,4 @@ State proccessor_get_state (void) {
 void proccessor_change_state (State new_state) {
     current_state = new_state;
     return;
-}
+}/** @} */

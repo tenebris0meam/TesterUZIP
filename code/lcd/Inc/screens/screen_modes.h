@@ -4,6 +4,10 @@
 #include "screens.h"
 #include "input_events.h"
 
+/**
+ * @addtogroup SCREENS_SELECTION
+ * @{
+ */
 /** @brief Установить курсор на текущий режим. */
 void screen_modes_on_enter (void);
 /** @brief Рисует экран «Выбор режима»; вызывается для каждой полосы кадра. */
@@ -16,4 +20,5 @@ void screen_modes_on_exit (void);
  */
 ScreenID screen_modes_handle_event (InputEvent event);
 
+/** @} */
 #endif /* SCREEN_MODES_H_ */

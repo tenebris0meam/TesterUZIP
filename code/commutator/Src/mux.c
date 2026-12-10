@@ -4,6 +4,10 @@
 
 
 
+/**
+ * @addtogroup COMMUTATOR_MUX
+ * @{
+ */
 const Multiplexer_TypeDef MUX_POS = {
     .Enable = &nMUX1_EN,
     .A = &MUX1_A,
@@ -11,7 +15,9 @@ const Multiplexer_TypeDef MUX_POS = {
     .C = &MUX1_C
 };
 
+/** @brief Разрешена ли работа плюсового мультиплексора. */
 static volatile bool operation_enable_pos = false;
+/** @brief Выбранная линия плюсового мультиплексора. */
 static volatile MUX_ActiveLine activeline_pos = ActiveLine1;
 
 const Multiplexer_TypeDef MUX_NEG = {
@@ -21,7 +27,9 @@ const Multiplexer_TypeDef MUX_NEG = {
     .C = &MUX2_C
 };
 
+/** @brief Разрешена ли работа минусового мультиплексора. */
 static volatile bool operation_enable_neg = false;
+/** @brief Выбранная линия минусового мультиплексора. */
 static volatile MUX_ActiveLine activeline_neg = ActiveLine1;
 
 
@@ -72,4 +80,4 @@ void mux_forcedisable_operation (const Multiplexer_TypeDef *mux) {
         operation_enable_neg = false;
     }
     return;
-}
+}/** @} */

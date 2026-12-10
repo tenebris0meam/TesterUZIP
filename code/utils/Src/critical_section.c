@@ -1,2 +1,6 @@
 #include "critical_section.h"
-volatile uint32_t mask;
+/**
+ * @addtogroup UTILS_CRITSEC
+ * @{
+ */
+volatile uint32_t mask;/** @} */

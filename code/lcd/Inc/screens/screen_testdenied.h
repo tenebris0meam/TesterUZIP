@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 /** @brief Запустить таймер показа экрана. */
 void screen_testdenied_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Тест отменён». */
@@ -16,4 +20,5 @@ void screen_testdenied_render (void);
  */
 ScreenID screen_testdenied_handle_event (InputEvent);
 
+/** @} */
 #endif /* SCREEN_TESTDENIED_H_ */

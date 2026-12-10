@@ -10,6 +10,10 @@
 
 #include <string.h>
 
+/**
+ * @addtogroup SCREENS_SELECTION
+ * @{
+ */
 void screen_modes_on_enter (void) {
     uint8_t item_count = Modes_Count;
     uint8_t item_selected = test_config.mode_id;
@@ -84,4 +88,5 @@ ScreenID screen_modes_handle_event (InputEvent event) {
         default: return ScreenModes;
     }
 }
+/** @} */
 #endif

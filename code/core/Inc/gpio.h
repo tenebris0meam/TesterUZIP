@@ -8,6 +8,15 @@
 #include "stm32f1xx_ll_gpio.h"
 
 /**
+ * @defgroup CORE_GPIO GPIO
+ * @brief Инициализация портов и описание вывода (Pin_TypeDef).
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_GPIO
+ * @{
+ */
+/**
  * @brief Настроить порты A и B: кнопки, мультиплексоры, реле, дисплей, зуммер. Выходы приводятся в выключенное состояние.
  * @return false при ошибке инициализации порта
  */
@@ -19,30 +28,30 @@ typedef struct {
     uint32_t pin;  /**< Маска пина (LL_GPIO_PIN_x) */
 } Pin_TypeDef;
 
-extern const Pin_TypeDef BUZZER;
-extern const Pin_TypeDef nCS_MON;
-extern const Pin_TypeDef nALERT;
-extern const Pin_TypeDef nCS_LCD;
-extern const Pin_TypeDef LCD_ADDR0;
-extern const Pin_TypeDef nRESET_LCD;
-extern const Pin_TypeDef HV_GEN_PWM;
-extern const Pin_TypeDef nMUX1_EN;
-extern const Pin_TypeDef MUX1_A;
-extern const Pin_TypeDef MUX1_B;
-extern const Pin_TypeDef MUX1_C;
-extern const Pin_TypeDef nMUX2_EN;
-extern const Pin_TypeDef MUX2_A;
-extern const Pin_TypeDef MUX2_B;
-extern const Pin_TypeDef MUX2_C;
-extern const Pin_TypeDef PROBE_EN;
-extern const Pin_TypeDef DSUB_EN;
-extern const Pin_TypeDef RJ_SHIELD_P;
-extern const Pin_TypeDef RJ_SHIELD_N;
+extern const Pin_TypeDef BUZZER;  ///< Зуммер (открытый сток, звук при низком уровне).
+extern const Pin_TypeDef nCS_MON;  ///< CS INA239.
+extern const Pin_TypeDef nALERT;  ///< ALERT INA239 (вход Break TIM1).
+extern const Pin_TypeDef nCS_LCD;  ///< CS дисплея.
+extern const Pin_TypeDef LCD_ADDR0;  ///< Линия A0 дисплея: команда или данные.
+extern const Pin_TypeDef nRESET_LCD;  ///< Сброс дисплея.
+extern const Pin_TypeDef HV_GEN_PWM;  ///< Выход ШИМ генератора (TIM1_CH1).
+extern const Pin_TypeDef nMUX1_EN;  ///< Разрешение мультиплексора плюсовой линии (низкий уровень).
+extern const Pin_TypeDef MUX1_A;  ///< Адрес A мультиплексора плюсовой линии.
+extern const Pin_TypeDef MUX1_B;  ///< Адрес B мультиплексора плюсовой линии.
+extern const Pin_TypeDef MUX1_C;  ///< Адрес C мультиплексора плюсовой линии.
+extern const Pin_TypeDef nMUX2_EN;  ///< Разрешение мультиплексора минусовой линии (низкий уровень).
+extern const Pin_TypeDef MUX2_A;  ///< Адрес A мультиплексора минусовой линии.
+extern const Pin_TypeDef MUX2_B;  ///< Адрес B мультиплексора минусовой линии.
+extern const Pin_TypeDef MUX2_C;  ///< Адрес C мультиплексора минусовой линии.
+extern const Pin_TypeDef PROBE_EN;  ///< Реле щупов.
+extern const Pin_TypeDef DSUB_EN;  ///< Реле разъёма (RJ45 и K1).
+extern const Pin_TypeDef RJ_SHIELD_P;  ///< Реле экрана RJ45, плюс.
+extern const Pin_TypeDef RJ_SHIELD_N;  ///< Реле экрана RJ45, минус.
 
-extern const Pin_TypeDef BUTTON_UP;
-extern const Pin_TypeDef BUTTON_DOWN;
-extern const Pin_TypeDef BUTTON_REJECT;
-extern const Pin_TypeDef BUTTON_ACCEPT;
+extern const Pin_TypeDef BUTTON_UP;  ///< Кнопка Up.
+extern const Pin_TypeDef BUTTON_DOWN;  ///< Кнопка Down.
+extern const Pin_TypeDef BUTTON_REJECT;  ///< Кнопка Reject.
+extern const Pin_TypeDef BUTTON_ACCEPT;  ///< Кнопка Accept.
 
 
 
@@ -123,5 +132,5 @@ static inline uint32_t Pin_Trans_EXTI (uint32_t gpio_pin) {
         default: return UINT32_MAX;
     }
 }
-
+/** @} */
 #endif /* GPIO_H */

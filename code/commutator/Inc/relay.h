@@ -3,6 +3,16 @@
 
 #include <stdbool.h>
 
+/**
+ * @defgroup COMMUTATOR_RELAY Реле
+ * @brief Реле щупов, разъёма и экрана RJ45.
+ * @ingroup COMMUTATOR
+ */
+/**
+ * @addtogroup COMMUTATOR_RELAY
+ * @{
+ */
+/** @brief Реле коммутации. */
 typedef enum {
     RJ45Shield_Neg,
     RJ45Shield_Pos,
@@ -30,10 +40,15 @@ void relay_set_state (const Relay_TypeDef relay, bool new_state);
  *          физического размыкания контактов процессор не ждёт - ему в этот
  *          момент есть чем заняться. Состояние в учёте помечается сразу,
  *          потому что команда уже отдана и обратного хода нет.
+ * @ingroup FAULT_HANDLING
  */
 void relay_force_off (const Relay_TypeDef relay);
 
-/** @brief Обесточить все реле немедленно. */
+/**
+ * @brief Обесточить все реле немедленно.
+ * @ingroup FAULT_HANDLING
+ */
 void relay_force_off_all (void);
 
+/** @} */
 #endif /* RELAY_H_ */

@@ -5,6 +5,15 @@
 #include <stdint.h>
 
 /**
+ * @defgroup CORE_SPI Шина SPI2
+ * @brief Арбитраж разделяемой шины SPI2 (INA239 и дисплей).
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_SPI
+ * @{
+ */
+/**
  * @file spi.h
  * @brief Контроллер разделяемой шины SPI2.
  *
@@ -144,4 +153,5 @@ extern const SPIController_TypeDef spi2ctrl;
  */
 bool SPI2_Init (void);
 
+/** @} */
 #endif /* SPI_H */

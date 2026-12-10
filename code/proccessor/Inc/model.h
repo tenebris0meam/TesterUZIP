@@ -9,6 +9,15 @@
 #include <stdbool.h>
 
 /**
+ * @defgroup PROC_MODEL Модель проверки
+ * @brief Выбор прибора, ход проверки и результаты прогона.
+ * @ingroup PROCCESSOR
+ */
+/**
+ * @addtogroup PROC_MODEL
+ * @{
+ */
+/**
  * @file model.h
  * @brief Состояние текущей проверки прибора.
  */
@@ -104,4 +113,5 @@ void model_dealloc_test_results (void);
 /** @brief Сохранить текущие метрики calc в результат очередной позиции. */
 void model_remember_result (const ResolveType type);
 
+/** @} */
 #endif /* MODEL_H_ */

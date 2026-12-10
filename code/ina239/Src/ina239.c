@@ -25,6 +25,10 @@
 #include "stm32f1xx_ll_spi.h"
 #include "stm32f1xx_ll_gpio.h"
 
+/**
+ * @addtogroup INA239_DRIVER
+ * @{
+ */
 /* =========================================================================
  *  Внутренние константы протокола
  * ========================================================================= */
@@ -501,3 +505,4 @@ INA239_Status_t INA239_ReadManufacturerId(INA239_Handle_t *hdev, uint16_t *manuf
 INA239_Status_t INA239_ReadDeviceId(INA239_Handle_t *hdev, uint16_t *device_id) {
     return INA239_ReadRegister16(hdev, INA239_REG_DEVICE_ID, device_id);
 }
+/** @} */

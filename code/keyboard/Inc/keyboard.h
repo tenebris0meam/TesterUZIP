@@ -4,8 +4,18 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define POLL_PERIOD_MS 10
+/**
+ * @defgroup KEYBOARD Клавиатура
+ * @brief Опрос четырёх кнопок с антидребезгом.
+ * @see @ref keyboard
+ */
+/**
+ * @addtogroup KEYBOARD
+ * @{
+ */
+#define POLL_PERIOD_MS 10  ///< Период опроса клавиатуры, мс.
 
+/** @brief Логические имена кнопок. */
 typedef enum {
     Previous,
     Cancel,
@@ -14,6 +24,7 @@ typedef enum {
     Button_Count
 } Keyboard_ButtonNames;
 
+/** @brief Нажатая кнопка. */
 typedef enum {
     NoActive,
     PreviousActive,
@@ -37,4 +48,5 @@ Keyboard_ActiveButton keyboard_get_active_button (void);
  */
 bool keyboard_is_button_pressed (void);
 
+/** @} */
 #endif /* KEYBOARD_H_ */

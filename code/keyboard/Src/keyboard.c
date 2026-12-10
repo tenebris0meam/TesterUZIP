@@ -6,8 +6,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @addtogroup KEYBOARD
+ * @{
+ */
+/** @brief Время антидребезга, мс. */
 #define KEYBOARD_DEBOUNCE_MS (50)
+/** @brief Пауза между событиями кнопок, мс. */
 #define KEYBOARD_COOLDOWN_MS (50)
+/** @brief Число подряд идущих отсчётов, подтверждающих изменение состояния. */
 #define STABLE_SAMPLES (KEYBOARD_DEBOUNCE_MS / POLL_PERIOD_MS)
 
 /** @brief Состояние одной кнопки при антидребезге. */
@@ -19,6 +26,7 @@ typedef struct {
     bool is_active;  /**< Событие по этому нажатию уже выдано */
 } button_t;
 
+/** @brief Состояния кнопок. */
 static button_t buttons[Button_Count] = {
     { .button = &BUTTON_UP, .name = Previous, .cnt = 0, .is_pressed = false, .is_active = false }, 
     { .button = &BUTTON_REJECT, .name = Cancel, .cnt = 0, .is_pressed = false, .is_active = false }, 
@@ -26,9 +34,13 @@ static button_t buttons[Button_Count] = {
     { .button = &BUTTON_ACCEPT, .name = Enter, .cnt = 0, .is_pressed = false, .is_active = false }
 };
 
+/** @brief Кнопка последнего события. */
 static Keyboard_ActiveButton active_button = NoActive;
+/** @brief Есть свежее нажатие. */
 static bool button_pressed = false;
+/** @brief Время последнего события, мс. */
 static uint32_t last_event_ms = 0;
+/** @brief Идёт пауза после события. */
 static bool event_active = false;
 
 void keyboard_init (void) {
@@ -91,4 +103,4 @@ Keyboard_ActiveButton keyboard_get_active_button (void) {
 
 bool keyboard_is_button_pressed (void) {
     return button_pressed;
-}
+}/** @} */

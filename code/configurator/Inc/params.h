@@ -4,6 +4,25 @@
 #include <stdint.h>
 
 /**
+ * @defgroup CONFIG Конфигурация приборов
+ * @brief Каталог приборов во Flash: структуры, доступ, проверка и генератор из JSON.
+ * @see @ref configurator
+ */
+/**
+ * @defgroup CONFIG_PARAMS Структуры конфигурации
+ * @brief Типы и константы блока конфигурации.
+ * @ingroup CONFIG
+ */
+/**
+ * @defgroup CONFIG_ACCESS Доступ к конфигурации
+ * @brief Функции чтения имён, диапазонов и параметров.
+ * @ingroup CONFIG
+ */
+/**
+ * @addtogroup CONFIG_PARAMS
+ * @{
+ */
+/**
  * @file params.h
  * @brief Модель конфигурации тестера.
  *
@@ -124,6 +143,11 @@ extern const Params_TypeDef params;
 
 
 
+/** @} */
+/**
+ * @addtogroup CONFIG_ACCESS
+ * @{
+ */
 /** @brief Число серий. */
 static inline uint8_t params_get_series_num (const Params_TypeDef *cfg) {
     return cfg->series_count;
@@ -245,4 +269,5 @@ const Params_TestParam_TypeDef *params_get_test_params_for_GDT (const Params_Typ
 
 
 
+/** @} */
 #endif /* PARAMS_H_ */

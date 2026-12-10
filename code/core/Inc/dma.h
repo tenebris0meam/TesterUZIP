@@ -4,6 +4,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @defgroup CORE_DMA DMA1 для SPI2
+ * @brief Каналы 4 (приём) и 5 (передача) для обмена по SPI2.
+ * @ingroup CORE
+ */
+/**
+ * @addtogroup CORE_DMA
+ * @{
+ */
 /** @brief Включить тактирование DMA1. */
 bool DMA1_SPI2_Init (void);
 
@@ -61,4 +70,5 @@ void DMA1_SPI2TX_DenyInterrupt (void);
  */
 bool DMA1_SPI2TX_DeInit (void);
 
+/** @} */
 #endif /* DMA_H */

@@ -9,6 +9,10 @@
 #include "proccessor.h"
 #include "strings_def.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 void screen_multipole_wait_on_enter(void) {
     return;
 }
@@ -92,3 +96,4 @@ ScreenID screen_multipole_wait_handle_event (InputEvent event) {
         default: return ScreenMultiPoleWait;
     }
 }
+/** @} */

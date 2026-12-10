@@ -9,6 +9,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+/**
+ * @addtogroup PROC_MODEL
+ * @{
+ */
 TestConfig_TypeDef test_config = { 
     .series_id = UINT8_MAX,
     .group_id = UINT8_MAX,
@@ -26,6 +30,7 @@ static uint8_t model_next_position (void) {
     return (uint8_t)(test_runtime.passed_cnt + test_runtime.failed_cnt);
 }
 
+/** @brief Число проверок TVS у текущего прибора; UINT8_MAX, если прибор не выбран. */
 static uint8_t model_get_TVS_tests_num (void) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -34,6 +39,7 @@ static uint8_t model_get_TVS_tests_num (void) {
     return device->num_seqs_type0;
 }
 
+/** @brief Число проверок варистора у текущего прибора; UINT8_MAX, если прибор не выбран. */
 static uint8_t model_get_VAR_tests_num (void) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -42,6 +48,7 @@ static uint8_t model_get_VAR_tests_num (void) {
     return device->num_seqs_type1;
 }
 
+/** @brief Число проверок разрядника у текущего прибора; UINT8_MAX, если прибор не выбран. */
 static uint8_t model_get_GDT_tests_num (void) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -329,3 +336,4 @@ bool model_is_test_passed (const uint8_t pos) {
 bool model_is_test_failed (const uint8_t pos) {
     return (model_is_test_done(pos) && !model_is_test_passed(pos));
 }
+/** @} */

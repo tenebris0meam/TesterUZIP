@@ -5,12 +5,18 @@
 
 
 
+/**
+ * @addtogroup BUZZER
+ * @{
+ */
 const Buzzer_TypeDef buzzer = {
     .pin = &BUZZER,
     .beep_time_ms = 100,
 };
 
+/** @brief Звучит ли сигнал сейчас. */
 static volatile bool beep_in_operation = false;
+/** @brief Задача отсчёта длительности сигнала. */
 static volatile uint8_t delay_task_id = 0;
 
 void buzzer_turn_on (void) {
@@ -46,4 +52,4 @@ void buzzer_routine (void) {
         }
     }
     return;
-}
+}/** @} */

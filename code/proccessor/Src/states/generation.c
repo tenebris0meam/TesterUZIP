@@ -16,9 +16,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @addtogroup STATE_GENERATION
+ * @{
+ */
 /** @brief Сколько ждать выхода на уставку, мс. */
 #define GENERATION_STEP_TIMEOUT_MS (1000U)
 
+/** @brief Получен ли хотя бы один кадр в текущем состоянии. */
 bool data_was = false;
 int32_t voltage_max_uV = 0;
 int32_t voltage_max_buf[MAX_TESTS_FOR_ONE_GDT] = { 0 };
@@ -26,6 +31,10 @@ volatile uint8_t test_id = 0;
 
 
 
+/**
+ * @brief Перестали ли приходить кадры INA239 (порядка 100 периодов опроса).
+ * @return true, если кадров нет слишком долго
+ */
 static bool is_data_old (void) {
     if (!data_was) {
         return false;
@@ -191,6 +200,7 @@ void proccessor_generation_proccess_checkdevice_for_GDT (void) {
     return;
 }
 
+/** @brief Среднее значение буфера. */
 static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < num_el_buf; i++) {
@@ -200,6 +210,7 @@ static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
     return (int32_t)acc;
 }
 
+/** @brief Стандартное отклонение значений буфера. */
 static inline int32_t get_standard_deviation_from_buf (int32_t *buf, uint32_t num_el_buf, int32_t mean_val) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < num_el_buf; i++) {
@@ -261,19 +272,32 @@ void proccessor_generation_on_exit_checkdevice_for_GDT (void) {
 
 #include "window.h"
 
+/** @brief Длина окна отсчётов тока омметра. */
 #define OMMETER_WINDOW_LENGTH          (32U)
+/** @brief Допустимая пауза без кадров в ручных режимах, мс. */
 #define MANUAL_MEASUREMENT_TIMEOUT_MS  (20U)
+/** @brief Общий таймаут измерения омметра, с. */
 #define OMMETER_TIMEOUT_SECONDS        (3U)
+/** @brief Напряжение возбуждения омметра, В. */
 #define OMMETER_EXCITATION_VOLTAGE_V   (5U)
+/** @brief Предел тока ручного генератора, нА (1 мА). */
 #define GENERATOR_CURRENT_LIMIT_nA     (1000000L)
+/** @brief Коэффициент делителя, умноженный на 1000 (целочисленный расчёт омметра). */
 #define HV_FEEDBACK_DIVIDER_MILLI      (7274LL)
 
+/** @brief Уставка ручного генератора, В. */
 static uint16_t manual_target_voltage_v = 1U;
+/** @brief Статус измерения омметра. */
 static OmmeterStatus ommeter_status = Ommeter_Invalid;
+/** @brief Последнее измеренное сопротивление, Ом. */
 static int32_t ommeter_resistance_ohm = 0;
+/** @brief Окно отсчётов тока омметра. */
 static Window_TypeDef ommeter_current_window = { 0 };
+/** @brief Буфер окна токов омметра. */
 static int32_t ommeter_current_buf[OMMETER_WINDOW_LENGTH] = { 0 };
+/** @brief Сумма токов окна омметра. */
 static int64_t ommeter_current_sum = 0;
+/** @brief Сумма квадратов токов окна омметра. */
 static int64_t ommeter_current_square_sum = 0;
 
 void proccessor_set_manual_target_voltage (uint16_t volts) {
@@ -291,6 +315,7 @@ uint16_t proccessor_get_manual_target_voltage (void) {
     return manual_target_voltage_v;
 }
 
+/** @brief Сумма и сумма квадратов значений окна. */
 static void ommeter_get_sum_and_squaresum (int64_t *sum, int64_t *squaresum, Window_TypeDef *window) {
     *sum = 0;
     *squaresum = 0;
@@ -301,6 +326,7 @@ static void ommeter_get_sum_and_squaresum (int64_t *sum, int64_t *squaresum, Win
     }
 }
 
+/** @brief Остановить измерение и записать статус. */
 static void ommeter_set_status (OmmeterStatus status) {
     proccessor_shutdown_generation();
     (void)INA239_SetMode(INA239_MODE_SHUTDOWN);
@@ -620,4 +646,5 @@ State proccessor_generation_handle_event_generator (Event event) {
         default: return Generation;
     }
 }
+/** @} */
 #endif

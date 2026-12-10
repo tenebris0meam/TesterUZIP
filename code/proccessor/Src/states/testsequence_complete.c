@@ -4,6 +4,10 @@
 #include "buzzer.h"
 #include "proccessor.h"
 
+/**
+ * @addtogroup STATE_RESULT
+ * @{
+ */
 void proccessor_testsequencecomplete_on_enter (void) {
     /* Экран сам перейдёт на итоги: событие увидит inputevent_routine() */
     inputevent_testing_completed();
@@ -33,4 +37,4 @@ State proccessor_testsequencecomplete_handle_event (Event event) {
 
         default: return TestSequenceComplete;
     }
-}
+}/** @} */

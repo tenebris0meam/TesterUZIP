@@ -14,19 +14,32 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @addtogroup CALC
+ * @{
+ */
+/** @brief Длина окна усреднения (степень двойки). */
 #define CALC_WINDOW_LENGTH (4)
+/** @brief Двоичный логарифм длины окна: сдвиг вместо деления. */
 #define CALC_WINDOW_LENGTH_POWER2 (2)
 
+/** @brief Предельная скорость нарастания уставки, мкВ/с (500 В/с с учётом делителя). */
 #define CALC_DERIVATIVE_VOLTAGE_MAX (68807339LL) // 500 V/s с учётом делителя напряжения
+/** @brief Сторожевой таймер шага уставки, мс. */
 #define CALC_SWEEP_TIMEOUT_MS (3000U)
 
+/** @brief Перевод ошибки по напряжению, мкВ, в ppm скважности. */
 #define CALC_uV_TO_PPM(error_uV) (error_uV)
+/** @brief Перевод ошибки по току, нА, в ppm скважности. */
 #define CALC_nA_TO_PPM(error_nA) ((error_nA) * 2)
 
+/** @brief Ток входа в режим стабилизации тока, нА (0.1 мА). */
 #define CALC_CC_ENTER_nA (100000L) // 0.1 мА
+/** @brief Таймаут режима стабилизации тока, мс. */
 #define CALC_CC_TIMEOUT_MS (3000U) // 3 с
 
 
+/** @brief Какое значение извлекать из кадра INA239. */
 typedef enum {
     VOLTAGE,
     CURRENT
@@ -42,26 +55,43 @@ typedef struct {
 
 volatile bool have_new_data = false;
 
+/** @brief Состояние интегратора напряжения. */
 static IntegratorTypeDef integrator = { 0 };
+/** @brief Последние метрики измерения. */
 static CalcMetrics_TypeDef metrics = { 0 };
 
+/** @brief Вышло ли напряжение в допуск вокруг уставки. */
 static bool is_voltage_achieved = false;
+/** @brief Признак ограничения по току (зарезервирован). */
 static bool is_current_limitting = false;
+/** @brief Нижняя граница допуска вокруг уставки, мкВ. */
 static int32_t voltage_lowth = 0;
+/** @brief Верхняя граница допуска вокруг уставки, мкВ. */
 static int32_t voltage_highth = 0;
 
 /* --- sweep / CC state --- */
+/** @brief Режим классификации измерений. */
 static CalcTestMode test_mode = CalcTestMode_SweepTVS;
+/** @brief Окно напряжений текущей проверки. */
 static const Params_TestParam_TypeDef *test_params = NULL;
+/** @brief Нижняя граница окна напряжений, мкВ (после делителя). */
 static int32_t test_voltage_min_uV = 0;
+/** @brief Верхняя граница окна напряжений, мкВ (после делителя). */
 static int32_t test_voltage_max_uV = 0;
+/** @brief Номер текущего шага развёртки уставки. */
 static uint8_t generation_step = 0;
+/** @brief Задача сторожевого таймера шага. */
 static uint8_t delay_step = 0;
+/** @brief Зарегистрирован ли сторожевой таймер шага. */
 static bool delay_registered = false;
 
+/** @brief Включён ли режим стабилизации тока. */
 static bool is_cc_mode = false;
+/** @brief Интегратор режима стабилизации тока, ppm скважности. */
 static int32_t cc_integral_ppm = 0;
+/** @brief CYCCNT предыдущего шага интегратора тока. */
 static uint32_t cc_last_time = 0;
+/** @brief CYCCNT входа в режим стабилизации тока. */
 static uint32_t cc_enter_time = 0;
 
 
@@ -82,6 +112,11 @@ static void calc_snapshot_frame (uint8_t *frame) {
     return;
 }
 
+/**
+ * @brief Извлечь сырой код напряжения или тока из кадра INA239.
+ * @param frame снимок кадра
+ * @param type что извлекать
+ */
 static int16_t calc_get_raw_val (const uint8_t *frame, RawValType type) {
     switch (type) {
         case VOLTAGE: return (int16_t)(((uint16_t)frame[1] << 8) | frame[2]);
@@ -90,6 +125,7 @@ static int16_t calc_get_raw_val (const uint8_t *frame, RawValType type) {
     }
 }
 
+/** @brief Среднее значение окна (длина окна - степень двойки). */
 static int32_t calc_get_average_from_window (Window_TypeDef *window) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < window->num_elements; i++) {
@@ -100,6 +136,11 @@ static int32_t calc_get_average_from_window (Window_TypeDef *window) {
     return (int32_t)acc;
 }
 
+/**
+ * @brief Стандартное отклонение значений окна.
+ * @param window окно
+ * @param mean_val среднее значение
+ */
 static int32_t calc_get_standard_deviation_from_window (Window_TypeDef *window, int32_t mean_val) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < window->num_elements; i++) {
@@ -111,6 +152,7 @@ static int32_t calc_get_standard_deviation_from_window (Window_TypeDef *window, 
 }
 
 /* --- CC integrator --- */
+/** @brief Войти в режим стабилизации тока: заморозить уставку и перенести скважность в интегратор тока. */
 static void calc_enter_cc_mode (void) {
     is_cc_mode = true;
     cc_integral_ppm = integrator.integral;
@@ -123,6 +165,10 @@ static void calc_enter_cc_mode (void) {
     return;
 }
 
+/**
+ * @brief Шаг интегратора режима стабилизации тока.
+ * @param measured_nA измеренный ток, нА
+ */
 static void calc_cc_step (int32_t measured_nA) {
     uint32_t now = DWT->CYCCNT;
     uint32_t dt = now - cc_last_time;
@@ -142,6 +188,10 @@ static void calc_cc_step (int32_t measured_nA) {
     return;
 }
 
+/**
+ * @brief Выставить уставку текущего шага развёртки между границами окна напряжений.
+ * @return false, если параметры не заданы, шаги исчерпаны или окно вырождено
+ */
 static bool calc_apply_setpoint_internal (void) {
     if (test_params == NULL) {
         return false;
@@ -166,6 +216,10 @@ static bool calc_apply_setpoint_internal (void) {
 }
 
 /* --- sweep step (shared TVS/VAR + GDT) --- */
+/**
+ * @brief Шаг развёртки: контроль таймаута шага и переход к следующей уставке.
+ * @param continue_event событие, если проверка продолжается
+ */
 static void calc_sweep_step (Event continue_event) {
     if (!delay_is_not_yet_expired(delay_step)) {
         proccessor_raise_event(DeviceVoltageSettleTimeout);
@@ -199,6 +253,11 @@ static void calc_sweep_step (Event continue_event) {
 }
 
 /* --- TVS/VAR classification --- */
+/**
+ * @brief Классификация для TVS и варистора по напряжению и току.
+ * @param v напряжение, мкВ
+ * @param i ток, нА
+ */
 static void calc_tvs_var_classify (int32_t v, int32_t i) {
     /* приоритет 1: overcurrent */
     if (i >= CALC_CURRENT_HIGH_nA) {
@@ -248,6 +307,10 @@ static void calc_tvs_var_classify (int32_t v, int32_t i) {
 }
 
 /* --- GDT classification --- */
+/**
+ * @brief Классификация для разрядника: превышение напряжения или продолжение развёртки.
+ * @param v напряжение, мкВ
+ */
 static void calc_gdt_classify (int32_t v) {
     if (v >= test_voltage_max_uV) {
         proccessor_raise_event(DeviceVoltageOverVoltage);
@@ -438,4 +501,4 @@ void calc_control (void) {
 
 const CalcMetrics_TypeDef *calc_get_current_metrics (void) {
     return (const CalcMetrics_TypeDef *)&metrics;
-}
+}/** @} */

@@ -4,6 +4,10 @@
 #include <stdint.h>
 
 /**
+ * @addtogroup LCD_FONTS
+ * @{
+ */
+/**
  * @file LCDFont7x14.h
  * @brief Шрифт JetBrains Mono 7x13 в формате MikroElektronika.
  */
@@ -35,4 +39,5 @@ extern const uint8_t JetBrains_Mono7x13_Cyrilic[LCDFONT_BYTES_PER_CHAR * LCDFONT
 /** @brief Латинская раскладка: обычный ASCII. */
 extern const uint8_t JetBrains_Mono7x13_Latin[LCDFONT_BYTES_PER_CHAR * LCDFONT_CHAR_COUNT];
 
+/** @} */
 #endif /* LCDFONT7X14_H_ */

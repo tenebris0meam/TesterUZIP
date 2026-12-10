@@ -18,6 +18,10 @@
 #endif
 
 
+/**
+ * @addtogroup SCREENS_SYSTEM
+ * @{
+ */
 void screen_main_on_enter (void) {
 #ifndef TESTER_MODES
     if (model_is_valid()) {
@@ -283,4 +287,4 @@ ScreenID screen_main_handle_event (InputEvent event) {
 
 void screen_main_on_exit (void) {
     return;
-}
+}/** @} */

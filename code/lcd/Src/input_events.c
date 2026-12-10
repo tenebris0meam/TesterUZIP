@@ -7,17 +7,27 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @addtogroup LCD_DISPLAY
+ * @{
+ */
 /** @brief Сколько держится экран приветствия, мс. */
 #define INPUTEVENT_HELLO_MS (2000)
 
 /** @brief Сколько держится экран отмены теста, мс */
 #define TESTDENIED_MS (2000)
 
+/** @brief Ожидающее событие ввода. */
 static InputEvent cur_display_state = InputEvent_Count;
+/** @brief Идёт показ приветствия. */
 static bool is_init = false;
+/** @brief Идёт показ экрана отмены теста. */
 static bool is_test_denied = false;
+/** @brief Задача таймера приветствия. */
 static uint8_t init_task_id = 0;
+/** @brief Задача таймера экрана отмены. */
 static uint8_t testdenied_task_id = 0;
+/** @brief Прогон завершён, итоги ещё не показаны. */
 static bool is_testing_complete = false;
 
 /** @brief Кнопка, по которой уже выдано событие - нужна для детекта фронта. */
@@ -134,3 +144,4 @@ void inputevent_routine (void) {
     }
     return;
 }
+/** @} */

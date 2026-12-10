@@ -40,6 +40,11 @@ import json
 import os
 import sys
 
+## @defgroup CONFIG_GENERATOR Генератор конфигурации
+#  @brief Преобразование config/new_config.json в C-структуры во Flash (tools/minify_json.py).
+#  @ingroup CONFIG
+#  @{
+
 # --- Границы, продублированные из прошивки -------------------------------- #
 
 ## Максимальная длина имени, байт (params.h: MAX_NAME_SIZE).
@@ -761,6 +766,8 @@ def main():
         print(f"config: предупреждений: {len(_warnings)}")
     return 0
 
+
+## @}
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -4,6 +4,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @addtogroup LCD_DISPLAY
+ * @{
+ */
+/** @brief Событие ввода, разбираемое текущим экраном. */
 typedef enum {
     InputEvent_HelloScreenTimeout,
     InputEvent_ButtonPressed_Previous, 
@@ -31,9 +36,13 @@ void inputevent_routine (void);
 void inputevent_enable_init (void);
 /** @brief Выдать экрану событие ::InputEvent_SystemEvent. */
 void inputevent_enable_systemevent (void);
-/** @brief Выдать экрану событие ::InputEvent_HardwareFail. */
+/**
+ * @brief Выдать экрану событие ::InputEvent_HardwareFail.
+ * @ingroup FAULT_HANDLING
+ */
 void inputevent_enable_hardwarefail (void);
 /** @brief Запустить показ экрана отмены теста (2 с). */
 void inputevent_enable_testdenied (void);
 
+/** @} */
 #endif /* INPUT_EVENTS_H_ */

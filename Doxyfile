@@ -1095,7 +1095,6 @@ EXCLUDE                = code/lcd/Src/CGXYZLCD6x8.c \
                          code/core/Src/syscalls.c \
                          code/core/Inc/stm32f1xx_hal_conf.h \
                          code/core/Inc/stm32f1xx_it.h \
-                         code/core/Src/stm32f1xx_it.c \
                          docs/doxygen \
                          docs/markdown \
                          docs/pdf

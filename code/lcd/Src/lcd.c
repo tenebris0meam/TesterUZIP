@@ -4,6 +4,10 @@
 #include "gpio.h"
 #include <stddef.h>
 
+/**
+ * @addtogroup LCD_DRIVER
+ * @{
+ */
 /** @brief Прижать CS экрана. */
 static inline void lcd_select (void) {
     Pin_Set_State(&nCS_LCD, false);
@@ -123,6 +127,7 @@ void lcd_write_band (uint8_t bank, const uint8_t *data, uint8_t len) {
     return;
 }
 
+/** @brief Буфер команды: DMA читает из него, пока идёт обмен. */
 static volatile uint8_t cmd_storage = 0;
 
 void lcd_command (uint8_t cmd) {
@@ -136,3 +141,4 @@ void lcd_command (uint8_t cmd) {
     lcd_finish();
     return;
 }
+/** @} */

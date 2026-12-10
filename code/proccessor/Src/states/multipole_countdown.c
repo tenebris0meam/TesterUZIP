@@ -7,6 +7,10 @@
 #include "multi_pole_test.h"
 #include "proccessor.h"
 
+/**
+ * @addtogroup STATE_MULTIPOLE
+ * @{
+ */
 void proccessor_multipole_countdown_on_enter (void) {
     multi_pole_test_start_countdown();
     return;
@@ -49,3 +53,4 @@ State proccessor_multipole_countdown_handle_event (Event event) {
         default: return MultiPoleCountdown;
     }
 }
+/** @} */

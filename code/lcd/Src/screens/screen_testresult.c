@@ -9,6 +9,11 @@
 #include "model.h"
 #include "cursor.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
+/** @brief Включён ли курсор в списке итогов. */
 static bool is_cursor_init = false;
 
 void screen_testresult_on_enter (void) {
@@ -163,4 +168,4 @@ ScreenID screen_testresult_handle_event (InputEvent event) {
             
         default: return ScreenTestResult;
     }
-}
+}/** @} */

@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_SYSTEM
+ * @{
+ */
 /** @brief Вызывается при переходе на экран «Приветствие». */
 void screen_hello_on_enter (void);
 /** @brief Рисует экран «Приветствие»; вызывается для каждой полосы кадра. */
@@ -17,4 +21,5 @@ ScreenID screen_hello_handle_event (InputEvent);
 void screen_hello_on_exit (void);
 
 
+/** @} */
 #endif /* SCREEN_HELLO_H_ */

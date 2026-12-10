@@ -4,6 +4,15 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/**
+ * @defgroup UTILS_WINDOW Скользящее окно
+ * @brief Окно фиксированного числа элементов.
+ * @ingroup UTILS
+ */
+/**
+ * @addtogroup UTILS_WINDOW
+ * @{
+ */
 /** @brief Окно фиксированного числа элементов в линейном буфере. */
 typedef struct {
     uint32_t beg;  /**< Смещение первого элемента, байт */
@@ -42,4 +51,5 @@ void window_clear (Window_TypeDef *hfilt);
  */
 void window_reset (Window_TypeDef *hfilt);
 
+/** @} */
 #endif /* MEDIAN_FILTER_H_ */

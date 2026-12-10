@@ -6,6 +6,10 @@
 
 #include <stdbool.h>
 
+/**
+ * @addtogroup CORE_GPIO
+ * @{
+ */
 const Pin_TypeDef BUZZER = { .port = BUZZER_GPIO_Port, .pin = BUZZER_GPIO_Pin };
 const Pin_TypeDef nCS_MON = { .port = nCS_MON_GPIO_Port, .pin = nCS_MON_GPIO_Pin };
 const Pin_TypeDef nALERT = { .port = nALERT_GPIO_Port, .pin = nALERT_GPIO_Pin };
@@ -117,4 +121,4 @@ bool GPIO_Init (void) {
     LL_GPIO_SetOutputPin(BUZZER.port, BUZZER.pin);
 
     return true;
-}
+}/** @} */

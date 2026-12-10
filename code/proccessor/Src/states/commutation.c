@@ -7,6 +7,11 @@
 #include "states/generation.h"
 #include <stddef.h>
 
+/**
+ * @addtogroup STATE_COMMUTATION
+ * @{
+ */
+
 void proccessor_commutation_on_enter_checkdevice (void) {
     if (test_runtime.current_sequence == NULL) {
         proccessor_raise_event(TestSequenceFinished);
@@ -89,3 +94,5 @@ State proccessor_commutation_handle_event_default (Event event) {
         default: return Commutation;
     }
 }
+
+/** @} */

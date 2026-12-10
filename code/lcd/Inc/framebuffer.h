@@ -5,6 +5,15 @@
 #include <stdbool.h>
 
 /**
+ * @defgroup LCD_FRAMEBUFFER Построчная отрисовка
+ * @brief Рисование через одну полосу кадра в ОЗУ.
+ * @ingroup LCD
+ */
+/**
+ * @addtogroup LCD_FRAMEBUFFER
+ * @{
+ */
+/**
  * @file framebuffer.h
  * @brief Построчный (полосный) вывод на монохромный экран 128x64.
  *
@@ -127,4 +136,5 @@ void fb_draw_bitmap (uint8_t x,
  */
 void fb_draw_scrollbar (uint16_t total, uint16_t first, uint16_t visible);
 
+/** @} */
 #endif /* FRAMEBUFFER_H_ */

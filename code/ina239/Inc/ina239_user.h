@@ -4,6 +4,15 @@
 #include "ina239.h"
 
 /**
+ * @defgroup INA239_USER Инициализация под тестер
+ * @brief Общий хэндл, начальная настройка INA239 и кадр запроса VBUS/VSHUNT для DMA.
+ * @ingroup INA239
+ */
+/**
+ * @addtogroup INA239_USER
+ * @{
+ */
+/**
  * @brief Единственный хэндл INA239 в прошивке.
  * @return указатель на хэндл
  */
@@ -30,10 +39,11 @@ INA239_Status_t INA239_SetMode (INA239_Mode_t new_mode);
 /** @brief Длина кадра запроса и ответа INA239, байт. */
 #define INA239_FRAME_SIZE (6)
 
-extern const uint32_t request_size;
-extern const uint8_t request_vbus_and_current[];
-extern volatile uint32_t answer_size;
-extern volatile uint8_t answer_vbus_and_current[];
-extern const uint32_t request_timeout;
+extern const uint32_t request_size;  ///< Длина кадра запроса, байт.
+extern const uint8_t request_vbus_and_current[];  ///< Кадр запроса: чтение регистров VBUS (0x05) и VSHUNT (0x04).
+extern volatile uint32_t answer_size;  ///< Размер последнего ответа, байт.
+extern volatile uint8_t answer_vbus_and_current[];  ///< Кадр ответа INA239; заполняется по DMA.
+extern const uint32_t request_timeout;  ///< Таймаут обмена, мс.
 
+/** @} */
 #endif /* INA239_USER_H */

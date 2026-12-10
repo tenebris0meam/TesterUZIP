@@ -9,9 +9,20 @@
 #include "strbuf.h"
 #include <string.h>
 
+/**
+ * @addtogroup SCREENS_MANUAL
+ * @{
+ */
+/** @brief Выбранный разряд уставки (0 - сотни). */
 static uint8_t selected_digit = 0U;
+/** @brief Редактируемая уставка, В. */
 static uint16_t target_voltage_v = 1U;
 
+/**
+ * @brief Нарисовать строку по центру экрана.
+ * @param text строка
+ * @param y координата y
+ */
 static void draw_centered_setup(const char *text, uint8_t y) {
     uint8_t x;
     screen_get_center_from_string(&x, (uint8_t)strlen(text));
@@ -78,4 +89,5 @@ ScreenID screen_generator_settings_handle_event(InputEvent event) {
         default: return ScreenGeneratorSettings;
     }
 }
+/** @} */
 #endif

@@ -5,6 +5,10 @@
 #include "framebuffer.h"
 #include "fonts.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 void screen_testdenied_on_enter (void) {
     inputevent_enable_testdenied();
     return;
@@ -49,4 +53,4 @@ ScreenID screen_testdenied_handle_event (InputEvent event) {
         case InputEvent_TestDeniedScreenTimeout: return ScreenMain;
         default: return ScreenTestDenied;
     }
-}
+}/** @} */

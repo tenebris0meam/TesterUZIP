@@ -12,6 +12,11 @@
 #include "model.h"
 #include <stdint.h>
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
+/** @brief Индекс проверки, выбранной в итогах. */
 static uint8_t choosed_idx = 0;
 
 uint8_t screen_testdata_get_choosed_idx (void) {
@@ -156,4 +161,4 @@ ScreenID screen_testdata_handle_event (InputEvent event) {
         case InputEvent_ButtonPressed_Cancel: return ScreenTestResult;
         default: return ScreenTestData;
     }
-}
+}/** @} */

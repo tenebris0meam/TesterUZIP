@@ -15,6 +15,10 @@
 #include "utils.h"
 #include <stdint.h>
 
+/**
+ * @addtogroup STATE_HARDWARE_FAIL
+ * @{
+ */
 void proccessor_hardwarefail_on_enter_default (void) {
     /*
      * Сюда попадаем и по AlertActive из TIM1_BRK, и из состояний, где
@@ -213,6 +217,7 @@ void proccessor_hardwarefail_on_exit_for_GDT (void) {
 
 
 
+/** @brief Среднее значение буфера. */
 static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < num_el_buf; i++) {
@@ -222,6 +227,7 @@ static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
     return (int32_t)acc;
 }
 
+/** @brief Стандартное отклонение значений буфера. */
 static inline int32_t get_standard_deviation_from_buf (int32_t *buf, uint32_t num_el_buf, int32_t mean_val) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < num_el_buf; i++) {
@@ -258,4 +264,4 @@ State proccessor_hardwarefail_handle_event_for_GDT (Event event) {
         case TestResultRecorded: return Commutation;
         default: return HardwareFail;
     }
-}
+}/** @} */

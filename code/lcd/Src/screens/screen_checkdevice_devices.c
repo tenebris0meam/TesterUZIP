@@ -6,6 +6,10 @@
 #include "model.h"
 #include <string.h>
 
+/**
+ * @addtogroup SCREENS_SELECTION
+ * @{
+ */
 void screen_checkdevice_devices_on_enter (void) {
     const Params_Range_TypeDef *devices_in_group = params_get_devices_in_group(&params, test_config_dirty.group_id);
     uint8_t item_count = devices_in_group->count;
@@ -53,4 +57,4 @@ ScreenID screen_checkdevice_devices_handle_event (InputEvent event) {
         }
         default: return ScreenCheckdeviceDevices;
     }
-}
+}/** @} */

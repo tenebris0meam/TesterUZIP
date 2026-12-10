@@ -3,6 +3,10 @@
 
 #include "proccessor.h"
 
+/**
+ * @addtogroup STATE_RESULT
+ * @{
+ */
 /** @brief Сообщает экрану об итогах, включает зуммер и обновление экрана. */
 void proccessor_testsequencecomplete_on_enter (void);
 /** @brief Ничего не делает. */
@@ -15,4 +19,5 @@ void proccessor_testsequencecomplete_proccess (void);
  */
 State proccessor_testsequencecomplete_handle_event (Event);
 
+/** @} */
 #endif /* TESTSEQUENCE_COMPLETE_H_ */

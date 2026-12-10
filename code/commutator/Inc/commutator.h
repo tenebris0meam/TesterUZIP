@@ -7,6 +7,21 @@
 
 
 
+/**
+ * @defgroup COMMUTATOR Коммутация
+ * @brief Подключение испытуемого прибора к генератору: мультиплексоры и реле.
+ * @see @ref commutator
+ */
+/**
+ * @defgroup COMMUTATOR_LINES Линии и интерфейсы
+ * @brief Выбор разъёма и линий, замыкание и размыкание коммутации.
+ * @ingroup COMMUTATOR
+ */
+/**
+ * @addtogroup COMMUTATOR_LINES
+ * @{
+ */
+/** @brief Полюс линии: плюс или минус. */
 enum Commutator_LineType {
     LineType_Negative,
     LineType_Positive 
@@ -14,6 +29,7 @@ enum Commutator_LineType {
 
 
 
+/** @brief Линия, подключаемая к полюсу генератора (нумерация с единицы). */
 typedef enum {
     ActiveLine_None, 
     ActiveLine_1,   /** Probe_Red +     K1_1 +  ETH_Tx+ */
@@ -41,7 +57,7 @@ typedef struct {
 
 
 
-extern const Commutator_TypeDef commutator;
+extern const Commutator_TypeDef commutator;  ///< Схема коммутации платы.
 
 
 
@@ -73,7 +89,9 @@ void commutator_deny_commutation (void);
 
 /**
  * @brief Аварийно разомкнуть коммутацию. Без задержек, безопасно из прерывания.
+ * @ingroup FAULT_HANDLING
  */
 void commutator_forcedeny_commutation (void);
 
+/** @} */
 #endif /* COMMUTATOR_H_ */

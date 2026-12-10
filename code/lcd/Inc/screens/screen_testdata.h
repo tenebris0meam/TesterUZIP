@@ -4,6 +4,10 @@
 #include "input_events.h"
 #include "screens.h"
 
+/**
+ * @addtogroup SCREENS_TEST
+ * @{
+ */
 /** @brief Вызывается при переходе на экран «Данные проверки». */
 void screen_testdata_on_enter (void);
 /** @brief Вызывается при уходе с экрана «Данные проверки». */
@@ -27,4 +31,5 @@ uint8_t screen_testdata_get_choosed_idx (void);
  */
 void screen_testdata_set_choosed_idx (const uint8_t idx);
 
+/** @} */
 #endif /* SCREEN_TESTDATA_H_ */

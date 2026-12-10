@@ -3,6 +3,15 @@
 
 #include <stdint.h>
 
+/**
+ * @defgroup PROC_RESOLVER Резолвер обработчиков
+ * @brief Режимы работы, тип компонента и подмена обработчиков состояний.
+ * @ingroup PROCCESSOR
+ */
+/**
+ * @addtogroup PROC_RESOLVER
+ * @{
+ */
 /** @brief Режим работы тестера. */
 typedef enum {
     CheckDevice,
@@ -30,4 +39,5 @@ void resolver_set_TVS_VAR (void);
  */
 void resolver_set_new_mode (Modes_TypeDef new_mode);
 
+/** @} */
 #endif /* RESOLVER_H_ */

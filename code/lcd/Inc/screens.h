@@ -9,6 +9,36 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @defgroup LCD_SCREENS Экраны
+ * @brief Каркас экранов и вспомогательные функции отрисовки.
+ * @ingroup LCD
+ */
+/**
+ * @defgroup SCREENS_SYSTEM Системные экраны
+ * @brief Приветствие, главный экран и аппаратная ошибка.
+ * @ingroup LCD_SCREENS
+ */
+/**
+ * @defgroup SCREENS_SELECTION Экраны выбора
+ * @brief Выбор серии, группы, прибора и режима.
+ * @ingroup LCD_SCREENS
+ */
+/**
+ * @defgroup SCREENS_TEST Экраны проверки
+ * @brief Подтверждение, ход проверки, итоги и данные проверки.
+ * @ingroup LCD_SCREENS
+ */
+/**
+ * @defgroup SCREENS_MANUAL Экраны ручных режимов
+ * @brief Настройка и работа генератора.
+ * @ingroup LCD_SCREENS
+ */
+/**
+ * @addtogroup LCD_SCREENS
+ * @{
+ */
+/** @brief Идентификатор экрана. */
 typedef enum {
     ScreenHello,
     ScreenMain, 
@@ -44,16 +74,16 @@ typedef enum {
     NameList_Devices
 } NameListKind;
 
-extern const Screen_TypeDef screens[ScreenCount];
-extern char *linebuffer;
-extern uint8_t linebuffer_size;
+extern const Screen_TypeDef screens[ScreenCount];  ///< Таблица экранов, индекс - ::ScreenID.
+extern char *linebuffer;  ///< Буфер строки для построителя строк.
+extern uint8_t linebuffer_size;  ///< Размер буфера строки, байт.
 
-extern uint8_t workspace_start_x;
-extern uint8_t workspace_start_y;
-extern uint8_t workspace_width_in_px;
-extern uint8_t workspace_height_in_px;
-extern uint8_t workspace_width_in_chars;
-extern uint8_t workspace_height_in_chars;
+extern uint8_t workspace_start_x;  ///< Левый край рабочей области, пикселей.
+extern uint8_t workspace_start_y;  ///< Верхний край рабочей области, пикселей.
+extern uint8_t workspace_width_in_px;  ///< Ширина рабочей области, пикселей.
+extern uint8_t workspace_height_in_px;  ///< Высота рабочей области, пикселей.
+extern uint8_t workspace_width_in_chars;  ///< Ширина рабочей области, символов.
+extern uint8_t workspace_height_in_chars;  ///< Высота рабочей области, строк.
 
 /**
  * @brief Отрисовать список имён с прокруткой, курсором и полосой прокрутки.
@@ -122,4 +152,5 @@ void screen_append_mystring (StrBuf_TypeDef *sb, const MyString *name);
  */
 const char *screen_interface_name (Param_Connector interface_id);
 
+/** @} */
 #endif /* SCREEN_H_ */

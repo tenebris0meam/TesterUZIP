@@ -9,11 +9,20 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+/**
+ * @addtogroup LCD_DISPLAY
+ * @{
+ */
+/** @brief Текущий экран. */
 static ScreenID current_screen = ScreenHello;
+/** @brief Предыдущий экран. */
 static ScreenID previous_screen = ScreenHello;
+/** @brief Политика обновления дисплея. */
 static DisplayUpdatePolicy update_policy = DisplayUpdateEnable;
+/** @brief Экран сменился и ещё не инициализирован. */
 static bool is_screen_dirty;
 
+/** @brief Нарисовать текущий экран всеми полосами кадра. */
 static inline void display_draw_buffer (void) {
     for (uint8_t bank_id = 0; bank_id < FB_BANKS; bank_id++) {
         fb_begin_band(bank_id);
@@ -55,6 +64,7 @@ bool display_init (void) {
     return true;
 }
 
+/** @brief Забрать событие ввода и передать экрану; при смене экрана пометить кадр для перерисовки. */
 static void display_proccess_input (void) {
     inputevent_routine();
 
@@ -70,6 +80,7 @@ static void display_proccess_input (void) {
     return;
 }
 
+/** @brief Вызвать on_exit предыдущего и on_enter текущего экрана. */
 static void display_refresh (void) {
     if (screens[previous_screen].on_exit) {
         screens[previous_screen].on_exit();
@@ -100,4 +111,4 @@ ScreenID display_get_current_screen (void) {
 void display_set_updatepolicy (const DisplayUpdatePolicy new_policy) {
     update_policy = new_policy;
     return;
-}
+}/** @} */

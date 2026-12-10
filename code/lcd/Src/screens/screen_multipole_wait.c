@@ -57,7 +57,9 @@ void screen_multipole_wait_render (void) {
 
     strbuf_clear(&sb);
     strbuf_str(&sb, "G`ljmhre ");
-    strbuf_str(&sb, PROBES_CYRILIC);
+    strbuf_str(&sb, PROBERED_CYRILIC);
+    strbuf_str(&sb, " m` ");
+    strbuf_str(&sb, PROBEBLACK_CYRILIC);
     fb_draw_string_centered_xy(workspace_start_x, 
                                workspace_width_in_px, 
                                cur_y, 

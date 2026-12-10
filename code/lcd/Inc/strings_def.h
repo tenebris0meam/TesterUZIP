@@ -61,8 +61,8 @@
 #define VOLTAGE_CYRILIC ("M`opfemhe") ///< Надпись «Напряжение»
 #define CURRENT_CYRILIC ("Rnj") ///< Надпись «Ток»
 
-#define PROBERED_CYRILIC ("Y1") ///< Надпись «Щ1»
-#define PROBEBLACK_CYRILIC ("Y2") ///< Надпись «Щ2»
+#define PROBERED_CYRILIC ("Y2") ///< Надпись «Щ2»
+#define PROBEBLACK_CYRILIC ("Y1") ///< Надпись «Щ1»
 #define CONTRED_CYRILIC ("Jnmr.+") ///< Надпись «Конт.+»
 #define CONTBLACK_CYRILIC ("Jnmr.-") ///< Надпись «Конт.-»
 

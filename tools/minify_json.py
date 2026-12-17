@@ -138,13 +138,21 @@ class ConfigError(Exception):
 ## Накопленные за прогон предупреждения.
 _warnings = []
 
-
+## 
+# @brief Запомнить и вывести предупреждение; сборку не останавливает
+# @param message строка предупреждения
+#
 def warn(message: str):
     """Запомнить и вывести предупреждение; сборку не останавливает."""
     _warnings.append(message)
     print(f"config: ПРЕДУПРЕЖДЕНИЕ: {message}", file=sys.stderr)
 
-
+##
+# @brief Проверить необходимое условие
+# @param condition условие для проверки
+# @param message строка сообщения
+# @note функция генерирует исключение ConfigError, если условие ложно
+#
 def require(condition: bool, message: str):
     """Бросить ConfigError с сообщением, если условие ложно."""
     if not condition:
@@ -152,8 +160,16 @@ def require(condition: bool, message: str):
 
 
 # --- Разбор и проверка ----------------------------------------------------- #
-
-def _get_int(obj, key, where, lo, hi):
+##
+# @brief Получить целое число из объекта по имени поля и проверить его
+# @param obj объект json
+# @param key имя ключа
+# @param where имя объекта
+# @param lo нижняя граница
+# @param hi верхняя граница
+# @return int значение в поле key объекта obj
+#
+def _get_int(obj: dict, key: str, where: str, lo: int, hi: int) -> int:
     """Прочитать целое поле объекта и проверить диапазон lo..hi."""
     require(key in obj, f"{where}: отсутствует поле '{key}'")
     val = obj[key]
@@ -163,7 +179,14 @@ def _get_int(obj, key, where, lo, hi):
             f"{where}: поле '{key}' = {val}, допустимо {lo}..{hi}")
     return val
 
-def _get_str(obj, key, where):
+##
+# @brief Получить строку из объекта по имени поля и проверить его
+# @param obj объект json
+# @param key имя ключа
+# @param where имя объекта
+# @return строка в поле key объекта obj
+#
+def _get_str(obj: dict, key: str, where: str) -> str:
     """Прочитать строковое поле; проверить длину и символы шрифта."""
     require(key in obj, f"{where}: отсутствует поле '{key}'")
     val = obj[key]
@@ -180,7 +203,14 @@ def _get_str(obj, key, where):
                      f"Кириллицу задавать по docs/markdown/character_table.md")
     return val
 
-def _get_names(catalog, key, where):
+##
+# @brief Получить список имён из каталога по имени поля и проверить его
+# @param catalog каталог
+# @param key имя ключа
+# @param where имя объекта
+# @return список имён из каталога
+#
+def _get_names(catalog: dict, key: str, where: str) -> list:
     """Прочитать список имён из каталога; проверить длины и символы шрифта."""
     require(key in catalog, f"{where}: отсутствует список имён '{key}'")
     names = catalog[key]
@@ -199,15 +229,25 @@ def _get_names(catalog, key, where):
                      f"Кириллицу задавать по docs/markdown/character_table.md")
     return names
 
-
-def _check_declared_count(catalog, key, actual, what):
+##
+# @brief Проверить счётчик на актуальность
+# @param catalog каталог
+# @param key имя ключа счётчика
+# @param actual счётчик, посчитанный по конфигурации
+# @param what какой именно счётчик проверяем, в родительном падеже
+#
+def _check_declared_count(catalog: dict, key: str, actual: int, what: str):
     """Предупредить, если заявленный в каталоге счётчик не совпадает с фактом."""
     if key in catalog and catalog[key] != actual:
         warn(f"каталог: {key} = {catalog[key]}, а в конфигурации {actual} {what}. "
              f"Использую фактическое значение {actual}")
 
-
-def parse_config(raw):
+##
+# @brief Разобрать и проверить конфигурацию
+# @param raw json-объект
+# @return dict словарь конфигурации
+#
+def parse_config(raw: list) -> dict:
     """Разобрать и проверить конфигурацию; вернуть данные для генерации."""
     require(isinstance(raw, list) and raw,
             "конфигурация должна быть непустым массивом")
@@ -264,7 +304,7 @@ def parse_config(raw):
                 warn("каталог: '" + CATALOG_TEST_PARAMS_COUNTS + f"'[{type_idx}] = {declared}, "
                      f"а параметров в типе {len(type_params)}. Использую фактическое значение")
 
-    def _parse_ranges(list_key, name_key, begin_key, count_key, owner_count_key, owner_name):
+    def _parse_ranges(list_key: str, name_key: str, begin_key: str, count_key: str, owner_count_key: str, owner_name: str) -> tuple[list, list]:
         require(list_key in catalog, f"каталог: отсутствует список диапазонов '{list_key}'")
         require(isinstance(catalog[list_key], list), f"каталог: '{list_key}' должен быть массивом")
         ranges = []
@@ -438,7 +478,7 @@ def parse_config(raw):
                 f"иерархия Series/Groups опирается на непрерывные диапазоны позиций")
         prev_seria, prev_group = pair
 
-    def _check_ranges(ranges, owner_names, owner_label, child_count, child_label):
+    def _check_ranges(ranges: list, owner_names: list[str], owner_label: str, child_count: str, child_label: str):
         covered = [False] * child_count
         for idx, (begin, count) in enumerate(ranges):
             where = f"каталог: '" + (CATALOG_SERIES if owner_label == "серии" else CATALOG_GROUPS) + f"'[{idx}]"
@@ -505,8 +545,12 @@ def parse_config(raw):
 
 
 # --- Генерация C ----------------------------------------------------------- #
-
-def _c_char(byte):
+##
+# @brief Преобразовать число в строку
+# @param byte Значение числа
+# @return str Строковое представление числа
+#
+def _c_char(byte: int) -> str:
     """Байт как символьная константа C, безопасная в любом окружении."""
     if byte == ord("\\"):
         return "'\\\\'"
@@ -516,13 +560,17 @@ def _c_char(byte):
         return f"'{chr(byte)}'"
     return f"0x{byte:02X}"
 
-
-def build_string_pool(cfg):
+##
+# @brief Построить пул имён и пул оффсетов к именам
+# @param cfg конфигурация
+# @return tuple[bytes,dict] пул имён и пул оффсетов
+#
+def build_string_pool(cfg: dict) -> tuple[bytes, dict]:
     """Общий пул байтов имён. Одинаковые имена переиспользуются."""
     pool = bytearray()
     offsets = {}
 
-    def intern(name):
+    def intern(name: str) -> tuple[int, int]:
         raw = name.encode("utf-8")
         key = bytes(raw)
         if key not in offsets:
@@ -535,8 +583,13 @@ def build_string_pool(cfg):
         spans[kind] = [intern(name) for name in cfg[kind]]
     return bytes(pool), spans
 
-
-def generate_c(cfg, source_name):
+##
+# @brief Сгенерировать си-файл конфигурации
+# @param cfg конфигурация
+# @param source_name имя файла
+# @return tuple[str,int] строка с содержимым файла и оценка размера секции .config
+#
+def generate_c(cfg: dict, source_name: str) -> tuple[str, int]:
     """Сформировать текст C-файла; вернуть (текст, оценка размера во Flash)."""
     pool, spans = build_string_pool(cfg)
 
@@ -582,7 +635,7 @@ def generate_c(cfg, source_name):
     add("};")
     add("")
 
-    def emit_names(c_name, kind, comment):
+    def emit_names(c_name: str, kind: str, comment: str):
         entries = spans[kind]
         add(f"/** @brief {comment} */")
         add(f"static const MyString {c_name}[] CFG_DATA = {{")
@@ -688,8 +741,14 @@ def generate_c(cfg, source_name):
 
     return "\n".join(out) + "\n", estimate
 
-
-def estimate_size(cfg, pool, test_seq_pools):
+## 
+# @brief Оценить занимаемое конфигурацией место во FLASH памяти
+# @param cfg конфигурация
+# @param pool пул имён
+# @param test_seq_pools пул тестовых последовательностей
+# @return int оценка размера секции .config
+#
+def estimate_size(cfg: dict, pool: bytes, test_seq_pools: list) -> int:
     """Оценка сверху для занимаемого места во Flash (для ранней диагностики)."""
     n_names = (len(cfg["series_names"]) + len(cfg["groups_names"]) +
                len(cfg["devices_names"]))
@@ -708,10 +767,14 @@ def estimate_size(cfg, pool, test_seq_pools):
         + 64                                   # запас на выравнивание секций
     )
 
-
 # --- Точка входа ----------------------------------------------------------- #
-
-def main():
+## 
+# @brief точка входа в генератор конфигурации
+# @return int Код ошибки
+# @retval 0 Конфигурация успешно сгенерирована
+# @retval 1 При генерации конфигурации возникли ошибки
+#
+def main() -> int:
     """Точка входа: разбор аргументов, проверка, запись C-файла; возвращает код выхода."""
     parser = argparse.ArgumentParser(
         description="Генерация C-структур конфигурации из JSON")

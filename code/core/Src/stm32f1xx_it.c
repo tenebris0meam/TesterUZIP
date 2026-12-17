@@ -73,25 +73,28 @@
  * @brief Обработчики исключений Cortex-M3 и прерываний периферии.
  * @ingroup CORE
  */
+
 /**
  * @addtogroup CORE_IRQ
  * @{
  */
+
 /******************************************************************************/
 /*           Cortex-M3 Processor Interruption and Exception Handlers          */
 /******************************************************************************/
+
 /**
  * @brief This function handles Non maskable interrupt.
  * @ingroup FAULT_HANDLING
  */
-void NMI_Handler(void)
-{
+
+void NMI_Handler (void) {
 	/* USER CODE BEGIN NonMaskableInt_IRQn 0 */
 
 	/* USER CODE END NonMaskableInt_IRQn 0 */
 	/* USER CODE BEGIN NonMaskableInt_IRQn 1 */
-	while (1)
-	{
+	while (1) { 
+
 	}
 	/* USER CODE END NonMaskableInt_IRQn 1 */
 }
@@ -100,13 +103,11 @@ void NMI_Handler(void)
  * @brief This function handles Hard fault interrupt.
  * @ingroup FAULT_HANDLING
  */
-void HardFault_Handler(void)
-{
+void HardFault_Handler (void) {
 	/* USER CODE BEGIN HardFault_IRQn 0 */
 
 	/* USER CODE END HardFault_IRQn 0 */
-	while (1)
-	{
+	while (1) {
 		/* USER CODE BEGIN W1_HardFault_IRQn 0 */
 		/* USER CODE END W1_HardFault_IRQn 0 */
 	}
@@ -116,13 +117,11 @@ void HardFault_Handler(void)
  * @brief This function handles Memory management fault.
  * @ingroup FAULT_HANDLING
  */
-void MemManage_Handler(void)
-{
+void MemManage_Handler (void) {
 	/* USER CODE BEGIN MemoryManagement_IRQn 0 */
 
 	/* USER CODE END MemoryManagement_IRQn 0 */
-	while (1)
-	{
+	while (1) {
 		/* USER CODE BEGIN W1_MemoryManagement_IRQn 0 */
 		/* USER CODE END W1_MemoryManagement_IRQn 0 */
 	}
@@ -132,13 +131,11 @@ void MemManage_Handler(void)
  * @brief This function handles Prefetch fault, memory access fault.
  * @ingroup FAULT_HANDLING
  */
-void BusFault_Handler(void)
-{
+void BusFault_Handler (void) {
 	/* USER CODE BEGIN BusFault_IRQn 0 */
 
 	/* USER CODE END BusFault_IRQn 0 */
-	while (1)
-	{
+	while (1) {
 		/* USER CODE BEGIN W1_BusFault_IRQn 0 */
 		/* USER CODE END W1_BusFault_IRQn 0 */
 	}
@@ -148,13 +145,11 @@ void BusFault_Handler(void)
  * @brief This function handles Undefined instruction or illegal state.
  * @ingroup FAULT_HANDLING
  */
-void UsageFault_Handler(void)
-{
+void UsageFault_Handler (void) {
 	/* USER CODE BEGIN UsageFault_IRQn 0 */
 
 	/* USER CODE END UsageFault_IRQn 0 */
-	while (1)
-	{
+	while (1) {
 		/* USER CODE BEGIN W1_UsageFault_IRQn 0 */
 		/* USER CODE END W1_UsageFault_IRQn 0 */
 	}
@@ -163,8 +158,7 @@ void UsageFault_Handler(void)
 /**
  * @brief This function handles System service call via SWI instruction.
  */
-void SVC_Handler(void)
-{
+void SVC_Handler (void) {
 	/* USER CODE BEGIN SVCall_IRQn 0 */
 
 	/* USER CODE END SVCall_IRQn 0 */
@@ -176,8 +170,7 @@ void SVC_Handler(void)
 /**
  * @brief This function handles Debug monitor.
  */
-void DebugMon_Handler(void)
-{
+void DebugMon_Handler (void) {
 	/* USER CODE BEGIN DebugMonitor_IRQn 0 */
 
 	/* USER CODE END DebugMonitor_IRQn 0 */
@@ -189,8 +182,7 @@ void DebugMon_Handler(void)
 /**
  * @brief This function handles Pendable request for system service.
  */
-void PendSV_Handler(void)
-{
+void PendSV_Handler (void) {
 	/* USER CODE BEGIN PendSV_IRQn 0 */
 
 	/* USER CODE END PendSV_IRQn 0 */
@@ -202,8 +194,7 @@ void PendSV_Handler(void)
 /**
  * @brief This function handles System tick timer.
  */
-void SysTick_Handler(void)
-{
+void SysTick_Handler (void) {
 	/* USER CODE BEGIN SysTick_IRQn 0 */
 
 	/* USER CODE END SysTick_IRQn 0 */
@@ -224,7 +215,7 @@ void SysTick_Handler(void)
  * @brief Аппаратная авария: Break TIM1 по ALERT INA239. Запрещает собственное прерывание, мгновенно размыкает коммутацию (commutator_forcedeny_commutation()) и поднимает ::AlertActive поверх любого события.
  * @ingroup FAULT_HANDLING
  */
-void TIM1_BRK_IRQHandler(void) {
+void TIM1_BRK_IRQHandler (void) {
 	/*
 	 * Сразу запрещаем собственное прерывание. У INA239 включена защёлка
 	 * ALERT (INA239_DIAG_ALATCH_Msk), и снимается она только успешным
@@ -303,7 +294,7 @@ void DMA1_Channel5_IRQHandler (void) {
 	}
 }
 
-/** @brief Опрос клавиатуры каждые ::POLL_PERIOD_MS. */
+/** @brief Опрос клавиатуры каждые POLL_PERIOD_MS. */
 void TIM4_IRQHandler (void) {
 	/* сбрасываем флаг обновления таймера */
 	LL_TIM_ClearFlag_UPDATE(TIM4);
@@ -311,26 +302,31 @@ void TIM4_IRQHandler (void) {
 	return; 
 }
 
+/** @brief Прерывание от кнопки "Вверх". Нужно, чтобы проснуться по нажатию на кнопку */
 void EXTI0_IRQHandler (void) {
 	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_0);
 	return;
 }
 
+/** @brief Прерывание от кнопки "Назад". Нужно, чтобы проснуться по нажатию на кнопку */
 void EXTI1_IRQHandler (void) {
 	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_1);
 	return;
 }
 
+/** @brief Прерывание от кнопки "Ввниз". Нужно, чтобы проснуться по нажатию на кнопку */
 void EXTI2_IRQHandler (void) {
 	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_2);
 	return;
 }
 
+/** @brief Прерывание от кнопки "Ввод". Нужно, чтобы проснуться по нажатию на кнопку */
 void EXTI3_IRQHandler (void) {
 	LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_3);
 	return;
 }
 
+/** @brief Таймер активности: считает количество минут без нажатий на кнопку в состоянии State::Idle_Setting */
 void TIM2_IRQHandler (void) {
 	LL_TIM_ClearFlag_UPDATE(TIM2);
 	cnt_minutes++;
@@ -338,4 +334,5 @@ void TIM2_IRQHandler (void) {
 }
 
 /* user code end 1 */
+
 /** @} */

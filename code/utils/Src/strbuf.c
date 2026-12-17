@@ -4,6 +4,7 @@
  * @addtogroup UTILS_STRBUF
  * @{
  */
+ 
 /** @brief Максимум разрядов у uint32_t (4294967295). */
 #define STRBUF_MAX_DIGITS (10U)
 
@@ -84,4 +85,5 @@ void strbuf_u32 (StrBuf_TypeDef *sb, uint32_t val, uint8_t min_digits) {
     }
     return;
 }
+
 /** @} */

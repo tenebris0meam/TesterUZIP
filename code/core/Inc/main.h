@@ -1,4 +1,4 @@
-﻿#ifndef MAIN_H_
+#ifndef MAIN_H_
 #define MAIN_H_
 
 #include "stm32f103xb.h"
@@ -9,11 +9,13 @@
  * @brief Инициализация МК, тактирование, периферия, прерывания и вспомогательные модули ядра.
  * @see @ref core
  */
+
 /**
  * @defgroup PIN_DESCRIPTIONS Распиновка МК
  * @brief Порты и маски пинов, сгруппированные по узлам схемы.
  * @ingroup CORE
  */
+
 /**
  * @addtogroup PIN_DESCRIPTIONS
  * @{
@@ -97,6 +99,7 @@
  * @addtogroup MUX_PIN_DESCRIPTION Мультиплексоры
  * @{
  */
+
 /**
  * @addtogroup MUX1_PIN_DESCRIPTION Мультиплексор плюсовой линии
  * @{
@@ -124,6 +127,7 @@
 #define MUX2_C_GPIO_Port GPIOB  ///< Порт GPIO линии MUX2_C
 #define MUX2_C_GPIO_Pin LL_GPIO_PIN_5  ///< Маска пина линии MUX2_C
 /** @} */
+
 /** @} */
 
 /**

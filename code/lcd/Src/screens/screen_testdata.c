@@ -1,4 +1,4 @@
-﻿#include "screens/screen_testdata.h"
+#include "screens/screen_testdata.h"
 #include "calc.h"
 #include "fonts.h"
 #include "hv_feedback.h"
@@ -16,6 +16,7 @@
  * @addtogroup SCREENS_TEST
  * @{
  */
+
 /** @brief Индекс проверки, выбранной в итогах. */
 static uint8_t choosed_idx = 0;
 
@@ -161,4 +162,6 @@ ScreenID screen_testdata_handle_event (InputEvent event) {
         case InputEvent_ButtonPressed_Cancel: return ScreenTestResult;
         default: return ScreenTestData;
     }
-}/** @} */
+}
+
+/** @} */

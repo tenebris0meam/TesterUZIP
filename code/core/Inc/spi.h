@@ -1,18 +1,3 @@
-﻿#ifndef SPI_H
-#define SPI_H
-
-#include <stdbool.h>
-#include <stdint.h>
-
-/**
- * @defgroup CORE_SPI Шина SPI2
- * @brief Арбитраж разделяемой шины SPI2 (INA239 и дисплей).
- * @ingroup CORE
- */
-/**
- * @addtogroup CORE_SPI
- * @{
- */
 /**
  * @file spi.h
  * @brief Контроллер разделяемой шины SPI2.
@@ -39,37 +24,54 @@
  *             от устройства, см. SPI2_Release_Policy.
  */
 
+#ifndef SPI_H
+#define SPI_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
+/**
+ * @defgroup CORE_SPI Шина SPI2
+ * @brief Арбитраж разделяемой шины SPI2 (INA239 и дисплей).
+ * @ingroup CORE
+ */
+
+/**
+ * @addtogroup CORE_SPI
+ * @{
+ */
+
 /** @brief Размер буфера обмена, байт */
 #define SPI_MAX_BUF_SIZE (256)
 
 /** @brief Режим SPI: SPIxy, x - CPOL, y - CPHA. */
 typedef enum {
-    SPI00,
-    SPI01,
-    SPI10,
-    SPI11
+    SPI00, ///< CPOL=0; CPHA=0
+    SPI01, ///< CPOL=0; CPHA=1
+    SPI10, ///< CPOL=1; CPHA=0
+    SPI11 ///< CPOL=1; CPHA=1
 } SPI_Modes;
 
 /** @brief Направление обмена. */
 typedef enum {
-    SPI_FullDuplex,
-    SPI_HalfDuplex_RX,
-    SPI_HalfDuplex_TX
+    SPI_FullDuplex, ///< Полный дуплекс: приём и передача
+    SPI_HalfDuplex_RX, ///< Полудуплекс: приём
+    SPI_HalfDuplex_TX ///< Полудуплекс: передача
 } SPI_TransferDirection;
 
 /** @brief Результат обращения к контроллеру шины. */
 typedef enum {
-    SPICtrlStatus_Allow,
-    SPICtrlStatus_Deny,
-    SPICtrlStatus_Timeout,
-    SPICtrlStatus_Count
+    SPICtrlStatus_Allow, ///< Захват шины разрешён контроллером
+    SPICtrlStatus_Deny, ///< Захват шины запрещён контроллером
+    SPICtrlStatus_Timeout, ///< Превышено время ожидания освобождения шины
+    SPICtrlStatus_Count ///< Служебное значение: количество статусов контроллера шины SPI
 } SPIController_Status;
 
 /** @brief Устройства на шине SPI2. */
 typedef enum {
-    INA239,
-    LCD, 
-    SPIDevices_Count
+    INA239, ///< Монитор тока-напряжения-мощности
+    LCD, ///< Дисплей
+    SPIDevices_Count ///< Служебное значение: количество устройств на шине
 } SPIDevices;
 
 /**
@@ -97,18 +99,32 @@ typedef enum {
 /** @brief Интерфейс контроллера шины SPI2: таблица функций. */
 typedef struct {
     /**
-     * @brief Взять шину. Атомарно, без отъёма у текущего владельца.
-     * @details При успехе шина уже настроена под это устройство.
+     * @brief Взять шину атомарно, не отбирая её у владельца.
+     * @param requested_device устройство, под которое настраивается шина
+     * @return SPIController_Status статус контроллера шины SPI
+     * @retval SPIController_Status::SPICtrlStatus_Allow шина успешно захвачена
+     * @retval SPIController_Status::SPICtrlStatus_Deny контроллер отклонил
      */
-    SPIController_Status (*capture) (SPIDevices);
+    SPIController_Status (*capture) (SPIDevices dev);
 
     /** @brief Отдать шину: снять CS, остановить DMA, вернуть режим по умолчанию. */
     void (*release) (void);
 
     /**
-     * @brief Запустить обмен по DMA. Вызывать только владельцем шины.
-     * @details Возвращается сразу. Буферы должны жить до конца обмена; для
-     *          политики SPI2_ReleaseByOwner дождаться можно через wait_done().
+     * @brief Запустить обмен по DMA
+     * @param data указатель на данные для передачи
+     * @param datasize число байт для передачи
+     * @param ans указатель на буфер для приёма ответа
+     * @param anssize размер буфера для приёма ответа
+     * @param timeout не используется
+     * @return SPIController_Status статус выполнения операции
+     * @retval SPIController_Status::SPICtrlStatus_Allow DMA-запрос успешно передан
+     * @retval SPIController_Status::SPICtrlStatus_Deny 
+     *         - указатель на данные для передачи нулевой или имеет нулевую длину
+     *         - указатель на буфер приёма нулевой или имеет нулевую длину
+     *         - инициализация каналов 4 или 5 DMA контроллера завершилась с ошибкой
+     *         - запуск DMA-трансфера завершился с ошибкой
+     * @note функция должна вызываться только владельцем шины
      */
     SPIController_Status (*operate) (const uint8_t *data, 
                                      const uint32_t datasize, 
@@ -126,19 +142,30 @@ typedef struct {
     /** @brief Взвести флаг, переданный владельцем. */
     void (*signalize) (void);
 
-    /** @brief Отдать время последнего взведения флага */
+    /** 
+     * @brief Отдать время последнего взведения флага
+     * @return uint32_t значение регистра @c DWT->CYCCNT в момент последнего взведения флага
+     */
     uint32_t (*get_last_signalize_time) (void);
 
-    /** @brief Занята ли шина прямо сейчас. */
+    /** 
+     * @brief Занята ли шина прямо сейчас
+     * @retval true занята
+     * @retval false свободна
+     */
     bool (*is_busy) (void);
 
-    /** @brief Передать пользовательский флаг */
-    void (*set_signal) (volatile bool *);
+    /** 
+     * @brief Передать пользовательский флаг контроллеру SPI
+     * @param signal Указатель на пользовательский флаг
+     */
+    void (*set_signal) (volatile bool *signal);
 
     /**
      * @brief Дождаться конца обмена, довести его и отпустить шину.
      * @warning ТОЛЬКО из главного цикла: ожидание разбудит прерывание.
-     * @retval SPICtrlStatus_Allow   обмен завершён, шина отпущена
+     * @param timeout_ms количество миллисекунд, которое можно ждать
+     * @retval SPICtrlStatus_Allow обмен завершён, шина отпущена
      * @retval SPICtrlStatus_Timeout не дождались; шина отпущена принудительно
      */
     SPIController_Status (*wait_done) (uint32_t timeout_ms);
@@ -154,4 +181,5 @@ extern const SPIController_TypeDef spi2ctrl;
 bool SPI2_Init (void);
 
 /** @} */
+
 #endif /* SPI_H */

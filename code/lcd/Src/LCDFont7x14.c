@@ -1,4 +1,4 @@
-﻿#include "LCDFont7x14.h"
+#include "LCDFont7x14.h"
 
 /*
  * Формат MikroElektronika: на символ 1 + LCDFONT_WIDTH * 2 = 15 байт.

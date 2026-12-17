@@ -1,4 +1,12 @@
-﻿#ifndef TACHYON_LOGO_H_
+/**
+ * @file tachyon_logo.h
+ * @brief Логотип экрана приветствия.
+ * @details Сам массив лежит в tachyon_logo.c. Раскладка совпадает с раскладкой
+ *          кадрового буфера: байт [bank * LOGO_WIDTH + x] - 8 пикселей по
+ *          вертикали, бит b - строка bank * 8 + b.
+ */
+
+#ifndef TACHYON_LOGO_H_
 #define TACHYON_LOGO_H_
 
 #include <stdint.h>
@@ -6,13 +14,6 @@
 /**
  * @addtogroup LCD_FONTS
  * @{
- */
-/**
- * @file tachyon_logo.h
- * @brief Логотип экрана приветствия.
- * @details Сам массив лежит в tachyon_logo.c. Раскладка совпадает с раскладкой
- *          кадрового буфера: байт [bank * LOGO_WIDTH + x] - 8 пикселей по
- *          вертикали, бит b - строка bank * 8 + b.
  */
 
 /** @brief Ширина логотипа, пикселей. */
@@ -25,4 +26,5 @@
 extern const uint8_t logo[LOGO_WIDTH * LOGO_HEIGHT / 8];
 
 /** @} */
+
 #endif /* TACHYON_LOGO_H_ */

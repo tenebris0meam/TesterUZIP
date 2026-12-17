@@ -24,7 +24,7 @@
 #include "screens/screen_modes.h"
 #include "screens/screen_generator_settings.h"
 #include "screens/screen_generator_generation.h"
-#endif
+#endif /* TESTER_MODES */
 
 #include <stdint.h>
 
@@ -32,6 +32,7 @@
  * @addtogroup LCD_SCREENS
  * @{
  */
+
 const Screen_TypeDef screens[ScreenCount] = {
     [ScreenHello] = {
         .on_enter = screen_hello_on_enter,
@@ -94,7 +95,7 @@ const Screen_TypeDef screens[ScreenCount] = {
         .render = screen_modes_render,
         .handle_event = screen_modes_handle_event
     },
-#endif
+#endif /* TESTER_MODES */
     [ScreenCheckdeviceSeries] = {
         .on_enter = screen_checkdevice_series_on_enter,
         .on_exit = screen_checkdevice_series_on_exit,
@@ -132,10 +133,8 @@ const Screen_TypeDef screens[ScreenCount] = {
         .render = screen_generator_generation_render,
         .handle_event = screen_generator_generation_handle_event
     }
-#endif
+#endif /* TESTER_MODES */
 };
-
-
 
 /* ------------------------------------------------------------------------ */
 /*                          Вспомогательные средства                         */
@@ -151,11 +150,6 @@ uint8_t workspace_height_in_px = 0;
 uint8_t workspace_width_in_chars = 0;
 uint8_t workspace_height_in_chars = 0;
 
-/**
- * @brief Название активного интерфейса.
- * @details Возвращает указатель на литерал во Flash - копировать его в буфер
- *          на стеке не нужно.
- */
 const char *screen_interface_name (Param_Connector interface_id) {
     switch (interface_id) {
         case Probe: return PROBES_CYRILIC;
@@ -165,11 +159,6 @@ const char *screen_interface_name (Param_Connector interface_id) {
     }
 }
 
-/**
- * @brief Дописать имя из конфигурации.
- * @details Имена во Flash не завершены нулём, поэтому копируем по длине.
- *          Отсутствующее имя (индекс за границей каталога) пропускаем
- */
 void screen_append_mystring (StrBuf_TypeDef *sb, const MyString *name) {
     if (name == 0) {
         return;
@@ -178,7 +167,6 @@ void screen_append_mystring (StrBuf_TypeDef *sb, const MyString *name) {
     return;
 }
 
-/** @brief Дописать имя выбранного прибора. */
 void screen_append_device_name (StrBuf_TypeDef *sb) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -188,7 +176,6 @@ void screen_append_device_name (StrBuf_TypeDef *sb) {
     return;
 }
 
-/** @brief Вычислить координату x начала отцентрированной строки заданной длины */
 void screen_get_center_from_string (uint8_t *center_x_px, 
                                     uint8_t str_length) {
     if (str_length >= workspace_width_in_chars) {
@@ -199,7 +186,6 @@ void screen_get_center_from_string (uint8_t *center_x_px,
     return;
 }
 
-/** @brief Дописать "(вход,выход)" для тестовой последовательности. */
 void screen_append_pins (StrBuf_TypeDef *sb, 
                                 const Params_TestSequence_TypeDef *sequence) {
     strbuf_char(sb, '(');
@@ -210,7 +196,6 @@ void screen_append_pins (StrBuf_TypeDef *sb,
     return;
 }
 
-/** @brief Заголовок вида "Выбор устройства". */
 void screen_draw_title (StrBuf_TypeDef *sb, 
                         const char *first_word, 
                         const char *second_word) {
@@ -258,11 +243,6 @@ const MyString *screen_name_at (NameListKind kind, uint8_t idx, const TestConfig
     }
 }
 
-/**
- * @brief Отрисовать список имён с прокруткой.
- * @details Окно из CURSOR_VISIBLE_ROWS строк сдвигается за курсором, поэтому
- *          список любой длины показывается корректно. 
- */
 void screen_render_name_list (const char *first_word, 
                                 const char *second_word, 
                                 NameListKind kind,
@@ -321,4 +301,6 @@ void screen_render_name_list (const char *first_word,
         fb_draw_scrollbar(cursor.count, cursor.window_first, workspace_height_in_chars - 2);
     }
     return;
-}/** @} */
+}
+
+/** @} */

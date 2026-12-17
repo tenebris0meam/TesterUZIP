@@ -1,4 +1,9 @@
-﻿#ifndef LCDFONT7X14_H_
+/**
+ * @file LCDFont7x14.h
+ * @brief Шрифт JetBrains Mono 7x13 в формате MikroElektronika.
+ */
+
+#ifndef LCDFONT7X14_H_
 #define LCDFONT7X14_H_
 
 #include <stdint.h>
@@ -6,10 +11,6 @@
 /**
  * @addtogroup LCD_FONTS
  * @{
- */
-/**
- * @file LCDFont7x14.h
- * @brief Шрифт JetBrains Mono 7x13 в формате MikroElektronika.
  */
 
 /** @brief Ширина знакоместа, пикселей. */
@@ -40,4 +41,5 @@ extern const uint8_t JetBrains_Mono7x13_Cyrilic[LCDFONT_BYTES_PER_CHAR * LCDFONT
 extern const uint8_t JetBrains_Mono7x13_Latin[LCDFONT_BYTES_PER_CHAR * LCDFONT_CHAR_COUNT];
 
 /** @} */
+
 #endif /* LCDFONT7X14_H_ */

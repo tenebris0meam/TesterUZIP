@@ -1,4 +1,4 @@
-﻿#include "main.h"
+#include "main.h"
 #include <stdbool.h>
 
 #include "pwr.h"
@@ -36,7 +36,10 @@ static void disable_JTAG (void) {
     return;
 }
 
-/** @brief Настройка тактирования: HSE через PLL до 60 МГц, APB1 30 МГц, APB2 60 МГц, два такта ожидания Flash; инициализирует delay. */
+/** 
+ * @brief Настройка тактирования
+ * @details HSE через PLL до 60 МГц, APB1 30 МГц, APB2 60 МГц, два такта ожидания Flash
+ */
 void SystemClock_Config (void) {
     LL_FLASH_SetLatency(LL_FLASH_LATENCY_2);
     while (LL_FLASH_GetLatency() != LL_FLASH_LATENCY_2) { }
@@ -73,8 +76,9 @@ void SystemClock_Config (void) {
 }
 
 /**
- * @brief Инициализация периферии: GPIO, TIM1, TIM3, TIM4, SPI2, DMA1.
- * @return false при первой ошибке
+ * @brief Инициализация периферии: GPIO, TIM1, TIM2, TIM3, TIM4, SPI2, DMA1, PWR.
+ * @retval false при первой ошибке
+ * @retval true если вся периферия успешно инициализирована
  */
 static bool Hardware_Init (void) {
     if (!GPIO_Init()) {
@@ -114,7 +118,8 @@ static bool Hardware_Init (void) {
 
 /**
  * @brief Инициализация программной части: конфигурация, INA239, дисплей, регулятор, клавиатура, автомат.
- * @return false при первой ошибке
+ * @retval false при первой ошибке
+ * @retval true если все модули успешно инициализированы
  */
 static bool Software_Init () {
     if (!configurator_read_config()) {

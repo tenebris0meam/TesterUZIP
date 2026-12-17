@@ -1,4 +1,4 @@
-﻿#include "screens/screen_testresult.h"
+#include "screens/screen_testresult.h"
 #include "input_events.h"
 #include "screen_testdata.h"
 #include "screens.h"
@@ -13,6 +13,7 @@
  * @addtogroup SCREENS_TEST
  * @{
  */
+
 /** @brief Включён ли курсор в списке итогов. */
 static bool is_cursor_init = false;
 
@@ -168,4 +169,6 @@ ScreenID screen_testresult_handle_event (InputEvent event) {
             
         default: return ScreenTestResult;
     }
-}/** @} */
+}
+
+/** @} */

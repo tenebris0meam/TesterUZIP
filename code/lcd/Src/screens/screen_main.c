@@ -1,4 +1,4 @@
-﻿#include "screens/screen_main.h"
+#include "screens/screen_main.h"
 #include "cursor.h"
 #include "params.h"
 #include "screens.h"
@@ -15,13 +15,14 @@
 #include "proccessor.h"
 #include "resolver.h"
 #include "calc.h"
-#endif
+#endif /* TESTER_MODES */
 
 
 /**
  * @addtogroup SCREENS_SYSTEM
  * @{
  */
+
 void screen_main_on_enter (void) {
 #ifndef TESTER_MODES
     if (model_is_valid()) {
@@ -29,7 +30,7 @@ void screen_main_on_enter (void) {
     } else {
         cursor_init(&options_strg[1], 1, 0, 0);
     }
-#else
+#else /* TESTER_MODES */
     switch (test_config.mode_id) {
         case CheckDevice: 
         case VoltageGenerator:
@@ -43,7 +44,7 @@ void screen_main_on_enter (void) {
 
         default: return;
     }
-#endif
+#endif /* TESTER_MODES */
     return;
 }
 
@@ -56,7 +57,7 @@ void screen_main_render (void) {
 #ifdef TESTER_MODES
     switch (test_config.mode_id) {
         case CheckDevice: {
-#endif
+#endif /* TESTER_MODES */
             if (model_is_valid()) {
                 screen_append_device_name(&sb);
                 fb_draw_string_centered_xy(workspace_start_x, 
@@ -236,7 +237,7 @@ void screen_main_render (void) {
         }
         default: break;
     }
-#endif
+#endif /* TESTER_MODES */
     cursor_draw_highlight();
     return;
 }
@@ -246,7 +247,7 @@ ScreenID screen_main_handle_event (InputEvent event) {
     switch (test_config.mode_id) {
         case CheckDevice: 
         case VoltageGenerator:
-#endif
+#endif /* TESTER_MODES */
             switch (event) {
                 case InputEvent_ButtonPressed_Previous: cursor_move(-1); return ScreenMain;
                 case InputEvent_ButtonPressed_Cancel: return ScreenMain;
@@ -282,9 +283,11 @@ ScreenID screen_main_handle_event (InputEvent event) {
 
         default: return ScreenMain;
     }
-#endif
+#endif /* TESTER_MODES */
 }
 
 void screen_main_on_exit (void) {
     return;
-}/** @} */
+}
+
+/** @} */

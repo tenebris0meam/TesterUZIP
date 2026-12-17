@@ -15,6 +15,7 @@
  * @addtogroup STATE_MULTIPOLE
  * @{
  */
+
 void proccessor_multipole_wait_alert_on_enter (void) {
     display_set_updatepolicy(DisplayUpdateEnable);
 
@@ -97,4 +98,5 @@ State proccessor_multipole_wait_alert_handle_event (Event event) {
             return MultiPoleWaitAlert;
     }
 }
+
 /** @} */

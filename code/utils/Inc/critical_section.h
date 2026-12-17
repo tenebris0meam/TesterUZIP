@@ -9,24 +9,34 @@
  * @brief Запрет и восстановление прерываний.
  * @ingroup UTILS
  */
+
 /**
  * @addtogroup UTILS_CRITSEC
  * @{
  */
+
 extern volatile uint32_t mask;  ///< Сохранённое значение PRIMASK.
 
-/** @brief Войти в критическую секцию: сохранить PRIMASK в общую переменную ::mask и запретить прерывания. Вложенность не поддерживается: сохранённое значение одно на всех. */
+/** 
+ * @brief Войти в критическую секцию
+ * @details Сохранить PRIMASK в общую переменную ::mask и запретить прерывания
+ * @warning Вложенность не поддерживается: сохранённое значение одно на всех
+ */
 static inline void enter_critsec (void) {
     mask = __get_PRIMASK();
     __disable_irq();
     return;
 }
 
-/** @brief Выйти из критической секции: восстановить PRIMASK из ::mask. */
+/** 
+ * @brief Выйти из критической секции
+ * @details Восстановить PRIMASK из ::mask
+ */
 static inline void exit_critsec (void) {
     __set_PRIMASK(mask);
     return;
 }
 
 /** @} */
+
 #endif /* CRITICAL_SECTION_H_ */

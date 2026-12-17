@@ -1,4 +1,4 @@
-﻿#include "screens/screen_hello.h"
+#include "screens/screen_hello.h"
 #include "screens.h"
 #include "tachyon_logo.h"
 #include "framebuffer.h"
@@ -7,6 +7,7 @@
  * @addtogroup SCREENS_SYSTEM
  * @{
  */
+
 void screen_hello_on_enter (void) {
     return;
 }
@@ -29,4 +30,6 @@ ScreenID screen_hello_handle_event(InputEvent event) {
 
 void screen_hello_on_exit (void) {
     return;
-}/** @} */
+}
+
+/** @} */

@@ -6,6 +6,7 @@
  * @addtogroup UTILS_MATH
  * @{
  */
+ 
 uint32_t get_val_from_conv_time (INA239_ConvTime_t conv_time_enum) {
     switch (conv_time_enum) {
         case INA239_CT_50US: return 50;
@@ -80,4 +81,6 @@ uint64_t uint64_sqrt (uint64_t n) {
         bit >>= 2;
     }
     return res;
-} /** @} */
+}
+
+/** @} */

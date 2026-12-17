@@ -1,27 +1,3 @@
-﻿#include "proccessor.h"
-#include "commutation.h"
-#include "commutator.h"
-#include "generation.h"
-#include "model.h"
-#include "calc.h"
-#include "hv_feedback.h"
-#include "params.h"
-#include "system_stm32f1xx.h"
-#include "tim.h"
-
-#include "states/idle_setting.h"
-#include "states/testpassed.h"
-#include "states/testfailed.h"
-#include "states/testsequence_complete.h"
-#include "states/hardware_fail.h"
-#include "states/multipole_wait_alert.h"
-#include "states/multipole_countdown.h"
-
-#include <stddef.h>
-#include <stdint.h>
-#include <stdbool.h>
-#include <string.h>
-
 /**
  * @file proccessor.c
  * @brief Автомат проведения проверки прибора.
@@ -59,10 +35,35 @@
  *              никогда, и без сторожа напряжение осталось бы на выходе.
  */
 
+#include "proccessor.h"
+#include "commutation.h"
+#include "commutator.h"
+#include "generation.h"
+#include "model.h"
+#include "calc.h"
+#include "hv_feedback.h"
+#include "params.h"
+#include "system_stm32f1xx.h"
+#include "tim.h"
+
+#include "states/idle_setting.h"
+#include "states/testpassed.h"
+#include "states/testfailed.h"
+#include "states/testsequence_complete.h"
+#include "states/hardware_fail.h"
+#include "states/multipole_wait_alert.h"
+#include "states/multipole_countdown.h"
+
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <string.h>
+
 /**
  * @addtogroup PROC_FSM
  * @{
  */
+
 /** @brief Шаг подъёма уставки, процентов от ширины диапазона из конфига. */
 #define GENERATION_STEP_PERCENT (10U)
 
@@ -147,15 +148,9 @@ FiniteStateMachine proccessor[State_Count] = {
 static State current_state = State_Count;
 volatile Event current_event = Event_Count;
 
-/** @brief Тип аппаратной ошибки */
 volatile TypeFail typefail = NoFail;
 
 
-/**
- * @brief Номер вывода из конфигурации -> линия коммутатора.
- * @details В конфигурации выводы нумеруются с нуля, а ноль у коммутатора
- *          занят под ActiveLine_None.
- */
 Commutator_ActiveLine proccessor_line_from_pin (uint8_t pin) {
     if (pin >= PROCCESSOR_PINS_NUM) {
         return ActiveLine_None;
@@ -163,21 +158,11 @@ Commutator_ActiveLine proccessor_line_from_pin (uint8_t pin) {
     return (Commutator_ActiveLine)(pin + 1U);
 }
 
-/** @brief Есть ли ещё невыполненные проверки у выбранного прибора. */
 bool proccessor_more_tests_left (void) {
     uint8_t done = (uint8_t)(test_runtime.passed_cnt + test_runtime.failed_cnt);
     return (done < model_get_total_tests());
 }
 
-/**
- * @brief Подготовить коммутацию под очередную проверку.
- * @return true, если коммутатор принял обе линии и прибор можно подключать.
- *
- * @details Возврат false означает "эту проверку выполнить нельзя": разъём не
- *          тот, вывод вне диапазона, диапазон напряжений в конфигурации
- *          неисправен. Под напряжение в таком случае не идём вообще - проверка
- *          сразу засчитывается как проваленная. 
- */
 bool proccessor_setup_lines (void) {
     const Params_TestSequence_TypeDef *sequence = test_runtime.current_sequence;
     const Params_TestParam_TypeDef *testparams = test_runtime.current_test_params;
@@ -218,7 +203,6 @@ bool proccessor_setup_lines (void) {
             (commutator_get_active_line(LineType_Negative) == negative));
 }
 
-/** @brief Что делать после записи результата: следующая проверка или итог. */
 void proccessor_raise_after_result (void) {
     proccessor_raise_event(proccessor_more_tests_left() ? 
                            TestResultRecorded : 
@@ -226,7 +210,6 @@ void proccessor_raise_after_result (void) {
     return;
 }
 
-/** @brief Дождаться разрядки конденсатора генератора */
 void proccessor_wait_cap_discharge (void) {
     uint32_t start_CYCCNT = DWT->CYCCNT;
     const CalcMetrics_TypeDef *metrics;
@@ -244,7 +227,6 @@ void proccessor_wait_cap_discharge (void) {
     return;
 }
 
-/** @brief Обесточить генерацию. Порядок: сначала возбуждение, потом цепь. */
 void proccessor_shutdown_generation (void) {
     TIM1_Stop_PWM();
     TIM1_set_CCR_value(0);
@@ -272,4 +254,6 @@ State proccessor_get_state (void) {
 void proccessor_change_state (State new_state) {
     current_state = new_state;
     return;
-}/** @} */
+}
+
+/** @} */

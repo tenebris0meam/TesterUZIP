@@ -1,4 +1,4 @@
-﻿#include "screens/screen_testdenied.h"
+#include "screens/screen_testdenied.h"
 #include "input_events.h"
 #include "screens.h"
 #include "strings_def.h"
@@ -9,6 +9,7 @@
  * @addtogroup SCREENS_TEST
  * @{
  */
+
 void screen_testdenied_on_enter (void) {
     inputevent_enable_testdenied();
     return;
@@ -53,4 +54,6 @@ ScreenID screen_testdenied_handle_event (InputEvent event) {
         case InputEvent_TestDeniedScreenTimeout: return ScreenMain;
         default: return ScreenTestDenied;
     }
-}/** @} */
+}
+
+/** @} */

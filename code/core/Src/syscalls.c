@@ -1,4 +1,4 @@
-﻿#include <sys/stat.h>
+#include <sys/stat.h>
 
 int _close_r(void *reent, int file) {
     return -1;   // ошибка

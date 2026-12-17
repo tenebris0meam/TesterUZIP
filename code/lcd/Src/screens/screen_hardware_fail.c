@@ -1,4 +1,4 @@
-﻿#include "screens/screen_hardware_fail.h"
+#include "screens/screen_hardware_fail.h"
 #include "fonts.h"
 #include "framebuffer.h"
 #include "proccessor.h"
@@ -10,8 +10,10 @@
  * @addtogroup SCREENS_SYSTEM
  * @{
  */
+
 /** @brief Причины аварии, ещё не подтверждённые оператором. */
 static TypeFail typefail_screen = NoFail;
+
 /** @brief Показана ли хотя бы одна причина аварии. */
 static bool error_seen = false;
 
@@ -195,4 +197,6 @@ ScreenID screen_hardwarefail_handle_event (InputEvent event) {
             }
         default: return ScreenHardwareFail;
     }
-}/** @} */
+}
+
+/** @} */

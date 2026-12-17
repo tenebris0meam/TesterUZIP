@@ -1,4 +1,4 @@
-﻿#include "CGXYZLCD6x8.h"
+#include "CGXYZLCD6x8.h"
 
 const unsigned char CGXYZ_LCD6x8_Cyrilic[] = {
     0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // Code for char  

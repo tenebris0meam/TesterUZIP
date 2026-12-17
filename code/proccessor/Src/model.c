@@ -1,4 +1,4 @@
-﻿#include "model.h"
+#include "model.h"
 #include "calc.h"
 #include "hv_feedback.h"
 #include "params.h"
@@ -13,6 +13,7 @@
  * @addtogroup PROC_MODEL
  * @{
  */
+
 TestConfig_TypeDef test_config = { 
     .series_id = UINT8_MAX,
     .group_id = UINT8_MAX,
@@ -23,14 +24,19 @@ TestConfig_TypeDef test_config_dirty = { 0 };
 TestRuntime_TypeDef test_runtime = { 0 };
 TestResult_TypeDef *test_results;
 
-
-
-/** @brief Позиция очередной невыполненной проверки. */
+/** 
+ * @brief Получить позицию очередной невыполненной проверки
+ * @return uint8_t номер следующей невыполненной проверки
+ */
 static uint8_t model_next_position (void) {
     return (uint8_t)(test_runtime.passed_cnt + test_runtime.failed_cnt);
 }
 
-/** @brief Число проверок TVS у текущего прибора; UINT8_MAX, если прибор не выбран. */
+/** 
+ * @brief Получить число проверок TVS-диодов у текущего прибора
+ * @return uint8_t количество проверок TVS-диодов
+ * @retval UINT8_MAX если прибор не выбран
+ */
 static uint8_t model_get_TVS_tests_num (void) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -39,7 +45,11 @@ static uint8_t model_get_TVS_tests_num (void) {
     return device->num_seqs_type0;
 }
 
-/** @brief Число проверок варистора у текущего прибора; UINT8_MAX, если прибор не выбран. */
+/** 
+ * @brief Получить число проверок варисторов у текущего прибора
+ * @return uint8_t количество проверок варисторов
+ * @retval UINT8_MAX если прибор не выбран
+ */
 static uint8_t model_get_VAR_tests_num (void) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -48,7 +58,11 @@ static uint8_t model_get_VAR_tests_num (void) {
     return device->num_seqs_type1;
 }
 
-/** @brief Число проверок разрядника у текущего прибора; UINT8_MAX, если прибор не выбран. */
+/** 
+ * @brief Получить число проверок разрядников у текущего прибора
+ * @return uint8_t количество проверок разрядников
+ * @retval UINT8_MAX если прибор не выбран
+ */
 static uint8_t model_get_GDT_tests_num (void) {
     const Params_Device_TypeDef *device = test_runtime.current_device;
     if (device == 0) {
@@ -336,4 +350,5 @@ bool model_is_test_passed (const uint8_t pos) {
 bool model_is_test_failed (const uint8_t pos) {
     return (model_is_test_done(pos) && !model_is_test_passed(pos));
 }
+
 /** @} */

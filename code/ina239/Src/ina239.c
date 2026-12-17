@@ -29,31 +29,42 @@
  * @addtogroup INA239_DRIVER
  * @{
  */
+
 /* =========================================================================
  *  Внутренние константы протокола
  * ========================================================================= */
+
 /** @brief Значение бита R/W в командном байте при чтении. */
 #define INA239_SPI_RW_READ_BIT   0x01U
+
 /** @brief Значение бита R/W в командном байте при записи. */
 #define INA239_SPI_RW_WRITE_BIT  0x00U
 
 /* =========================================================================
  *  Вспомогательные функции CS
  * ========================================================================= */
-/** @brief Активировать CS (низкий уровень). */
+
+/** 
+ * @brief Активировать CS (низкий уровень)
+ * @param hdev Указатель на хендл INA239
+ */
 static inline void INA239_CsLow(INA239_Handle_t *hdev) {
     LL_GPIO_ResetOutputPin(hdev->cs_port, hdev->cs_pin);
 }
 
-/** @brief Деактивировать CS (высокий уровень). */
+/** 
+ * @brief Деактивировать CS (высокий уровень)
+ * @param hdev Указатель на хендл INA239
+ */
 static inline void INA239_CsHigh(INA239_Handle_t *hdev) {
     LL_GPIO_SetOutputPin(hdev->cs_port, hdev->cs_pin);
 }
 
 /**
- * @brief  Формирует первый (командный) байт SPI-кадра.
- * @param  reg_addr адрес регистра, значащие 6 бит (b7..b2)
- * @param  is_read  true -> R/W=1 (чтение), false -> R/W=0 (запись)
+ * @brief Формирует первый (командный) байт SPI-кадра
+ * @param reg_addr адрес регистра, значащие 6 бит (b7..b2)
+ * @param is_read true -> R/W=1 (чтение), false -> R/W=0 (запись)
+ * @return uint8_t командный байт
  */
 static inline uint8_t INA239_BuildCmdByte(uint8_t reg_addr, bool is_read) {
     /* [ADDR5..ADDR0][0][R/W] */
@@ -67,7 +78,15 @@ static inline uint8_t INA239_BuildCmdByte(uint8_t reg_addr, bool is_read) {
 }
 
 /**
- * @brief  Побайтовый обмен по SPI на базе LL API (полный дуплекс).
+ * @brief Побайтовый обмен по SPI на базе LL API (полный дуплекс)
+ * @param spix Указатель на хэндл SPI
+ * @param tx Указатель на данные для передачи
+ * @param rx Указатель на буфер для сохранения ответа
+ * @param len Длина данных для приёма/передачи
+ * @param timeout Значение таймаута абстрактных единицах
+ * @return INA239_Status_t статус выполнения операции
+ * @retval INA239_Status_t::INA239_OK приём/передача выполнена
+ * @retval INA239_Status_t::INA239_ERROR_SPI таймаут истёк
  */
 static INA239_Status_t INA239_LL_SpiTransmitReceive (SPI_TypeDef *spix,
                                                      const uint8_t *tx,
@@ -109,6 +128,7 @@ static INA239_Status_t INA239_LL_SpiTransmitReceive (SPI_TypeDef *spix,
 /* =========================================================================
  *  Инициализация
  * ========================================================================= */
+
 INA239_Status_t INA239_Init (INA239_Handle_t *hdev,
                              SPI_TypeDef *hspi,
                              GPIO_TypeDef *cs_port,
@@ -171,6 +191,7 @@ INA239_Status_t INA239_Reset(INA239_Handle_t *hdev) {
 /* =========================================================================
  *  Низкоуровневые транзакции
  * ========================================================================= */
+
 INA239_Status_t INA239_ReadRegister16(INA239_Handle_t *hdev, uint8_t reg_addr, uint16_t *value) {
     if (hdev == NULL || value == NULL) {
         return INA239_ERROR_PARAM;
@@ -276,6 +297,7 @@ INA239_Status_t INA239_ReadRegister24(INA239_Handle_t *hdev, uint8_t reg_addr, u
 /* =========================================================================
  *  CONFIG (0x00)
  * ========================================================================= */
+
 INA239_Status_t INA239_WriteConfig(INA239_Handle_t *hdev, uint16_t config_value) {
     return INA239_WriteRegister16(hdev, INA239_REG_CONFIG, config_value);
 }
@@ -306,6 +328,7 @@ INA239_Status_t INA239_SetAdcRange(INA239_Handle_t *hdev, INA239_AdcRange_t rang
 /* =========================================================================
  *  ADC_CONFIG (0x01)
  * ========================================================================= */
+
 INA239_Status_t INA239_WriteAdcConfig(INA239_Handle_t *hdev, uint16_t adc_config_value) {
     return INA239_WriteRegister16(hdev, INA239_REG_ADC_CONFIG, adc_config_value);
 }
@@ -335,6 +358,7 @@ INA239_Status_t INA239_ConfigureAdc(INA239_Handle_t *hdev,
 /* =========================================================================
  *  Измерительные регистры (0x04-0x08)
  * ========================================================================= */
+
 INA239_Status_t INA239_ReadShuntVoltageRaw(INA239_Handle_t *hdev, int16_t *raw) {
     if (raw == NULL) {
         return INA239_ERROR_PARAM;
@@ -443,6 +467,7 @@ INA239_Status_t INA239_ReadPowerRaw(INA239_Handle_t *hdev, uint32_t *raw) {
 /* =========================================================================
  *  SHUNT_CAL (0x02)
  * ========================================================================= */
+
 INA239_Status_t INA239_ReadShuntCal(INA239_Handle_t *hdev, uint16_t *shunt_cal) {
     return INA239_ReadRegister16(hdev, INA239_REG_SHUNT_CAL, shunt_cal);
 }
@@ -455,6 +480,7 @@ INA239_Status_t INA239_WriteShuntCal(INA239_Handle_t *hdev, uint16_t shunt_cal) 
 /* =========================================================================
  *  DIAG_ALRT (0x0B)
  * ========================================================================= */
+
 INA239_Status_t INA239_ReadDiagAlert(INA239_Handle_t *hdev, uint16_t *diag_alrt) {
     return INA239_ReadRegister16(hdev, INA239_REG_DIAG_ALRT, diag_alrt);
 }
@@ -466,6 +492,7 @@ INA239_Status_t INA239_WriteDiagAlert(INA239_Handle_t *hdev, uint16_t diag_alrt)
 /* =========================================================================
  *  Пороговые регистры (0x0C-0x11)
  * ========================================================================= */
+
 INA239_Status_t INA239_WriteShuntOvervoltageLimit(INA239_Handle_t *hdev, int16_t sovl_raw) {
     return INA239_WriteRegister16(hdev, INA239_REG_SOVL, (uint16_t)sovl_raw);
 }
@@ -498,6 +525,7 @@ INA239_Status_t INA239_WritePowerLimit(INA239_Handle_t *hdev, uint16_t pwr_limit
 /* =========================================================================
  *  Идентификация (0x3E, 0x3F)
  * ========================================================================= */
+
 INA239_Status_t INA239_ReadManufacturerId(INA239_Handle_t *hdev, uint16_t *manuf_id) {
     return INA239_ReadRegister16(hdev, INA239_REG_MANUFACTURER_ID, manuf_id);
 }
@@ -505,4 +533,5 @@ INA239_Status_t INA239_ReadManufacturerId(INA239_Handle_t *hdev, uint16_t *manuf
 INA239_Status_t INA239_ReadDeviceId(INA239_Handle_t *hdev, uint16_t *device_id) {
     return INA239_ReadRegister16(hdev, INA239_REG_DEVICE_ID, device_id);
 }
+
 /** @} */

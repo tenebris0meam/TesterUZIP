@@ -1,4 +1,4 @@
-﻿#include "screens/screen_checkdevice_groups.h"
+#include "screens/screen_checkdevice_groups.h"
 #include "cursor.h"
 #include "params.h"
 #include "screens.h"
@@ -9,6 +9,7 @@
  * @addtogroup SCREENS_SELECTION
  * @{
  */
+
 void screen_checkdevice_groups_on_enter (void) {
     const Params_Range_TypeDef *groups_in_seria = params_get_groups_in_seria(&params, test_config_dirty.series_id);
     uint8_t item_count = groups_in_seria->count;
@@ -56,4 +57,6 @@ ScreenID screen_checkdevice_groups_handle_event (InputEvent event) {
         }
         default: return ScreenCheckdeviceGroups;
     }
-}/** @} */
+}
+
+/** @} */

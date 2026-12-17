@@ -1,4 +1,5 @@
-﻿#ifdef TESTER_MODES
+#ifdef TESTER_MODES
+
 #include "screens/screen_generator_generation.h"
 #include "calc.h"
 #include "framebuffer.h"
@@ -14,6 +15,7 @@
  * @addtogroup SCREENS_MANUAL
  * @{
  */
+
 /**
  * @brief Нарисовать строку по центру экрана.
  * @param text строка
@@ -87,5 +89,7 @@ ScreenID screen_generator_generation_handle_event(InputEvent event) {
         default: return ScreenGeneratorGeneration;
     }
 }
+
 /** @} */
-#endif
+
+#endif /* TESTER_MODES */

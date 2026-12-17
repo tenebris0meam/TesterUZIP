@@ -1,4 +1,4 @@
-﻿#ifndef SCREEN_CHECKDEVICE_DEVICES_H_
+#ifndef SCREEN_CHECKDEVICE_DEVICES_H_
 #define SCREEN_CHECKDEVICE_DEVICES_H_
 
 #include "input_events.h"
@@ -8,17 +8,26 @@
  * @addtogroup SCREENS_SELECTION
  * @{
  */
+
 /** @brief Установить курсор на выбранный прибор группы. */
 void screen_checkdevice_devices_on_enter (void);
+
 /** @brief Вызывается при уходе с экрана «Выбор устройства». */
 void screen_checkdevice_devices_on_exit (void);
+
 /** @brief Рисует экран «Выбор устройства»; вызывается для каждой полосы кадра. */
 void screen_checkdevice_devices_render (void);
+
 /**
- * @brief Разбирает событие ввода на экране «Выбор устройства». Prev/Next двигают курсор, Enter применяет выбор через model_select_device() и открывает главный экран, Cancel возвращает к выбору группы.
- * @return следующий экран; текущий, если переход не нужен
+ * @brief Разбирает событие ввода на экране «Выбор устройства». 
+ * @details Prev/Next двигают курсор. 
+ *          Enter применяет выбор через model_select_device() и открывает главный экран
+ *          Cancel возвращает к выбору группы.
+ * @param event текущее событие для разбора
+ * @return ScreenID следующий экран; текущий, если переход не нужен
  */
-ScreenID screen_checkdevice_devices_handle_event (InputEvent);
+ScreenID screen_checkdevice_devices_handle_event (InputEvent event);
 
 /** @} */
+
 #endif /* SCREEN_CHECKDEVICE_DEVICES_H_ */

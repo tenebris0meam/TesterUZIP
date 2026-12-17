@@ -7,17 +7,34 @@
  * @addtogroup STATE_RESULT
  * @{
  */
-/** @brief Сообщает экрану об итогах, включает зуммер и обновление экрана. */
-void proccessor_testsequencecomplete_on_enter (void);
-/** @brief Ничего не делает. */
-void proccessor_testsequencecomplete_on_exit (void);
-/** @brief Поднимает ::ReturnToIdle. */
-void proccessor_testsequencecomplete_proccess (void);
-/**
- * @brief ::ReturnToIdle и ::TestDeniedByUser ведут в Idle_Setting, ::AlertActive - в HardwareFail.
- * @return следующее состояние; текущее, если переход не нужен
+
+/** 
+ * @brief Вход в состояние State::TestSequenceComplete
+ * @details Сообщает экрану об итогах, включает зуммер и обновление экрана
  */
-State proccessor_testsequencecomplete_handle_event (Event);
+void proccessor_testsequencecomplete_on_enter (void);
+
+/** 
+ * @brief Выход из состояния State::TestSequenceComplete
+ * @note функция ничего не делает; управление сразу возвращается вызвавшей функции
+ */
+void proccessor_testsequencecomplete_on_exit (void);
+
+/** 
+ * @brief Рутина состояния State::TestSequenceComplete
+ * @details Поднимает Event::ReturnToIdle
+ */
+void proccessor_testsequencecomplete_proccess (void);
+
+/**
+ * @brief Разобрать очередное событие в состоянии State::TestSequenceComplete
+ * @details Event::ReturnToIdle и Event::TestDeniedByUser ведут в State::Idle_Setting
+ *          Event::AlertActive - в State::HardwareFail.
+ * @param event текущее событие для разбора
+ * @return State следующее состояние; текущее, если переход не нужен
+ */
+State proccessor_testsequencecomplete_handle_event (Event event);
 
 /** @} */
+
 #endif /* TESTSEQUENCE_COMPLETE_H_ */

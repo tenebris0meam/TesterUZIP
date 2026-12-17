@@ -1,4 +1,4 @@
-﻿#ifndef INA239_USER_H
+#ifndef INA239_USER_H
 #define INA239_USER_H
 
 #include "ina239.h"
@@ -8,31 +8,42 @@
  * @brief Общий хэндл, начальная настройка INA239 и кадр запроса VBUS/VSHUNT для DMA.
  * @ingroup INA239
  */
+
 /**
  * @addtogroup INA239_USER
  * @{
  */
+
 /**
- * @brief Единственный хэндл INA239 в прошивке.
- * @return указатель на хэндл
+ * @brief Получить указатель на единственный хэндл INA239
+ * @return INA239_Handle_t указатель на хэндл
  */
 INA239_Handle_t *INA239_GetInstance (void);
+
 /**
- * @brief Полная инициализация INA239: проверка ID, сброс, режим shutdown (50 мкс на канал, без усреднения), SHUNT_CAL = 0, защёлка ALERT.
- * @return false при ошибке обмена или неверном ID
+ * @brief Полная инициализация INA239
+ * @details проверка ID, сброс, режим shutdown (50 мкс на канал, без усреднения), SHUNT_CAL = 0, защёлка ALERT
+ * @retval true при успешной инициализации
+ * @retval false при ошибке обмена или неверном ID
  * @mermaidfile ina239_maininit.mmd
  */
 bool INA239_MainInit (void);
+
 /**
  * @brief Прочитать режим АЦП.
- * @param res [out] режим
- * @return ::INA239_OK или ::INA239_ERROR_SPI
+ * @param[out] res прочитанный режим
+ * @return INA239_Status_t статус чтения режима 
+ * @retval INA239_Status_t::INA239_OK если режим успешно прочитан
+ * @retval INA239_Status_t::INA239_ERROR_SPI если возникла ошибка шины SPI
  */
 INA239_Status_t INA239_GetMode (INA239_Mode_t* res);
+
 /**
  * @brief Установить режим АЦП, остальные поля ADC_CONFIG сохраняются.
- * @param new_mode режим
- * @return ::INA239_OK или ::INA239_ERROR_SPI
+ * @param new_mode новый режим
+ * @return INA239_Status_t статус записи режима 
+ * @retval INA239_Status_t::INA239_OK если режим успешно установлен
+ * @retval INA239_Status_t::INA239_ERROR_SPI если возникла ошибка шины SPI
  */
 INA239_Status_t INA239_SetMode (INA239_Mode_t new_mode);
 
@@ -46,4 +57,5 @@ extern volatile uint8_t answer_vbus_and_current[];  ///< Кадр ответа I
 extern const uint32_t request_timeout;  ///< Таймаут обмена, мс.
 
 /** @} */
+
 #endif /* INA239_USER_H */

@@ -1,27 +1,3 @@
-﻿#ifndef PARAMS_H_
-#define PARAMS_H_
-
-#include <stdint.h>
-
-/**
- * @defgroup CONFIG Конфигурация приборов
- * @brief Каталог приборов во Flash: структуры, доступ, проверка и генератор из JSON.
- * @see @ref configurator
- */
-/**
- * @defgroup CONFIG_PARAMS Структуры конфигурации
- * @brief Типы и константы блока конфигурации.
- * @ingroup CONFIG
- */
-/**
- * @defgroup CONFIG_ACCESS Доступ к конфигурации
- * @brief Функции чтения имён, диапазонов и параметров.
- * @ingroup CONFIG
- */
-/**
- * @addtogroup CONFIG_PARAMS
- * @{
- */
 /**
  * @file params.h
  * @brief Модель конфигурации тестера.
@@ -31,6 +7,34 @@
  *          В ОЗУ не копируется ничего: params - это const-структура во Flash,
  *          а имена представлены парой указателей MyString внутрь пула строк,
  *          который лежит там же.
+ */
+
+#ifndef PARAMS_H_
+#define PARAMS_H_
+
+#include <stdint.h>
+
+/**
+ * @defgroup CONFIG Конфигурация приборов
+ * @brief Каталог приборов во Flash: структуры, доступ, проверка и генератор из JSON.
+ * @see @ref configurator
+ */
+
+/**
+ * @defgroup CONFIG_PARAMS Структуры конфигурации
+ * @brief Типы и константы блока конфигурации.
+ * @ingroup CONFIG
+ */
+
+/**
+ * @defgroup CONFIG_ACCESS Доступ к конфигурации
+ * @brief Функции чтения имён, диапазонов и параметров.
+ * @ingroup CONFIG
+ */
+
+/**
+ * @addtogroup CONFIG_PARAMS
+ * @{
  */
 
 /** @brief Максимальная длина имени устройства в символах */
@@ -44,9 +48,9 @@
 
 /** @brief Разъём подключения прибора (ConnectorID в конфигурации). */
 typedef enum {
-    Probe, 
-    RJ45, 
-    K1 
+    Probe, /**< Щупы */
+    RJ45,  /**< Патч-корд FTP */
+    K1     /**< Кабель К1 */
 } Param_Connector;
 
 /**
@@ -54,23 +58,23 @@ typedef enum {
  * @details Не завершена нулём: строка задана полуинтервалом [beg, end).
  */
 typedef struct {
-    const char *beg;
-    const char *end;
+    const char *beg; /**< Указатель на начало строки */
+    const char *end; /**< Указатель на конец строки */
 } MyString;
 
-
-
-/** @brief Длина строки [beg, end) в байтах. */
+/** 
+ * @brief Рассчитать длину строки 
+ * @param str строка MyString
+ * @return uint32_t размер строки в байтах без '\0' [beg, end)
+ */
 static inline uint32_t MyString_GetSize (const MyString *const str) {
     return ((uint32_t)(str->end - str->beg));
 }
 
-
-
 /** @brief Одна тестовая последовательность: пара коммутируемых линий. */
 typedef struct {
-    uint8_t input_pin;
-    uint8_t output_pin;
+    uint8_t input_pin; /**< Номер пина, куда подаётся напряжение */
+    uint8_t output_pin; /**< Номер пина, откуда считывается ток */
 } Params_TestSequence_TypeDef;
 
 /** @brief Окно напряжения одной проверки. */
@@ -93,16 +97,31 @@ typedef struct {
 
 /** @brief Описание одного испытуемого прибора. */
 typedef struct {
-    uint8_t seria_idx;
-    uint8_t group_idx;
-    uint8_t device_idx;
+    uint8_t seria_idx; /**< Индекс серии */
+    uint8_t group_idx; /**< Индекс группы */
+    uint8_t device_idx; /**< Индекс устройства */
+
+    /** 
+     * Указатель на тестовую последовательность 
+     * для TVS-диодов в составе устройства
+     */
     const Params_TestSeq_TypeDef *test_seqs_type0;
-    uint8_t num_seqs_type0;
+    uint8_t num_seqs_type0; /**< Количество тестовых последовательностей для TVS-диодов */
+
+    /** 
+     * Указатель на тестовую последовательность 
+     * для варисторов в составе устройства
+     */
     const Params_TestSeq_TypeDef *test_seqs_type1;
-    uint8_t num_seqs_type1;
+    uint8_t num_seqs_type1; /**< Количество тестовых последовательностей для варисторов */
+
+    /** 
+     * Указатель на тестовую последовательность 
+     * для разрядников в составе устройства
+     */
     const Params_TestSeq_TypeDef *test_seqs_type2;
-    uint8_t num_seqs_type2;
-    uint8_t connector_id;
+    uint8_t num_seqs_type2; /**< Количество тестовых последовательностей для разрядников */
+    uint8_t connector_id; /**< С помощью чего нужно проверять устройство @see Param_Connector */
 } Params_Device_TypeDef;
 
 /**
@@ -112,28 +131,26 @@ typedef struct {
  *          индексация идёт прямо по массиву.
  */
 typedef struct {
-    uint32_t magic;                 /**< CONFIG_MAGIC   */
-    uint32_t version;               /**< CONFIG_VERSION */
-    uint8_t series_count;
-    uint8_t groups_count;
-    uint8_t devices_count;
-    uint8_t sequences_count;
-    uint8_t test_params_count0;
-    uint8_t test_params_count1;
-    uint8_t test_params_count2;
-    const MyString *series_names;
-    const MyString *groups_names;
-    const MyString *devices_names;
-    const Params_TestSequence_TypeDef *sequences;
-    const Params_TestParam_TypeDef *test_params_type0;
-    const Params_TestParam_TypeDef *test_params_type1;
-    const Params_TestParam_TypeDef *test_params_type2;
-    const Params_Range_TypeDef *series_groups;
-    const Params_Range_TypeDef *group_devices;
-    const Params_Device_TypeDef *devices;
+    uint32_t magic; /**< CONFIG_MAGIC - сигнатура конфигурации */
+    uint32_t version; /**< CONFIG_VERSION - версия конфигурации */
+    uint8_t series_count; /**< Общее количество серий в конфигурации */
+    uint8_t groups_count; /**< Общее количество групп в конфигурации */
+    uint8_t devices_count; /**< Общее количество устройств в конфигурации */
+    uint8_t sequences_count; /**< Общее количество тестовых последовательностей в конфигурации */
+    uint8_t test_params_count0; /**< Общее количество параметров теста для TVS-диодов в конфигурации */
+    uint8_t test_params_count1; /**< Общее количество параметров теста для варисторов в конфигурации */
+    uint8_t test_params_count2; /**< Общее количество параметров теста для разрядников в конфигурации */
+    const MyString *series_names; /**< Массив имён серий */
+    const MyString *groups_names; /**< Массив имён групп */
+    const MyString *devices_names; /**< Массив имён устройств */
+    const Params_TestSequence_TypeDef *sequences; /**< Массив тестовых последовательностей */
+    const Params_TestParam_TypeDef *test_params_type0; /**< Массив парамтеров теста для TVS-диодов */
+    const Params_TestParam_TypeDef *test_params_type1; /**< Массив параметров теста для варисторов */
+    const Params_TestParam_TypeDef *test_params_type2; /**< Массив парамтеров теста для разрядников */
+    const Params_Range_TypeDef *series_groups; /**< Описание вхождения групп в серии */
+    const Params_Range_TypeDef *group_devices; /**< Описние вхождения устройств в группы */
+    const Params_Device_TypeDef *devices; /**< Массив устройств */
 } Params_TypeDef;
-
-
 
 /**
  * @brief Сгенерированная конфигурация во Flash.
@@ -141,43 +158,83 @@ typedef struct {
  */
 extern const Params_TypeDef params;
 
-
-
 /** @} */
+
 /**
  * @addtogroup CONFIG_ACCESS
  * @{
  */
-/** @brief Число серий. */
+
+/** 
+ * @brief Получить общее количество серий
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество серий в конфигурации
+ */
 static inline uint8_t params_get_series_num (const Params_TypeDef *cfg) {
     return cfg->series_count;
 }
-/** @brief Число групп. */
+
+/** 
+ * @brief Получить общее количество групп
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество групп в конфигурации
+ */
 static inline uint8_t params_get_groups_num (const Params_TypeDef *cfg) {
     return cfg->groups_count;
 }
-/** @brief Число приборов. */
+
+/** 
+ * @brief Получить общее количество устройств
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество устройств в конфигурации
+ */
 static inline uint8_t params_get_devices_num (const Params_TypeDef *cfg) {
     return cfg->devices_count;
 }
-/** @brief Число тестовых последовательностей. */
+
+/** 
+ * @brief Получить общее количество тестовых последовательностей
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество тестовых последовательностей в конфигурации
+ */
 static inline uint8_t params_get_sequences_num (const Params_TypeDef *cfg) {
     return cfg->sequences_count;
 }
-/** @brief Число параметров теста для диода (TVS). */
+
+/** 
+ * @brief Получить общее количество параметров теста для TVS-диода 
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество параметров теста для TVS-диода
+ */
 static inline uint8_t params_get_testparams_num_for_TVS (const Params_TypeDef *cfg) {
     return cfg->test_params_count0;
 }
-/** @brief Число параметров теста для варистора. */
+
+/** 
+ * @brief Получить общее количество параметров теста для варистора 
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество параметров теста для варистора
+ */
 static inline uint8_t params_get_testparams_num_for_VAR (const Params_TypeDef *cfg) {
     return cfg->test_params_count1;
 }
-/** @brief Число параметров теста для газового разрядника. */
+
+/** 
+ * @brief Получить общее количество параметров теста для газового разрядника 
+ * @param cfg Указатель на структуру параметров
+ * @return uint8_t общее количество параметров теста для разрядников
+ */
 static inline uint8_t params_get_testparams_num_for_GDT (const Params_TypeDef *cfg) {
     return cfg->test_params_count2;
 }
 
-/** @brief Имя серии; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить имя серии
+ * @param cfg Указатель на структуру параметров
+ * @param ser_idx Индекс серии
+ * @return MyString* Указатель на имя серии
+ * @warning Функция вернёт NULL, если @c ser_idx>=cfg->series_count
+ */
 static inline 
 const MyString *params_get_seria_name (const Params_TypeDef *cfg, 
                                        uint8_t ser_idx) {
@@ -186,7 +243,13 @@ const MyString *params_get_seria_name (const Params_TypeDef *cfg,
             0);
 }
 
-/** @brief Имя группы; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить имя группы
+ * @param cfg Указатель на структуру параметров
+ * @param grp_idx Индекс группы
+ * @return MyString* Указатель на имя группы
+ * @warning Функция вернёт NULL, если @c grp_idx>=cfg->groups_count
+ */
 static inline 
 const MyString *params_get_group_name (const Params_TypeDef *cfg, 
                                        uint8_t grp_idx) {
@@ -195,7 +258,13 @@ const MyString *params_get_group_name (const Params_TypeDef *cfg,
             0);
 }
 
-/** @brief Имя прибора; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить имя устройства
+ * @param cfg Указатель на структуру параметров
+ * @param dev_idx Индекс устройства
+ * @return MyString* Указатель на имя устройства
+ * @warning Функция вернёт NULL, если @c dev_idx>=cfg->devices_count
+ */
 static inline 
 const MyString *params_get_device_name (const Params_TypeDef *cfg, 
                                         uint8_t dev_idx) {
@@ -204,7 +273,13 @@ const MyString *params_get_device_name (const Params_TypeDef *cfg,
             0);
 }
 
-/** @brief Пара выводов тестовой последовательности; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить тестовую последовательность
+ * @param cfg Указатель на структуру параметров
+ * @param seq_idx Индекс тестовой последовательности
+ * @return Params_TestSequence_TypeDef* Указатель на тестовую последовательность
+ * @warning Функция вернёт NULL, если @c seq_idx>=cfg->sequences_count
+ */
 static inline 
 const Params_TestSequence_TypeDef *params_get_sequence (const Params_TypeDef *cfg, 
                                                         uint8_t seq_idx) {
@@ -213,7 +288,13 @@ const Params_TestSequence_TypeDef *params_get_sequence (const Params_TypeDef *cf
             0);
 }
 
-/** @brief Описание прибора; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить описание конкретного устройства
+ * @param cfg Указатель на структуру параметров
+ * @param dev_idx Индекс устройства
+ * @return Params_Device_TypeDef* Указатель на структуру описания устройства
+ * @warning Функция вернёт NULL, если @c dev_idx>=cfg->devices_count
+ */
 static inline 
 const Params_Device_TypeDef *params_get_device (const Params_TypeDef *cfg, 
                                                 uint8_t dev_idx) {
@@ -222,7 +303,13 @@ const Params_Device_TypeDef *params_get_device (const Params_TypeDef *cfg,
             0);
 }
 
-/** @brief Диапазон групп, входящих в серию; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить диапазон индексов групп, входящих в конкретную серию
+ * @param cfg Указатель на структуру параметров
+ * @param seria_idx Индекс серии
+ * @return Params_Range_TypeDef* Указатель на диапазон индексов групп, входящих в серию
+ * @warning Функция вернёт NULL, если @c seria_idx>=cfg->series_count
+ */
 static inline 
 const Params_Range_TypeDef *params_get_groups_in_seria (const Params_TypeDef *cfg, 
                                                         uint8_t seria_idx) {
@@ -231,7 +318,13 @@ const Params_Range_TypeDef *params_get_groups_in_seria (const Params_TypeDef *cf
             0);
 }
 
-/** @brief Диапазон приборов, входящих в группу; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить диапазон индексов устройств, входящих в конкретную группу
+ * @param cfg Указатель на структуру параметров
+ * @param group_idx Индекс группы
+ * @return Params_Range_TypeDef* Указатель на диапазон индексов устройств, входящих в группу
+ * @warning Функция вернёт NULL, если @c group_idx>=cfg->groups_count
+ */
 static inline 
 const Params_Range_TypeDef *params_get_devices_in_group (const Params_TypeDef *cfg, 
                                                          uint8_t group_idx) {
@@ -240,7 +333,13 @@ const Params_Range_TypeDef *params_get_devices_in_group (const Params_TypeDef *c
             0);
 }
 
-/** @brief Окно напряжения для диода (TVS); 0, если индекс вне каталога. */
+/** 
+ * @brief Получить параметры теста для TVS-диода по индексу
+ * @param cfg Указатель на структуру параметров
+ * @param test_idx Индекс параметров теста для TVS-диода
+ * @return Params_TestParam_TypeDef* Указатель на параметры теста для TVS-диода
+ * @warning Функция вернёт NULL, если @c test_idx>=cfg->test_params_count0
+ */
 static inline
 const Params_TestParam_TypeDef *params_get_test_params_for_TVS (const Params_TypeDef *cfg, 
                                                                 uint8_t test_idx) {
@@ -249,7 +348,13 @@ const Params_TestParam_TypeDef *params_get_test_params_for_TVS (const Params_Typ
             0);
 }
 
-/** @brief Окно напряжения для варистора; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить параметры теста для варистора по индексу
+ * @param cfg Указатель на структуру параметров
+ * @param test_idx Индекс параметров теста для варистора
+ * @return Params_TestParam_TypeDef* Указатель на параметры теста для варистора
+ * @warning Функция вернёт NULL, если @c test_idx>=cfg->test_params_count1
+ */
 static inline
 const Params_TestParam_TypeDef *params_get_test_params_for_VAR (const Params_TypeDef *cfg, 
                                                                 uint8_t test_idx) {
@@ -258,7 +363,13 @@ const Params_TestParam_TypeDef *params_get_test_params_for_VAR (const Params_Typ
             0);
 }
 
-/** @brief Окно напряжения для газового разрядника; 0, если индекс вне каталога. */
+/** 
+ * @brief Получить параметры теста для газового разрядника по индексу
+ * @param cfg Указатель на структуру параметров
+ * @param test_idx Индекс параметров теста для разрядника
+ * @return Params_TestParam_TypeDef* Указатель на параметры теста для разрядника
+ * @warning Функция вернёт NULL, если @c test_idx>=cfg->test_params_count2
+ */
 static inline
 const Params_TestParam_TypeDef *params_get_test_params_for_GDT (const Params_TypeDef *cfg, 
                                                                 uint8_t test_idx) {
@@ -267,7 +378,6 @@ const Params_TestParam_TypeDef *params_get_test_params_for_GDT (const Params_Typ
             0);
 }
 
-
-
 /** @} */
+
 #endif /* PARAMS_H_ */

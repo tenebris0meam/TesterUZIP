@@ -1,4 +1,4 @@
-﻿#include "screens/screen_checkdevice_series.h"
+#include "screens/screen_checkdevice_series.h"
 #include "cursor.h"
 #include "model.h"
 #include "strings_def.h"
@@ -8,6 +8,7 @@
  * @addtogroup SCREENS_SELECTION
  * @{
  */
+
 void screen_checkdevice_series_on_enter (void) {
     memcpy(&test_config_dirty, &test_config, sizeof(TestConfig_TypeDef));
     uint8_t item_count = params_get_series_num(&params);
@@ -54,4 +55,6 @@ ScreenID screen_checkdevice_series_handle_event (InputEvent event) {
         }
         default: return ScreenCheckdeviceSeries;
     }
-}/** @} */
+}
+
+/** @} */

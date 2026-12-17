@@ -1,4 +1,4 @@
-﻿#include "screens/screen_testconfirm.h"
+#include "screens/screen_testconfirm.h"
 #include "params.h"
 #include "screens.h"
 #include "strbuf.h"
@@ -12,6 +12,7 @@
  * @addtogroup SCREENS_TEST
  * @{
  */
+
 void screen_testconfirm_on_enter (void) {
     return;
 }
@@ -101,4 +102,6 @@ ScreenID screen_testconfirm_handle_event (InputEvent event) {
             }
         default: return ScreenTestConfirm;
     }
-}/** @} */
+}
+
+/** @} */

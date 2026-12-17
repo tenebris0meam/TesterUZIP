@@ -3,25 +3,42 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "params.h"
 
 /**
  * @addtogroup STATE_MULTIPOLE
  * @{
  */
+
 /** Длительность паузы после ожидаемого ALERT, секунд. */
 #define MULTI_POLE_TEST_COUNTDOWN_SECONDS (3U)
 
-/** Запустить неблокирующий countdown. */
+/** @brief Запустить неблокирующий countdown. */
 void multi_pole_test_start_countdown(void);
 
 /**
- * Проверить countdown.
- * @return true после истечения заданного времени.
+ * @brief Проверить countdown.
+ * @retval true после истечения заданного времени.
+ * @retval false если время ещё не истекло
  */
 bool multi_pole_test_countdown_finished(void);
 
-/** Сколько секунд осталось (округление вверх), 0 после завершения. */
+/** 
+ * @brief Получить оставшееся количество секунд
+ * @return uint8_t сколько секунд осталось до завершения обратного отсчёта
+ */
 uint8_t multi_pole_test_countdown_remaining(void);
 
+/**
+ * @brief Проверка на необходимость многополюсного теста
+ * 
+ * @param dev Указатель на структуру описания устройства @ref Params_Device_TypeDef
+ * @retval true если устройство нужно проверять с помощью многополюсного теста
+ * @retval false если устройство проверяется патч-кордом FTP, кабелем K1 или 
+ *         если устройство проверяется одним тестом с помощью щупов Щ1-Щ2
+ */
+bool multi_pole_test_is_device_needs_multipole (const Params_Device_TypeDef *dev);
+
 /** @} */
+
 #endif /* MULTI_POLE_TEST_H_ */

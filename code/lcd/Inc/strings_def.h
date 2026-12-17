@@ -1,21 +1,16 @@
-﻿#ifndef STRINGS_DEF_H_
+#ifndef STRINGS_DEF_H_
 #define STRINGS_DEF_H_ 
 
 /**
  * @defgroup LCD_STRINGS Строки интерфейса
- * @brief Кириллические строки в ASCII-кодах (см. docs/markdown/character_table.md). Значения менять нельзя.
+ * @brief Кириллические строки в ASCII-кодах (см. docs/markdown/character_table.md)
  * @ingroup LCD
  */
+
 /**
  * @addtogroup LCD_STRINGS
  * @{
  */
-
-// ------------------------------------------------ //
-// ------- DO NOT MODIFY THIS DEFINES !!! --------- //
-// values of this defines are not text encoding bug //
-// refer to character_table.md file                 //
-// ------------------------------------------------ //
 
 #define TO_TEST_CYRILIC ("Reqr") ///< Надпись «Тест»
 #define TESTA_CYRILIC ("reqr`") ///< Надпись «теста»
@@ -35,7 +30,7 @@
 #define MODES_CYRILIC ("Pefhl{") ///< Надпись «Режимы»
 #define VOLTMETER_CYRILIC ("Bnk|rlerp") ///< Надпись «Вольтметр»
 #define OMMETER_CYRILIC ("Nllerp") ///< Надпись «Омметр»
-#define GENERATOR_CYRILIC ("Cemep`rnp") // "Генератор"
+#define GENERATOR_CYRILIC ("Cemep`rnp") ///< "Генератор"
 #define GENERATORA_CYRILIC ("cemep`rnp`") ///< Надпись «Генератор»
 #define GENERATION_CYRILIC ("Cemep`vh") ///< Надпись «Генерация»
 

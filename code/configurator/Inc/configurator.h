@@ -1,4 +1,4 @@
-﻿#ifndef CONFIGURATOR_H_
+#ifndef CONFIGURATOR_H_
 #define CONFIGURATOR_H_
 
 #include <stdint.h>
@@ -9,10 +9,12 @@
  * @brief Проверка сигнатуры и содержимого блока во Flash; границы секции .config.
  * @ingroup CONFIG
  */
+
 /**
  * @addtogroup CONFIG_VALIDATION
  * @{
  */
+
 /** @brief Размер региона CONFIG во Flash (см. STM32F103XB_FLASH.ld). */
 #define MAX_CONFIG_SIZE (0x2000UL)
 
@@ -26,8 +28,12 @@
  */
 bool configurator_read_config (void);
 
-/** @brief Объём, занятый секцией .config во Flash, байт. */
+/** 
+ * @brief Рассчитать размер секции .config
+ * @return uint32_t объём, занятый секцией .config во FLASH, байт
+ */
 uint32_t configurator_get_config_size (void);
 
 /** @} */
+
 #endif /* CONFIGURATOR_H_ */

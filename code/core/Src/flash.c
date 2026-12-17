@@ -1,15 +1,14 @@
-﻿#include "flash.h"
+#include "flash.h"
 #include "delay.h"
 #include "stm32f103xb.h"
 #include "stm32f1xx.h"
 #include <stdint.h>
 
-
-
 /**
  * @addtogroup CORE_FLASH
  * @{
  */
+ 
 FlashStatus flash_unlock (void) {
     if (!READ_BIT(FLASH->CR, FLASH_CR_LOCK)) {
         return Flash_OK;
@@ -101,4 +100,5 @@ bool flash_is_page_erased (uint8_t page_id) {
     }
     return true;
 }
+
 /** @} */

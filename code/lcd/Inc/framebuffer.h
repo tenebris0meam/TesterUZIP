@@ -1,18 +1,3 @@
-﻿#ifndef FRAMEBUFFER_H_
-#define FRAMEBUFFER_H_
-
-#include <stdint.h>
-#include <stdbool.h>
-
-/**
- * @defgroup LCD_FRAMEBUFFER Построчная отрисовка
- * @brief Рисование через одну полосу кадра в ОЗУ.
- * @ingroup LCD
- */
-/**
- * @addtogroup LCD_FRAMEBUFFER
- * @{
- */
 /**
  * @file framebuffer.h
  * @brief Построчный (полосный) вывод на монохромный экран 128x64.
@@ -33,6 +18,23 @@
  *          полосу, поэтому код экранов писать по-особому не нужно.
  */
 
+#ifndef FRAMEBUFFER_H_
+#define FRAMEBUFFER_H_
+
+#include <stdint.h>
+#include <stdbool.h>
+
+/**
+ * @defgroup LCD_FRAMEBUFFER Построчная отрисовка
+ * @brief Рисование через одну полосу кадра в ОЗУ.
+ * @ingroup LCD
+ */
+
+/**
+ * @addtogroup LCD_FRAMEBUFFER
+ * @{
+ */
+
 /** @brief Ширина экрана, пикселей. */
 #define FB_WIDTH (128)
 
@@ -46,12 +48,10 @@
 #define FB_BANKS (FB_HEIGHT / FB_BAND_HEIGHT)
 
 /** @brief Цвет пикселя: включённый (тёмный). */
-#define FB_BLACK (true)
+#define FB_BLACK (false)
 
 /** @brief Цвет пикселя: выключенный (светлый). */
-#define FB_WHITE (false)
-
-
+#define FB_WHITE (true)
 
 /**
  * @brief Начать полосу: очистить буфер и запомнить её номер.
@@ -67,11 +67,11 @@ void fb_clear_screen (void);
 
 /**
  * @brief Выбрать шрифт.
- * @param table  таблица глифов в формате MikroElektronika
- * @param width  ширина знакоместа
+ * @param table таблица глифов в формате MikroElektronika
+ * @param width ширина знакоместа
  * @param height высота знакоместа
- * @param first  код первого символа таблицы
- * @param last   код последнего символа таблицы
+ * @param first код первого символа таблицы
+ * @param last код последнего символа таблицы
  */
 void fb_set_font (const uint8_t *table, 
                   uint8_t width, 
@@ -81,37 +81,56 @@ void fb_set_font (const uint8_t *table,
 
 /**
  * @brief Поставить пиксель.
- * @details Пиксели вне экрана и вне текущей полосы молча отбрасываются.
+ * @note Пиксели вне экрана и вне текущей полосы молча отбрасываются.
+ * @param x координата х пикселя
+ * @param y координата y пикселя
+ * @param px_state новое состояние пикселя (true - включено; false - выключено) 
  */
-void fb_set_pixel (uint8_t x, uint8_t y, bool black);
+void fb_set_pixel (uint8_t x, uint8_t y, bool px_state);
 
-/** @brief Инвертировать прямоугольник (используется для выделения курсором). */
+/** 
+ * @brief Инвертировать прямоугольник
+ * @param x координата х левого верхнего угла прямоугольника
+ * @param y координата y левого верхнего угла прямоугольника
+ * @param w горизонтальная длина прямоугольника
+ * @param h вертикальная длина прямоугольника
+ * @note Используется для выделения курсором
+ */
 void fb_invert_area (uint8_t x, uint8_t y, uint8_t w, uint8_t h);
 
 /**
- * @brief Нарисовать символ.
- * @return фактическую ширину глифа или 0, если символ не помещается на экран.
+ * @brief Нарисовать символ
+ * @param x координата х левого верхнего пикселя знакоместа
+ * @param y координата y левого верхнего пикселя знакоместа
+ * @param c символ, который нужно нарисовать на знакоместе
+ * @return uint8_t фактическая ширина глифа
+ * @retval 0 если символ не помещается на экран.
  */
 uint8_t fb_draw_char_xy (uint8_t x, uint8_t y, char c);
 
-/** @brief Нарисовать строку, завершённую нулём. */
+/** 
+ * @brief Нарисовать строку, завершённую нулём
+ * @param x координата x левого верхнего пикселя первого знакоместа
+ * @param y координата y левого верхнего пикселя первого знакоместа
+ * @param str строка, которую нужно нарисовать
+ */
 void fb_draw_string_xy (uint8_t x, uint8_t y, const char *str);
 
 /**
  * @brief Нарисовать многострочную строку с выравниванием по центру.
- * @param x      левый край области (обычно workspace_start_x)
- * @param max_w  ширина области для центрирования (обычно workspace_width_in_px)
- * @param y      верхний край
- * @param str    строка (может содержать '\n')
+ * @param x левый край области (обычно @c workspace_start_x)
+ * @param max_w ширина области для центрирования (обычно @c workspace_width_in_px)
+ * @param y верхний край
+ * @param str строка (может содержать '\n')
  */
 void fb_draw_string_centered_xy (uint8_t x, uint8_t max_w, uint8_t y, const char *str);
 
 /**
  * @brief Нарисовать монохромное изображение.
- * @param x      левый край
- * @param y      верхний край
- * @param w      ширина изображения, пикселей
- * @param h      высота изображения, пикселей
+ * @param x левый край
+ * @param y верхний край
+ * @param w ширина изображения, пикселей
+ * @param h высота изображения, пикселей
  * @param bitmap данные: байт [bank * w + x] - 8 пикселей по вертикали,
  *               бит b - строка bank * 8 + b
  */
@@ -123,9 +142,9 @@ void fb_draw_bitmap (uint8_t x,
 
 /**
  * @brief Нарисовать вертикальный скроллбар на правом краю экрана.
- * @param total    всего элементов в списке
- * @param first    индекс первого видимого элемента (cursor.window_first)
- * @param visible  сколько строк помещается (options_amount)
+ * @param total всего элементов в списке
+ * @param first индекс первого видимого элемента
+ * @param visible сколько строк помещается
  *
  * @details Раскладка (справа налево): 1px чёрный gap | 1px белая рамка |
  *          3px чёрный трек с белым бегунком | 1px белая рамка.
@@ -137,4 +156,5 @@ void fb_draw_bitmap (uint8_t x,
 void fb_draw_scrollbar (uint16_t total, uint16_t first, uint16_t visible);
 
 /** @} */
+
 #endif /* FRAMEBUFFER_H_ */

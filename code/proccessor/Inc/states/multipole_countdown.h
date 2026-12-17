@@ -7,17 +7,35 @@
  * @addtogroup STATE_MULTIPOLE
  * @{
  */
-/** @brief Запустить неблокирующий отсчёт ::MULTI_POLE_TEST_COUNTDOWN_SECONDS. */
+
+/** 
+ * @brief Вход в состояние State::MultiPoleCountdown
+ * @details Запустить неблокирующий отсчёт MULTI_POLE_TEST_COUNTDOWN_SECONDS с
+ */
 void proccessor_multipole_countdown_on_enter(void);
-/** @brief Приостановить обновление экрана на время генерации. */
+
+/** 
+ * @brief Выход из состояния State::MultiPoleCountdown
+ * @details Приостановить обновление экрана на время генерации
+ */
 void proccessor_multipole_countdown_on_exit(void);
-/** @brief По окончании отсчёта поднимает ::CountdownComplete и событие экрану. */
+
+/** 
+ * @brief Рутина состояния State::MultiPoleCountdown
+ * @details По окончании отсчёта поднимает State::CountdownComplete и событие экрану
+ */
 void proccessor_multipole_countdown_process(void);
+
 /**
- * @brief ::CountdownComplete ведёт в Generation; ::AlertActive - в HardwareFail (повторный ALERT не считается подтверждением); ::TestDeniedByUser и ::ReturnToIdle размыкают коммутацию и ведут в Idle_Setting.
- * @return следующее состояние; текущее, если переход не нужен
+ * @brief Разобрать очередное событие в состоянии State::MultiPoleCountdown
+ * @details Event::CountdownComplete ведёт в State::Generation
+ *          Event::AlertActive - в State::HardwareFail (повторный ALERT не считается подтверждением)
+ *          Event::TestDeniedByUser и Event::ReturnToIdle размыкают коммутацию и ведут в State::Idle_Setting.
+ * @param event текущее событие для разбора
+ * @return State следующее состояние; текущее, если переход не нужен
  */
 State proccessor_multipole_countdown_handle_event(Event event);
 
 /** @} */
+
 #endif /* MULTIPOLE_COUNTDOWN_H_ */

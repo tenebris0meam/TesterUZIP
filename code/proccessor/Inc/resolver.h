@@ -1,4 +1,4 @@
-﻿#ifndef RESOLVER_H_
+#ifndef RESOLVER_H_
 #define RESOLVER_H_
 
 #include <stdint.h>
@@ -8,31 +8,35 @@
  * @brief Режимы работы, тип компонента и подмена обработчиков состояний.
  * @ingroup PROCCESSOR
  */
+
 /**
  * @addtogroup PROC_RESOLVER
  * @{
  */
+
 /** @brief Режим работы тестера. */
 typedef enum {
-    CheckDevice,
-    CheckComponent,
-    Voltmeter, 
-    Ommeter, 
-    VoltageGenerator, 
-    Modes_Count
+    CheckDevice, /**< Режим проверки устройства */
+    CheckComponent, /**< Режим проверки компонента */
+    Voltmeter, /**< Режим вольтметра */
+    Ommeter, /**< Режим омметра */
+    VoltageGenerator, /**< Режим генератора постоянного напряжения */
+    Modes_Count /**< Служебное значение: количество режимов */
 } Modes_TypeDef;
 
-/** @brief Тип проверяемого компонента; от него зависят обработчики Generation и HardwareFail. */
+/** @brief Тип проверяемого компонента; от него зависят обработчики состояний State::Generation и State::HardwareFail. */
 typedef enum {
-    TransientVoltageSupressor, 
-    Varistor, 
-    GasDischargeTube
+    TransientVoltageSupressor, /**< Проверяемый компоенет - TVS-диод */
+    Varistor, /**< Проверяемый компоенет - варистор */
+    GasDischargeTube /**< Проверяемый компонент - газовый разрядник */
 } ResolveType;
 
-/** @brief Подключить обработчики Generation и HardwareFail для газового разрядника. */
+/** @brief Подключить обработчики состояний State::Generation и State::HardwareFail для газового разрядника. */
 void resolver_set_GDT (void);
-/** @brief Подключить обработчики Generation и HardwareFail для TVS-диода и варистора. */
+
+/** @brief Подключить обработчики состояний State::Generation и State::HardwareFail для TVS-диода и варистора. */
 void resolver_set_TVS_VAR (void);
+
 /**
  * @brief Подключить обработчики состояний выбранного режима (только при TESTER_MODES).
  * @param new_mode режим работы
@@ -40,4 +44,5 @@ void resolver_set_TVS_VAR (void);
 void resolver_set_new_mode (Modes_TypeDef new_mode);
 
 /** @} */
+
 #endif /* RESOLVER_H_ */

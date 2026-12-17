@@ -1,4 +1,4 @@
-﻿#include "tim.h"
+#include "tim.h"
 #include "main.h"
 #include "stm32f103xb.h"
 #include "stm32f1xx_ll_bus.h"
@@ -9,12 +9,11 @@
 
 #include <stdbool.h>
 
-
-
 /**
  * @addtogroup CORE_TIM
  * @{
  */
+
 bool TIM1_Init (void) {
     /* Включаем тактирование TIM1 */
     LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_TIM1);

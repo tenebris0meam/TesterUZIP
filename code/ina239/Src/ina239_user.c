@@ -1,4 +1,4 @@
-﻿#include "main.h"
+#include "main.h"
 #include "ina239_user.h"
 #include "ina239.h"
 #include "delay.h"
@@ -7,6 +7,7 @@
  * @addtogroup INA239_USER
  * @{
  */
+
 /** @brief Длина кадра запроса, байт. */
 #define REQ_SIZE (INA239_FRAME_SIZE)
 
@@ -117,4 +118,6 @@ INA239_Status_t INA239_SetMode (INA239_Mode_t new_mode) {
         return INA239_ERROR_SPI;
     }
     return INA239_OK;
-}/** @} */
+}
+
+/** @} */

@@ -1,4 +1,4 @@
-﻿#ifndef GPIO_H
+#ifndef GPIO_H
 #define GPIO_H
 
 #include <stdbool.h>
@@ -12,10 +12,12 @@
  * @brief Инициализация портов и описание вывода (Pin_TypeDef).
  * @ingroup CORE
  */
+
 /**
  * @addtogroup CORE_GPIO
  * @{
  */
+
 /**
  * @brief Настроить порты A и B: кнопки, мультиплексоры, реле, дисплей, зуммер. Выходы приводятся в выключенное состояние.
  * @return false при ошибке инициализации порта
@@ -76,11 +78,11 @@ static inline bool Pin_Get_State (const Pin_TypeDef *pin) {
 }
 
 /** 
- * @brief Перевести @ref GPIO_LL_EC_PIN в @ref GPIO_LL_EC_EXTI_LINE
- * @details При передаче значения, не являющегося @ref GPIO_LL_EC_PIN,
+ * @brief Перевести GPIO_LL_EC_PIN в GPIO_LL_EC_EXTI_LINE
+ * @details При передаче значения, не являющегося GPIO_LL_EC_PIN,
  *          функция вернёт UINT32_MAX
- * @param gpio_pin @ref GPIO_LL_EC_PIN
- * @return @ref GPIO_LL_EC_EXTI_LINE
+ * @param gpio_pin GPIO_LL_EC_PIN
+ * @return GPIO_LL_EC_EXTI_LINE
  */
 static inline uint32_t Pin_Trans_Line (uint32_t gpio_pin) {
     switch (gpio_pin) {
@@ -105,11 +107,11 @@ static inline uint32_t Pin_Trans_Line (uint32_t gpio_pin) {
 }
 
 /** 
- * @brief Перевести @ref GPIO_LL_EC_PIN в @ref EXTI_LL_EC_LINE
- * @details При передаче значения, не являющегося @ref GPIO_LL_EC_PIN,
+ * @brief Перевести GPIO_LL_EC_PIN в EXTI_LL_EC_LINE
+ * @details При передаче значения, не являющегося GPIO_LL_EC_PIN,
  *          функция вернёт UINT32_MAX
- * @param gpio_pin @ref GPIO_LL_EC_PIN
- * @return @ref EXTI_LL_EC_LINE
+ * @param gpio_pin GPIO_LL_EC_PIN
+ * @return EXTI_LL_EC_LINE
  */
 static inline uint32_t Pin_Trans_EXTI (uint32_t gpio_pin) {
     switch (gpio_pin) {
@@ -132,5 +134,7 @@ static inline uint32_t Pin_Trans_EXTI (uint32_t gpio_pin) {
         default: return UINT32_MAX;
     }
 }
+
 /** @} */
+
 #endif /* GPIO_H */

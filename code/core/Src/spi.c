@@ -1,4 +1,4 @@
-﻿#include "delay.h"
+#include "delay.h"
 #include "gpio.h"
 #include "spi.h"
 #include "dma.h"
@@ -76,7 +76,9 @@ static volatile SPI2_Release_Policy release_policy = SPI2_ReleaseInIsr;
 
 
 /**
- * @brief Применить режим и направление.
+ * @brief Применить режим и направление
+ * @param mode Какой режим CPOL/CPHA необходимо установить @ref SPI_Modes
+ * @param direction Какое направление приёма/передачи необходимо установить @ref SPI_TransferDirection
  */
 static void spi2_apply_config (SPI_Modes mode, SPI_TransferDirection direction) {
     if ((current_mode == (uint8_t)mode) && 
@@ -121,7 +123,12 @@ static void spi2_apply_config (SPI_Modes mode, SPI_TransferDirection direction) 
     return;
 }
 
-/** @brief Настроить шину под конкретное устройство. */
+/** 
+ * @brief Настроить шину под конкретное устройство
+ * @param device Устройство, под которое требуется настроить шину SPI @ref SPIDevices
+ * @note Если передать функции значение, не являющееся SPIDevices, 
+ *       то функция настроит шину на SPI_Modes::SPI01 и SPI_TransferDirection::SPI_FullDuplex
+ */
 static void spi2_apply_device_config (SPIDevices device) {
     switch (device) {
         case LCD:
@@ -231,7 +238,9 @@ const SPIController_TypeDef spi2ctrl = {
 /**
  * @brief Взять шину атомарно, не отбирая её у владельца.
  * @param requested_device устройство, под которое настраивается шина
- * @return ::SPICtrlStatus_Allow или ::SPICtrlStatus_Deny
+ * @return SPIController_Status статус контроллера шины SPI
+ * @retval SPIController_Status::SPICtrlStatus_Allow шина успешно захвачена
+ * @retval SPIController_Status::SPICtrlStatus_Deny контроллер отклонил
  */
 static SPIController_Status spi2_capture (SPIDevices requested_device) {
     /*
@@ -314,13 +323,20 @@ static void spi2_release (void) {
 }
 
 /**
- * @brief Запустить обмен по DMA; вызывать только владельцу шины.
- * @param data передаваемые байты
- * @param datasize их число
- * @param ans приёмный буфер
- * @param anssize его размер
+ * @brief Запустить обмен по DMA
+ * @param data указатель на данные для передачи
+ * @param datasize число байт для передачи
+ * @param ans указатель на буфер для приёма ответа
+ * @param anssize размер буфера для приёма ответа
  * @param timeout не используется
- * @return ::SPICtrlStatus_Allow или ::SPICtrlStatus_Deny
+ * @return SPIController_Status статус выполнения операции
+ * @retval SPIController_Status::SPICtrlStatus_Allow DMA-запрос успешно передан
+ * @retval SPIController_Status::SPICtrlStatus_Deny 
+ *         - указатель на данные для передачи нулевой или имеет нулевую длину
+ *         - указатель на буфер приёма нулевой или имеет нулевую длину
+ *         - инициализация каналов 4 или 5 DMA контроллера завершилась с ошибкой
+ *         - запуск DMA-трансфера завершился с ошибкой
+ * @note функция должна вызываться только владельцем шины
  */
 static SPIController_Status spi2_operate (const uint8_t *data, 
                                           const uint32_t datasize, 
@@ -408,7 +424,7 @@ static void spi2_signalize (void) {
 
 /**
  * @brief Время последнего взведения флага.
- * @return значение DWT->CYCCNT
+ * @return uint32_t значение DWT->CYCCNT
  */
 static uint32_t spi2_get_last_signalize_time (void) {
     return last_signalize_time;
@@ -426,8 +442,9 @@ static void spi2_complete (void) {
 }
 
 /**
- * @brief Занята ли шина.
- * @return true, если занята
+ * @brief Занята ли шина
+ * @retval true если шина занята
+ * @retval false если шина свободна
  */
 static bool spi2_is_busy (void) {
     return captured;
@@ -445,9 +462,15 @@ static void spi2_set_signal (volatile bool *user_signal) {
 }
 
 /**
- * @brief Дождаться конца обмена, довести его и отпустить шину. Только из главного цикла.
+ * @brief Дождаться конца обмена, довести его и отпустить шину
  * @param timeout_ms предельное время, мс
- * @return ::SPICtrlStatus_Allow, ::SPICtrlStatus_Timeout (шина отпущена принудительно) или ::SPICtrlStatus_Deny
+ * @return SPIController_Status статус выполнения операции
+ * @retval SPIController_Status::SPICtrlStatus_Allow обмен завершён, CS поднят, шина освобождена
+ * @retval SPIController_Status::SPICtrlStatus_Timeout 
+ *         - DMA не выложил все байты в SPI за @c timeout_ms мс
+ *         - SPI не вытактовал все байты за @c timeout_ms мс
+ * @retval SPIController_Status::SPICtrlStatus_Deny не удалось создать задачу таймаута @ref delay_register_task()
+ * @note Данная функция должна вызываться только из главного цикла
  */
 static SPIController_Status spi2_wait_done (uint32_t timeout_ms) {
     uint8_t delay_id = 0;
@@ -483,4 +506,5 @@ static SPIController_Status spi2_wait_done (uint32_t timeout_ms) {
         return SPICtrlStatus_Deny;
     }
 }
+
 /** @} */

@@ -1,4 +1,4 @@
-﻿#ifndef MUX_H
+#ifndef MUX_H
 #define MUX_H
 
 #include "gpio.h"
@@ -8,20 +8,22 @@
  * @brief Два мультиплексора линий данных (плюс и минус).
  * @ingroup COMMUTATOR
  */
+
 /**
  * @addtogroup COMMUTATOR_MUX
  * @{
  */
+
 /** @brief Адрес линии мультиплексора. */
 typedef enum {
-    ActiveLine1,
-    ActiveLine2,
-    ActiveLine3,
-    ActiveLine4,
-    ActiveLine5,
-    ActiveLine6,
-    ActiveLine7,
-    ActiveLine8
+    ActiveLine1, /**< Выход мультиплексора №1 */
+    ActiveLine2, /**< Выход мультиплексора №2 */
+    ActiveLine3, /**< Выход мультиплексора №3 */
+    ActiveLine4, /**< Выход мультиплексора №4 */
+    ActiveLine5, /**< Выход мультиплексора №5 */
+    ActiveLine6, /**< Выход мультиплексора №6 */
+    ActiveLine7, /**< Выход мультиплексора №7 */
+    ActiveLine8  /**< Выход мультиплексора №8 */
 } MUX_ActiveLine;
 
 /** @brief Выводы управления мультиплексором. */
@@ -42,16 +44,19 @@ extern const Multiplexer_TypeDef MUX_NEG;  ///< Мультиплексор ми�
  */
 void mux_set_active_line (const Multiplexer_TypeDef *mux, 
                           MUX_ActiveLine new_activeline);
+
 /**
  * @brief Разрешить работу мультиплексора (EN в низкий уровень) и выждать 1 мкс.
  * @param mux мультиплексор
  */
 void mux_enable_operation (const Multiplexer_TypeDef *mux);
+
 /**
  * @brief Запретить работу мультиплексора и выждать 1 мкс.
  * @param mux мультиплексор
  */
 void mux_disable_operation (const Multiplexer_TypeDef *mux);
+
 /**
  * @brief Запретить работу мультиплексора без задержки (для аварийного пути).
  * @param mux мультиплексор
@@ -60,4 +65,5 @@ void mux_disable_operation (const Multiplexer_TypeDef *mux);
 void mux_forcedisable_operation (const Multiplexer_TypeDef *mux);
 
 /** @} */
+
 #endif /* MUX_H */

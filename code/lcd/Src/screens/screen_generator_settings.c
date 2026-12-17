@@ -1,4 +1,5 @@
-﻿#ifdef TESTER_MODES
+#ifdef TESTER_MODES
+
 #include "screens/screen_generator_settings.h"
 #include "framebuffer.h"
 #include "fonts.h"
@@ -13,8 +14,10 @@
  * @addtogroup SCREENS_MANUAL
  * @{
  */
+
 /** @brief Выбранный разряд уставки (0 - сотни). */
 static uint8_t selected_digit = 0U;
+
 /** @brief Редактируемая уставка, В. */
 static uint16_t target_voltage_v = 1U;
 
@@ -23,21 +26,24 @@ static uint16_t target_voltage_v = 1U;
  * @param text строка
  * @param y координата y
  */
-static void draw_centered_setup(const char *text, uint8_t y) {
+static void draw_centered_setup (const char *text, uint8_t y) {
     uint8_t x;
     screen_get_center_from_string(&x, (uint8_t)strlen(text));
     fb_draw_string_xy(x, y, text);
 }
 
-void screen_generator_settings_on_enter(void) {
+void screen_generator_settings_on_enter (void) {
     target_voltage_v = proccessor_get_manual_target_voltage();
     if (target_voltage_v < 1U) target_voltage_v = 1U;
     if (target_voltage_v > HV_FEEDBACK_MAX_TEST_V) target_voltage_v = HV_FEEDBACK_MAX_TEST_V;
     selected_digit = 0U;
 }
-void screen_generator_settings_on_exit(void) { }
 
-void screen_generator_settings_render(void) {
+void screen_generator_settings_on_exit (void) { 
+    return;
+}
+
+void screen_generator_settings_render (void) {
     fb_set_font(cgxyz.font_lat, cgxyz.width_px, cgxyz.height_px,
                 FONT_FIRST_CHAR, FONT_LAST_CHAR);
     char value[6] = { 'U', '=', '0', '0', '0', '\0' };
@@ -64,7 +70,7 @@ void screen_generator_settings_render(void) {
     return;
 }
 
-ScreenID screen_generator_settings_handle_event(InputEvent event) {
+ScreenID screen_generator_settings_handle_event (InputEvent event) {
     uint16_t step = (selected_digit == 0U) ? 100U : ((selected_digit == 1U) ? 10U : 1U);
     switch (event) {
         case InputEvent_ButtonPressed_Previous:
@@ -89,5 +95,7 @@ ScreenID screen_generator_settings_handle_event(InputEvent event) {
         default: return ScreenGeneratorSettings;
     }
 }
+
 /** @} */
-#endif
+
+#endif /* TESTER_MODES */

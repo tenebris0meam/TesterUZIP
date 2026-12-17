@@ -1,4 +1,4 @@
-﻿#include "tachyon_logo.h"
+#include "tachyon_logo.h"
 
 /*
  * Раскладка - как у кадрового буфера: байт [bank * LOGO_WIDTH + x]

@@ -1,4 +1,4 @@
-﻿#ifndef INPUT_EVENTS_H_
+#ifndef INPUT_EVENTS_H_
 #define INPUT_EVENTS_H_
 
 #include <stdint.h>
@@ -8,41 +8,68 @@
  * @addtogroup LCD_DISPLAY
  * @{
  */
+
 /** @brief Событие ввода, разбираемое текущим экраном. */
 typedef enum {
-    InputEvent_HelloScreenTimeout,
-    InputEvent_ButtonPressed_Previous, 
-    InputEvent_ButtonPressed_Cancel, 
-    InputEvent_ButtonTripplePressed_Cancel,
-    InputEvent_ButtonPressed_Next, 
-    InputEvent_ButtonPressed_Enter, 
-    InputEvent_TestSequenceComplete,
-    InputEvent_TestDeniedScreenTimeout,
-    InputEvent_SystemEvent,
-    InputEvent_HardwareFail,
-    InputEvent_Count
+    InputEvent_HelloScreenTimeout, /**< Вышло время показа экрана приветствия */
+    InputEvent_ButtonPressed_Previous, /**< Была нажата кнопка "Вверх" */
+    InputEvent_ButtonPressed_Cancel, /**< Была нажата кнопка "Назад" */
+    InputEvent_ButtonTripplePressed_Cancel, /**< Была трижды нажата кнопка "Назад" */
+    InputEvent_ButtonPressed_Next, /**< Была нажата кнопка "Вниз" */
+    InputEvent_ButtonPressed_Enter, /**< Была нажата кнопка "Ввод" */
+    InputEvent_TestSequenceComplete, /**< Тестовая последовательность завершена */
+    InputEvent_TestDeniedScreenTimeout, /**< Вышло время показа экрана отмены теста оператором */
+    
+    /**
+     * @brief Системное событие
+     * @details Используется в качестве сигнала дисплею, что нужно сменить экран
+     *          Применяется:  
+     *          1. в состоянии State::Generation, 
+     *             когда у устройства @c connector_id==Param_Connector::Probe в случае, 
+     *             когда нужно уведомить дисплей о том, что тест завершён
+     *          2. в состоянии State::MultiPoleWaitAlert, 
+     *             когда необходимо уведомить дисплей о том, что замыкание щупов случилось
+     *          3. в состоянии State::MultiPoleCountdown, 
+     *             когда необходимо уведомить дисплей о том, что обратный отсчёт закончился
+     */
+    InputEvent_SystemEvent, 
+    InputEvent_HardwareFail, /**< Был активирован ALERT */
+    InputEvent_Count /**< Служебное значение: количество событий ввода */
 } InputEvent;
 
 /** @brief Сообщить, что прогон завершён: экран перейдёт на итоги. */
 void inputevent_testing_completed (void);
+
 /**
  * @brief Забрать ожидающее событие ввода и сбросить его.
- * @return событие или ::InputEvent_Count, если событий нет
+ * @return InputEvent Событие ввода, ждущее разбора
+ * @retval InputEvent::InputEvent_Count если ожидающих событий ввода нет
  */
 InputEvent inputevent_get_state (void);
-/** @brief Сформировать событие ввода: завершение прогона, таймауты приветствия и отмены, кнопки (по фронту; тройное нажатие Cancel на экранах прогона). */
+
+/** @brief Сформировать событие ввода: 
+ *         - завершение прогона; 
+ *         - таймауты приветствия и отмены
+ *         - кнопки по фронту; 
+ *         - тройное нажатие Cancel на экранах прогона
+ */
 void inputevent_routine (void);
-/** @brief Запустить показ приветствия (2 с). */
+
+/** @brief Запустить показ приветствия */
 void inputevent_enable_init (void);
-/** @brief Выдать экрану событие ::InputEvent_SystemEvent. */
+
+/** @brief Выдать экрану событие InputEvent::InputEvent_SystemEvent. */
 void inputevent_enable_systemevent (void);
+
 /**
- * @brief Выдать экрану событие ::InputEvent_HardwareFail.
+ * @brief Выдать экрану событие InputEvent::InputEvent_HardwareFail.
  * @ingroup FAULT_HANDLING
  */
 void inputevent_enable_hardwarefail (void);
-/** @brief Запустить показ экрана отмены теста (2 с). */
+
+/** @brief Запустить показ экрана отмены теста */
 void inputevent_enable_testdenied (void);
 
 /** @} */
+
 #endif /* INPUT_EVENTS_H_ */

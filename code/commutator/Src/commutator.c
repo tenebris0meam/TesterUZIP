@@ -1,15 +1,14 @@
-﻿#include "commutator.h"
+#include "commutator.h"
 #include "mux.h"
 #include "params.h"
 #include "relay.h"
 #include "utils.h"
 
-
-
 /**
  * @addtogroup COMMUTATOR_LINES
  * @{
  */
+
 const Commutator_TypeDef commutator = {
     .probe_ctrl = ProbeEnable,
     .eth_ctrl = RJ45Enable, 
@@ -21,10 +20,13 @@ const Commutator_TypeDef commutator = {
 
 /** @brief Активный разъём. */
 static volatile Param_Connector active_interface;
+
 /** @brief Линия на плюсовом полюсе. */
 static volatile Commutator_ActiveLine active_positive_line;
+
 /** @brief Линия на минусовом полюсе. */
 static volatile Commutator_ActiveLine active_negative_line;
+
 /** @brief Замкнута ли коммутация. */
 static volatile bool commutation_allowed;
 
@@ -162,4 +164,5 @@ void commutator_forcedeny_commutation (void) {
     commutation_allowed = false;
     return;
 }
+
 /** @} */

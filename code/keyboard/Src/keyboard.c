@@ -1,4 +1,4 @@
-﻿#include "keyboard.h"
+#include "keyboard.h"
 #include "gpio.h"
 #include "stm32f1xx_ll_gpio.h"
 #include "system_stm32f1xx.h"
@@ -10,10 +10,13 @@
  * @addtogroup KEYBOARD
  * @{
  */
+
 /** @brief Время антидребезга, мс. */
 #define KEYBOARD_DEBOUNCE_MS (50)
+
 /** @brief Пауза между событиями кнопок, мс. */
 #define KEYBOARD_COOLDOWN_MS (50)
+
 /** @brief Число подряд идущих отсчётов, подтверждающих изменение состояния. */
 #define STABLE_SAMPLES (KEYBOARD_DEBOUNCE_MS / POLL_PERIOD_MS)
 
@@ -36,10 +39,13 @@ static button_t buttons[Button_Count] = {
 
 /** @brief Кнопка последнего события. */
 static Keyboard_ActiveButton active_button = NoActive;
+
 /** @brief Есть свежее нажатие. */
 static bool button_pressed = false;
+
 /** @brief Время последнего события, мс. */
 static uint32_t last_event_ms = 0;
+
 /** @brief Идёт пауза после события. */
 static bool event_active = false;
 
@@ -103,4 +109,6 @@ Keyboard_ActiveButton keyboard_get_active_button (void) {
 
 bool keyboard_is_button_pressed (void) {
     return button_pressed;
-}/** @} */
+}
+
+/** @} */

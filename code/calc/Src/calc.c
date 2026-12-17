@@ -1,4 +1,4 @@
-﻿#include "calc.h"
+#include "calc.h"
 #include "critical_section.h"
 #include "delay.h"
 #include "hv_feedback.h"
@@ -18,31 +18,35 @@
  * @addtogroup CALC
  * @{
  */
+
 /** @brief Длина окна усреднения (степень двойки). */
 #define CALC_WINDOW_LENGTH (4)
+
 /** @brief Двоичный логарифм длины окна: сдвиг вместо деления. */
 #define CALC_WINDOW_LENGTH_POWER2 (2)
 
 /** @brief Предельная скорость нарастания уставки, мкВ/с (500 В/с с учётом делителя). */
 #define CALC_DERIVATIVE_VOLTAGE_MAX (68807339LL) // 500 V/s с учётом делителя напряжения
+
 /** @brief Сторожевой таймер шага уставки, мс. */
 #define CALC_SWEEP_TIMEOUT_MS (3000U)
 
 /** @brief Перевод ошибки по напряжению, мкВ, в ppm скважности. */
 #define CALC_uV_TO_PPM(error_uV) (error_uV)
+
 /** @brief Перевод ошибки по току, нА, в ppm скважности. */
 #define CALC_nA_TO_PPM(error_nA) ((error_nA) * 2)
 
 /** @brief Ток входа в режим стабилизации тока, нА (0.1 мА). */
 #define CALC_CC_ENTER_nA (100000L) // 0.1 мА
+
 /** @brief Таймаут режима стабилизации тока, мс. */
 #define CALC_CC_TIMEOUT_MS (3000U) // 3 с
 
-
 /** @brief Какое значение извлекать из кадра INA239. */
 typedef enum {
-    VOLTAGE,
-    CURRENT
+    VOLTAGE, /**< Извлечь сырое значение напряжения */
+    CURRENT  /**< Извлечь сырое значение тока */
 } RawValType;
 
 /** @brief Состояние интегратора регулятора напряжения. */
@@ -57,44 +61,55 @@ volatile bool have_new_data = false;
 
 /** @brief Состояние интегратора напряжения. */
 static IntegratorTypeDef integrator = { 0 };
+
 /** @brief Последние метрики измерения. */
 static CalcMetrics_TypeDef metrics = { 0 };
 
 /** @brief Вышло ли напряжение в допуск вокруг уставки. */
 static bool is_voltage_achieved = false;
+
 /** @brief Признак ограничения по току (зарезервирован). */
 static bool is_current_limitting = false;
+
 /** @brief Нижняя граница допуска вокруг уставки, мкВ. */
 static int32_t voltage_lowth = 0;
+
 /** @brief Верхняя граница допуска вокруг уставки, мкВ. */
 static int32_t voltage_highth = 0;
 
 /* --- sweep / CC state --- */
 /** @brief Режим классификации измерений. */
 static CalcTestMode test_mode = CalcTestMode_SweepTVS;
+
 /** @brief Окно напряжений текущей проверки. */
 static const Params_TestParam_TypeDef *test_params = NULL;
+
 /** @brief Нижняя граница окна напряжений, мкВ (после делителя). */
 static int32_t test_voltage_min_uV = 0;
+
 /** @brief Верхняя граница окна напряжений, мкВ (после делителя). */
 static int32_t test_voltage_max_uV = 0;
+
 /** @brief Номер текущего шага развёртки уставки. */
 static uint8_t generation_step = 0;
+
 /** @brief Задача сторожевого таймера шага. */
 static uint8_t delay_step = 0;
+
 /** @brief Зарегистрирован ли сторожевой таймер шага. */
 static bool delay_registered = false;
 
 /** @brief Включён ли режим стабилизации тока. */
 static bool is_cc_mode = false;
+
 /** @brief Интегратор режима стабилизации тока, ppm скважности. */
 static int32_t cc_integral_ppm = 0;
+
 /** @brief CYCCNT предыдущего шага интегратора тока. */
 static uint32_t cc_last_time = 0;
+
 /** @brief CYCCNT входа в режим стабилизации тока. */
 static uint32_t cc_enter_time = 0;
-
-
 
 /**
  * @brief Снимок кадра ответа INA239.
@@ -102,6 +117,7 @@ static uint32_t cc_enter_time = 0;
  *          его каждые 2*T_conv по прерыванию TIM3, и между чтением напряжения
  *          и чтением тока может прийти новый кадр. Тогда регулятор получит
  *          напряжение из одного измерения, а ток из следующего.
+ * @param frame Указатель на массив, куда нужно сохранить кадр ответа INA239
  */
 static void calc_snapshot_frame (uint8_t *frame) {
     enter_critsec();
@@ -115,7 +131,9 @@ static void calc_snapshot_frame (uint8_t *frame) {
 /**
  * @brief Извлечь сырой код напряжения или тока из кадра INA239.
  * @param frame снимок кадра
- * @param type что извлекать
+ * @param type что извлекать @ref RawValType
+ * @return int16_t Извлечённое из кадра значение напряжения или тока
+ * @note Если в type передать не RawValType, функция вернёт ноль
  */
 static int16_t calc_get_raw_val (const uint8_t *frame, RawValType type) {
     switch (type) {
@@ -125,7 +143,11 @@ static int16_t calc_get_raw_val (const uint8_t *frame, RawValType type) {
     }
 }
 
-/** @brief Среднее значение окна (длина окна - степень двойки). */
+/** 
+ * @brief Среднее значение окна (длина окна - степень двойки)
+ * @param window Указатель на структуру Window_TypeDef, где хранится окно
+ * @return int32_t Значение арифметического среднего значения, рассчитанное по окну
+ */
 static int32_t calc_get_average_from_window (Window_TypeDef *window) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < window->num_elements; i++) {
@@ -138,8 +160,9 @@ static int32_t calc_get_average_from_window (Window_TypeDef *window) {
 
 /**
  * @brief Стандартное отклонение значений окна.
- * @param window окно
- * @param mean_val среднее значение
+ * @param window Указатель на структуру Window_TypeDef, где хранится окно
+ * @param mean_val Значение арифметического среднего значения, рассчитанное по окну
+ * @return int32_t Значение стандартного отклонения, рассчитанное по окну
  */
 static int32_t calc_get_standard_deviation_from_window (Window_TypeDef *window, int32_t mean_val) {
     int64_t acc = 0;
@@ -190,7 +213,8 @@ static void calc_cc_step (int32_t measured_nA) {
 
 /**
  * @brief Выставить уставку текущего шага развёртки между границами окна напряжений.
- * @return false, если параметры не заданы, шаги исчерпаны или окно вырождено
+ * @retval true если уставка выставлена
+ * @retval false если параметры не заданы, шаги исчерпаны или окно вырождено
  */
 static bool calc_apply_setpoint_internal (void) {
     if (test_params == NULL) {
@@ -432,8 +456,9 @@ void calc_integrator_reset (void) {
  *          процессор кладёт в CCR таймера. Ограничение снизу нулём не даёт
  *          регулятору уйти в отрицательную область, сверху - выйти за
  *          безопасную скважность.
+ * @param measured_uV Значение напряжения, по которому нужно рассчитать шаг, мкВ
  */
-static void calc_voltage_integrator_step  (int32_t measured_uV) {
+static void calc_voltage_integrator_step (int32_t measured_uV) {
     if (!is_voltage_achieved && ((measured_uV >= voltage_lowth) && (measured_uV < voltage_highth))) {
         is_voltage_achieved = true;
     } else if (is_voltage_achieved && ((measured_uV < voltage_lowth) || (measured_uV >= voltage_highth))) {
@@ -501,4 +526,6 @@ void calc_control (void) {
 
 const CalcMetrics_TypeDef *calc_get_current_metrics (void) {
     return (const CalcMetrics_TypeDef *)&metrics;
-}/** @} */
+}
+
+/** @} */

@@ -1,4 +1,4 @@
-﻿#include "dma.h"
+#include "dma.h"
 #include "stm32f103xb.h"
 #include "stm32f1xx_ll_dma.h"
 #include "stm32f1xx_ll_bus.h"
@@ -11,8 +11,10 @@
  * @addtogroup CORE_DMA
  * @{
  */
-/** @brief CYCCNT начала ожидания. */
+
+/** @brief @c DWT->CYCCNT начала ожидания. */
 uint32_t start_tick_dma;
+
 /** @brief Время ожидания канала DMA, тактов ядра (500 мкс). */
 const uint32_t dma_delay_tick = 30000; // 500 мкс
 
@@ -24,7 +26,8 @@ static inline void dma_update_watchdog (void) {
 
 /**
  * @brief Проверить, не вышло ли время ожидания включения или выключения канала.
- * @return true, если время вышло
+ * @retval true если время вышло
+ * @retval false если время ещё есть
  */
 static inline bool dma_is_expired_watchdog (void) {
     uint32_t cur_tick = DWT->CYCCNT;
@@ -65,7 +68,6 @@ bool DMA1_SPI2RX_DeInit (void) {
     return (LL_DMA_DeInit(DMA1, LL_DMA_CHANNEL_4) == SUCCESS);
 }
 
-/** Данную функцию нужно применять только после DMA1_SPI2RX_Init */
 void DMA1_SPI2RX_AllowInterrupt (void) {
     LL_DMA_EnableIT_TC(DMA1, LL_DMA_CHANNEL_4);
     LL_DMA_EnableIT_TE(DMA1, LL_DMA_CHANNEL_4);
@@ -105,7 +107,6 @@ bool DMA1_SPI2TX_DeInit (void) {
     return (LL_DMA_DeInit(DMA1, LL_DMA_CHANNEL_5) == SUCCESS);
 }
 
-/** Данную функцию нужно применять только после DMA1_SPI2RX_Init */
 void DMA1_SPI2TX_AllowInterrupt (void) {
     LL_DMA_EnableIT_TC(DMA1, LL_DMA_CHANNEL_5);
     LL_DMA_EnableIT_TE(DMA1, LL_DMA_CHANNEL_5);
@@ -211,4 +212,6 @@ bool DMA1_SPI2TX_Stop (void) {
         exit_critsec();
         return false;
     }
-}/** @} */
+}
+
+/** @} */

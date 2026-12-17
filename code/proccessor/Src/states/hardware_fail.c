@@ -19,6 +19,7 @@
  * @addtogroup STATE_HARDWARE_FAIL
  * @{
  */
+
 void proccessor_hardwarefail_on_enter_default (void) {
     /*
      * Сюда попадаем и по AlertActive из TIM1_BRK, и из состояний, где
@@ -217,7 +218,12 @@ void proccessor_hardwarefail_on_exit_for_GDT (void) {
 
 
 
-/** @brief Среднее значение буфера. */
+/** 
+ * @brief Среднее значение буфера
+ * @param buf Указатель на массив знаковых слов
+ * @param num_el_buf Количество элементов массива
+ * @return int32_t Значение арифметического среднего значения, рассчитанное по буферу
+ */
 static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < num_el_buf; i++) {
@@ -227,7 +233,13 @@ static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
     return (int32_t)acc;
 }
 
-/** @brief Стандартное отклонение значений буфера. */
+/**
+ * @brief Стандартное отклонение значений буфера.
+ * @param buf Указатель на массив знаковых слов
+ * @param num_el_buf Количество элементов массива
+ * @param mean_val Значение арифметического среднего значения, рассчитанное по буферу
+ * @return int32_t Значение стандартного отклонения, рассчитанное по буферу
+ */
 static inline int32_t get_standard_deviation_from_buf (int32_t *buf, uint32_t num_el_buf, int32_t mean_val) {
     int64_t acc = 0;
     for (uint32_t i = 0; i < num_el_buf; i++) {
@@ -264,4 +276,6 @@ State proccessor_hardwarefail_handle_event_for_GDT (Event event) {
         case TestResultRecorded: return Commutation;
         default: return HardwareFail;
     }
-}/** @} */
+}
+
+/** @} */

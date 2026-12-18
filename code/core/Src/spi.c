@@ -17,6 +17,7 @@
  * @addtogroup CORE_SPI
  * @{
  */
+
 /**
  * @brief Неизменяемая часть настроек SPI2.
  * @details Лежит во Flash. Меняются только полярность, фаза и направление -
@@ -44,18 +45,22 @@ static const LL_SPI_InitTypeDef SPI2_InitTemplate = {
  *          рассчитывает застать шину готовой.
  */
 #define SPI2_DEFAULT_MODE (SPI01)
+
 /** @brief Направление обмена по умолчанию. */
 #define SPI2_DEFAULT_DIRECTION (SPI_FullDuplex)
 
 /** @brief Текущий режим SPI. */
 static uint8_t current_mode = (uint8_t)SPI2_DEFAULT_MODE;
+
 /** @brief Текущее направление обмена. */
 static uint8_t current_direction = (uint8_t)SPI2_DEFAULT_DIRECTION;
 
 /** @brief Занята ли шина. */
 static volatile bool captured = false;
+
 /** @brief Устройство-владелец шины. */
 static volatile SPIDevices holded_device = INA239;
+
 /** @brief Флаг владельца, взводимый по завершении обмена. */
 static volatile bool *signal = NULL;
 

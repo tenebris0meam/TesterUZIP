@@ -7,6 +7,7 @@
  * @{
  */
 
+ /// @cond
 const Multiplexer_TypeDef MUX_POS = {
     .Enable = &nMUX1_EN,
     .A = &MUX1_A,
@@ -14,18 +15,19 @@ const Multiplexer_TypeDef MUX_POS = {
     .C = &MUX1_C
 };
 
-/** @brief Разрешена ли работа плюсового мультиплексора. */
-static volatile bool operation_enable_pos = false;
-
-/** @brief Выбранная линия плюсового мультиплексора. */
-static volatile MUX_ActiveLine activeline_pos = ActiveLine1;
-
 const Multiplexer_TypeDef MUX_NEG = {
     .Enable = &nMUX2_EN,
     .A = &MUX2_A,
     .B = &MUX2_B,
     .C = &MUX2_C
 };
+/// @endcond
+
+/** @brief Разрешена ли работа плюсового мультиплексора. */
+static volatile bool operation_enable_pos = false;
+
+/** @brief Выбранная линия плюсового мультиплексора. */
+static volatile MUX_ActiveLine activeline_pos = ActiveLine1;
 
 /** @brief Разрешена ли работа минусового мультиплексора. */
 static volatile bool operation_enable_neg = false;

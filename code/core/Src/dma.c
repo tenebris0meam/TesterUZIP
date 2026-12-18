@@ -13,10 +13,10 @@
  */
 
 /** @brief @c DWT->CYCCNT начала ожидания. */
-uint32_t start_tick_dma;
+static uint32_t start_tick_dma;
 
 /** @brief Время ожидания канала DMA, тактов ядра (500 мкс). */
-const uint32_t dma_delay_tick = 30000; // 500 мкс
+static const uint32_t dma_delay_tick = 30000;
 
 /** @brief Запомнить момент начала ожидания. */
 static inline void dma_update_watchdog (void) {

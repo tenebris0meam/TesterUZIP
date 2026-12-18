@@ -13,17 +13,28 @@
 #include "stm32f1xx_ll_exti.h"
 #include "stm32f1xx_ll_tim.h"
 
+/**
+ * @addtogroup CORE_PWR 
+ * @{
+ */
+
 /* ------------------------------------------------------------------ */
 /* Внутренние переменные                                              */
 /* ------------------------------------------------------------------ */
-
+/// @cond
 volatile uint8_t cnt_minutes = 0;
-
+/// @endcond
 /* ------------------------------------------------------------------ */
 /* Вспомогательные функции                                            */
 /* ------------------------------------------------------------------ */
 
-/** Настроить EXTI для указанного пина на фронт (нажатие – низкий уровень) */
+/**
+ * @brief Настроить EXTI для указаного вывода МК
+ * @details Вывод настраивается на триггер по спаду и включается внешнее прерывание линии
+ * @param pin вывод @ref Pin_TypeDef
+ * @retval true пин успешно сконфигурирован, как EXTI
+ * @retval false если вывод указан неверно или при инициализации вывода, как EXTI, возникла ошибка
+ */
 static bool exti_config_pin (const Pin_TypeDef *pin) {
     uint32_t port_src;
     if (pin->port == GPIOA) {
@@ -69,19 +80,33 @@ static bool exti_config_pin (const Pin_TypeDef *pin) {
     return true;
 }
 
-/** Выключить дисплей (команда 0xAE – Display OFF для NT75451) */
+/**
+ * @brief Выключить дисплей 
+ * @note datasheet NT75451 стр.26, п.1
+ */
 static void lcd_display_off (void) {
-    lcd_command(0xAE); // см. документацию NT75451
+    lcd_command(0xAE); 
     return;
 }
 
-/** Включить дисплей обратно (команда 0xAF) */
+/**
+ * @brief Включить дисплей 
+ * @note datasheet NT75451 стр.26, п.1
+ */
 static void lcd_display_on (void) {
     lcd_command(0xAF);
     return;
 }
 
-/** Отключить периферию, которая не нужна во сне */
+/**
+ * @brief Отключить тактирование периферии для входа в сон
+ * @details Отключается тактирование для: 
+ *          - `AFIO`
+ *          - `GPIOA`, `GPIOB`
+ *          - `TIM1`, `TIM2`, `TIM3`, `TIM4`
+ *          - `SPI2`
+ *          - `DMA1`
+ */
 static void disable_peripherals (void) {
     LL_APB2_GRP1_DisableClock(LL_APB2_GRP1_PERIPH_AFIO);
     LL_APB2_GRP1_DisableClock(LL_APB2_GRP1_PERIPH_GPIOA);
@@ -95,7 +120,15 @@ static void disable_peripherals (void) {
     return;
 }
 
-/** Восстановить периферию после пробуждения */
+/**
+ * @brief Восстановить тактирование периферии после пробуждения
+ * @details Включается тактирование для: 
+ *          - `AFIO`
+ *          - `GPIOB` (`GPIOA` включается в `enter_stop_mode()`)
+ *          - `TIM1`, `TIM2`, `TIM3`, `TIM4`
+ *          - `SPI2`
+ *          - `DMA1`
+ */
 static void enable_peripherals (void) {
     LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_AFIO);
     LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_GPIOB);
@@ -108,6 +141,14 @@ static void enable_peripherals (void) {
     return;
 }
 
+/**
+ * @brief Очистить все pending-флаги
+ * @details Очищаются флаги: 
+ *          - EXTI линий 0..3
+ *          - TIM1 BRK аппаратная остановка
+ *          - TIM2/3/4 обновление
+ *          - DMA1 общий флаг прерывания на каналах 4 и 5
+ */
 static void clear_pending_flags (void) {
     LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_0);
     LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_1);
@@ -122,6 +163,11 @@ static void clear_pending_flags (void) {
     return;
 }
 
+/**
+ * @brief Отпущены ли кнопки
+ * @retval true если все кнопки отпущены
+ * @retval false если хотя бы одна кнопка нажата
+ */
 static inline bool is_buttons_released (void) {
     return (Pin_Get_State(&BUTTON_UP) && 
             Pin_Get_State(&BUTTON_REJECT) && 
@@ -129,6 +175,12 @@ static inline bool is_buttons_released (void) {
             Pin_Get_State(&BUTTON_ACCEPT));
 }
 
+/**
+ * @brief Обработчик входа и выхода из сна
+ * @details используется инструкция __WFI(), МК просыпается от любого прерывания
+ *          поэтому используется enter_critsec(), чтобы выключить все прерывания
+ * @note в функции реализована процедура ожидания момента, когда все кнопки будут опущены
+ */
 static void enter_stop_mode (void) {
     // гарантируем тактирование PWR
     LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
@@ -229,3 +281,5 @@ void power_manager_tick (void) {
     }
     return;
 }
+
+/** @} */

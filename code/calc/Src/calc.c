@@ -57,7 +57,9 @@ typedef struct {
     int32_t integral; /**< Накопленное значение; скважность в миллионных долях (ppm) */
 } IntegratorTypeDef;
 
+/// @cond
 volatile bool have_new_data = false;
+/// @endcond
 
 /** @brief Состояние интегратора напряжения. */
 static IntegratorTypeDef integrator = { 0 };

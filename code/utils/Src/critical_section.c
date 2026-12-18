@@ -5,6 +5,8 @@
  * @{
  */
 
+/// @cond
 volatile uint32_t mask;
+/// @endcond
 
 /** @} */

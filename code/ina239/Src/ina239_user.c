@@ -12,15 +12,15 @@
 #define REQ_SIZE (INA239_FRAME_SIZE)
 
 /** @brief Единственный хэндл INA239. */
-INA239_Handle_t ina239 = { 0 };
+static INA239_Handle_t ina239 = { 0 };
 
+/// @cond
 const uint32_t request_size = REQ_SIZE;
 const uint8_t request_vbus_and_current[REQ_SIZE] = { 0x15, 0x00, 0x00, 0x11, 0x00, 0x00 };
 volatile uint32_t answer_size;
 volatile uint8_t answer_vbus_and_current[REQ_SIZE];
 const uint32_t request_timeout = 1;
-
-
+/// @endcond
 
 INA239_Handle_t *INA239_GetInstance (void) {
     return &ina239;

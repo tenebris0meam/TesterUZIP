@@ -33,6 +33,7 @@
  * @{
  */
 
+/// @cond
 const Screen_TypeDef screens[ScreenCount] = {
     [ScreenHello] = {
         .on_enter = screen_hello_on_enter,
@@ -149,6 +150,7 @@ uint8_t workspace_width_in_px = 0;
 uint8_t workspace_height_in_px = 0;
 uint8_t workspace_width_in_chars = 0;
 uint8_t workspace_height_in_chars = 0;
+/// @endcond
 
 const char *screen_interface_name (Param_Connector interface_id) {
     switch (interface_id) {

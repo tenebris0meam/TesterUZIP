@@ -156,4 +156,5 @@ void lcd_command (uint8_t cmd) {
     lcd_finish();
     return;
 }
+
 /** @} */

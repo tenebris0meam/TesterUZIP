@@ -212,7 +212,10 @@ void SysTick_Handler (void) {
 
 /* USER CODE BEGIN 1 */
 /**
- * @brief Аппаратная авария: Break TIM1 по ALERT INA239. Запрещает собственное прерывание, мгновенно размыкает коммутацию (commutator_forcedeny_commutation()) и поднимает ::AlertActive поверх любого события.
+ * @brief Аппаратная авария: Break TIM1 по ALERT INA239
+ * @details - Запрещает собственное прерывание 
+ * 			- мгновенно размыкает коммутацию (commutator_forcedeny_commutation())
+ * 			- поднимает State::AlertActive поверх любого события.
  * @ingroup FAULT_HANDLING
  */
 void TIM1_BRK_IRQHandler (void) {
@@ -236,7 +239,10 @@ void TIM1_BRK_IRQHandler (void) {
 	return;
 }
 
-/** @brief Запрос измерения у INA239 по периоду TIM3: берёт шину SPI2 и запускает обмен по DMA; если шина занята, такт пропускается. */
+/** 
+ * @brief Запрос измерения у INA239 по периоду TIM3
+ * @details Берёт шину SPI2 и запускает обмен по DMA; если шина занята, такт пропускается. 
+ */
 void TIM3_IRQHandler (void) {
 	/* сбрасываем флаг обновления таймера */
 	LL_TIM_ClearFlag_UPDATE(TIM3);

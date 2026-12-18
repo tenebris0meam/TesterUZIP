@@ -10,7 +10,7 @@ project(tester-uzip C CXX ASM)
 # Пути к проекту и библиотеке
 # ===========================
 set(WORKSPACE_PATH     "${CMAKE_CURRENT_SOURCE_DIR}/..")
-set(PROJ_ROOT          "${WORKSPACE_PATH}/tester-uzip")
+set(PROJ_ROOT          "${CMAKE_CURRENT_LIST_DIR}")
 set(STM32CUBE_DRIVERS  "${WORKSPACE_PATH}/STM32CubeF1")
 
 

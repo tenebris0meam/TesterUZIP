@@ -7,6 +7,7 @@
  * @{
  */
 
+/// @cond
 const Font_TypeDef cgxyz = { 
     .width_px = 6, 
     .height_px = 8, 
@@ -20,5 +21,6 @@ const Font_TypeDef jetbrains = {
     .font_cyr = JetBrains_Mono7x13_Cyrilic, 
     .font_lat = JetBrains_Mono7x13_Latin
 };
+/// @endcond
 
 /** @} */

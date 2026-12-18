@@ -9,6 +9,7 @@
  * @{
  */
 
+/// @cond
 const Commutator_TypeDef commutator = {
     .probe_ctrl = ProbeEnable,
     .eth_ctrl = RJ45Enable, 
@@ -17,6 +18,7 @@ const Commutator_TypeDef commutator = {
     .PE_positive_ctrl = RJ45Shield_Pos, 
     .PE_negative_ctrl = RJ45Shield_Neg, 
 };
+/// @endcond
 
 /** @brief Активный разъём. */
 static volatile Param_Connector active_interface;

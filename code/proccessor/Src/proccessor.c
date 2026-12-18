@@ -70,8 +70,7 @@
 /** @brief Номера выводов в конфигурации: 0..8, что соответствует ActiveLine_1..9. */
 #define PROCCESSOR_PINS_NUM (9U)
 
-
-
+/// @cond
 FiniteStateMachine proccessor[State_Count] = {
     [Idle_Setting] = {
         .on_enter = proccessor_idle_on_enter, 
@@ -144,12 +143,12 @@ FiniteStateMachine proccessor[State_Count] = {
     }
 };
 
+volatile Event current_event = Event_Count;
+volatile TypeFail typefail = NoFail;
+/// @endcond
+
 /** @brief Текущее состояние автомата. */
 static State current_state = State_Count;
-volatile Event current_event = Event_Count;
-
-volatile TypeFail typefail = NoFail;
-
 
 Commutator_ActiveLine proccessor_line_from_pin (uint8_t pin) {
     if (pin >= PROCCESSOR_PINS_NUM) {

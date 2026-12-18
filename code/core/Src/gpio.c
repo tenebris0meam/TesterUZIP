@@ -11,6 +11,7 @@
  * @{
  */
 
+/// @cond
 const Pin_TypeDef BUZZER = { .port = BUZZER_GPIO_Port, .pin = BUZZER_GPIO_Pin };
 const Pin_TypeDef nCS_MON = { .port = nCS_MON_GPIO_Port, .pin = nCS_MON_GPIO_Pin };
 const Pin_TypeDef nALERT = { .port = nALERT_GPIO_Port, .pin = nALERT_GPIO_Pin };
@@ -35,6 +36,7 @@ const Pin_TypeDef BUTTON_UP = { .port = BUTTON_UP_GPIO_Port, .pin = BUTTON_UP_GP
 const Pin_TypeDef BUTTON_DOWN = { .port = BUTTON_DOWN_GPIO_Port, .pin = BUTTON_DOWN_GPIO_Pin };
 const Pin_TypeDef BUTTON_REJECT = { .port = BUTTON_REJECT_GPIO_Port, .pin = BUTTON_REJECT_GPIO_Pin };
 const Pin_TypeDef BUTTON_ACCEPT = { .port = BUTTON_ACCEPT_GPIO_Port, .pin = BUTTON_ACCEPT_GPIO_Pin };
+/// @endcond
 
 bool GPIO_Init (void) {
     /* Включаем тактирвание портов A и B */

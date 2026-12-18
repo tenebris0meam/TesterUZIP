@@ -7,10 +7,11 @@
  * @{
  */
 
+/// @cond
 Cursor_TypeDef cursor = { 0 };
-
 OptionRect_TypeDef *options_strg = 0;
 uint8_t options_amount = 0;
+/// @endcond
 
 bool options_init (uint8_t start_x_px, 
                    uint8_t start_y_px, 

@@ -35,9 +35,11 @@
  */
 static bool data_was = false; 
 
+/// @cond
 int32_t voltage_max_uV = 0;
 int32_t voltage_max_buf[MAX_TESTS_FOR_ONE_GDT] = { 0 };
 volatile uint8_t test_id = 0;
+/// @endcond
 
 /**
  * @brief Перестали ли приходить кадры INA239 (порядка 1000 периодов опроса).

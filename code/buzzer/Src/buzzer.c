@@ -10,10 +10,12 @@
  * @{
  */
 
+/// @cond
 const Buzzer_TypeDef buzzer = {
     .pin = &BUZZER,
     .beep_time_ms = 100,
 };
+/// @endcond
 
 /** @brief Звучит ли сигнал сейчас. */
 static volatile bool beep_in_operation = false;

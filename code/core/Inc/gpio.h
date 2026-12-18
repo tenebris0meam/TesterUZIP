@@ -59,8 +59,8 @@ extern const Pin_TypeDef BUTTON_ACCEPT;  ///< Кнопка Accept.
 
 /**
  * @brief Установить уровень на выводе.
- * @param pin вывод
- * @param state true - высокий уровень
+ * @param pin вывод @ref Pin_TypeDef
+ * @param state новое состояние на выводе
  */
 static inline void Pin_Set_State (const Pin_TypeDef *pin, bool state) {
     return (state ? 
@@ -70,8 +70,9 @@ static inline void Pin_Set_State (const Pin_TypeDef *pin, bool state) {
 
 /**
  * @brief Прочитать уровень на выводе.
- * @param pin вывод
- * @return true при высоком уровне
+ * @param pin вывод @ref Pin_TypeDef
+ * @retval true при высоком уровне
+ * @retval false при низком уровне
  */
 static inline bool Pin_Get_State (const Pin_TypeDef *pin) {
     return (bool)LL_GPIO_IsInputPinSet(pin->port, pin->pin);

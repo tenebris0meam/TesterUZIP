@@ -14,6 +14,7 @@
  * @{
  */
 
+/// @cond
 TestConfig_TypeDef test_config = { 
     .series_id = UINT8_MAX,
     .group_id = UINT8_MAX,
@@ -23,6 +24,7 @@ TestConfig_TypeDef test_config = {
 TestConfig_TypeDef test_config_dirty = { 0 };
 TestRuntime_TypeDef test_runtime = { 0 };
 TestResult_TypeDef *test_results;
+/// @endcond
 
 /** 
  * @brief Получить позицию очередной невыполненной проверки

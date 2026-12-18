@@ -1,4 +1,4 @@
-﻿flowchart TB
+flowchart TB
     INIT_STR["Инициализация структуры INA239_Handle_t"] --> CHECK["Проверка наличия связи по SPI - проверка Device ID"]
     CHECK --> RESET["Программный сброс до заведомо известного состояния"]
     RESET --> DELAY["Задержка на сброс, 1 мс"]

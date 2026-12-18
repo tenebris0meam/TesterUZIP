@@ -1,4 +1,4 @@
-﻿#include "states/hardware_fail.h"
+#include "states/hardware_fail.h"
 #include "calc.h"
 #include "display.h"
 #include "buzzer.h"

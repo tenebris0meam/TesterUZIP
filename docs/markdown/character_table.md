@@ -1,4 +1,4 @@
-﻿
+
 # Таблица символов LCDFont7x14
 
 Сгенерирована с помощью GLCD Font Creator v.1.2.0 на основе шрифта JetBrains Mono 9. 

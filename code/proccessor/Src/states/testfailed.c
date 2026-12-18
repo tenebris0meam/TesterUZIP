@@ -1,4 +1,4 @@
-﻿#include "states/testfailed.h"
+#include "states/testfailed.h"
 #include "model.h"
 #include "input_events.h"
 

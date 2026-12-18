@@ -1,4 +1,4 @@
-﻿\page architecture Архитектура
+\page architecture Архитектура
 
 1. \subpage startup  
 2. \subpage main_loop  

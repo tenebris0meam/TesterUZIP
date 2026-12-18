@@ -1,4 +1,4 @@
-﻿#include "states/commutation.h"
+#include "states/commutation.h"
 #include "commutator.h"
 #include "display.h"
 #include "params.h"

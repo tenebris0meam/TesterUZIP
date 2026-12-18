@@ -1,4 +1,4 @@
-﻿#ifndef MEDIAN_FILTER_H_
+#ifndef MEDIAN_FILTER_H_
 #define MEDIAN_FILTER_H_
 
 #include <stdint.h>

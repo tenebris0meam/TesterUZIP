@@ -1,4 +1,4 @@
-﻿#include "states/testsequence_complete.h"
+#include "states/testsequence_complete.h"
 #include "display.h"
 #include "input_events.h"
 #include "buzzer.h"

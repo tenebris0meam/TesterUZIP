@@ -1,4 +1,4 @@
-﻿flowchart TB
+flowchart TB
     CLOCK["Включение тактирования TIM1"] --> CONF_INP["Конфигурация входа BKIN"]
     CONF_INP --> CONF_OUT["Конфигурация выхода, как push-pull для задания безопасного логического уровня"]
     CONF_OUT --> CONF_TIM["Конфигурация TIM1 на PWM1 - правая пила, счёт вверх, активный при CNT < CCR1"]

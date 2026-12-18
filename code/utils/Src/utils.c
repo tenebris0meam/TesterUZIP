@@ -1,4 +1,4 @@
-﻿#include "utils.h"
+#include "utils.h"
 #include "ina239.h"
 #include <stdint.h>
 

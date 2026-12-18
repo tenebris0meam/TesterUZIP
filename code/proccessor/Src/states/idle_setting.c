@@ -1,4 +1,4 @@
-﻿#include "states/idle_setting.h"
+#include "states/idle_setting.h"
 #include "calc.h"
 #include "keyboard.h"
 #include "model.h"

@@ -1,4 +1,4 @@
-﻿#include "spi.h"
+#include "spi.h"
 #include "lcd.h"
 #include "delay.h"
 #include "gpio.h"

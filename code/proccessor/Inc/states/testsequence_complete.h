@@ -1,4 +1,4 @@
-﻿#ifndef TESTSEQUENCE_COMPLETE_H_
+#ifndef TESTSEQUENCE_COMPLETE_H_
 #define TESTSEQUENCE_COMPLETE_H_
 
 #include "proccessor.h"

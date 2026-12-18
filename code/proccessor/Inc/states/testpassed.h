@@ -1,4 +1,4 @@
-﻿#ifndef TESTPASSED_H_
+#ifndef TESTPASSED_H_
 #define TESTPASSED_H_
 
 #include "proccessor.h"

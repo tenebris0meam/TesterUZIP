@@ -1,4 +1,4 @@
-﻿#include "screens/screen_testrunning.h"
+#include "screens/screen_testrunning.h"
 #include "input_events.h"
 #include "proccessor.h"
 #include "screens.h"

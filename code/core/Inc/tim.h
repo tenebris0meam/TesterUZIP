@@ -24,7 +24,6 @@
  * @details ШИМ 50 кГц на PA8 (канал 1) и вход аварийной остановки BKIN на PB12 (ALERT INA239). 
  *          Выход остаётся отключённым и в низком уровне до TIM1_Start_PWM().
  * @return false при ошибке инициализации
- * @mermaidfile tim1_init.mmd "Блок-схема инициализации TIM1"
  */
 bool TIM1_Init (void);
 
@@ -62,7 +61,6 @@ bool TIM1_set_PWM_frequency (uint32_t new_PWM_freq);
 /**
  * @brief Настроить TIM3 (счёт 1 МГц) как источник периодических запросов к INA239. Счёт не запускается.
  * @return false при ошибке инициализации
- * @mermaidfile tim_basic_init.mmd "Блок-схема инициализации TIM3"
  */
 bool TIM3_Init (void);
 
@@ -81,7 +79,6 @@ void TIM3_Change_Update_Time (uint32_t new_update_time_us);
 /**
  * @brief Настроить TIM4 как таймер опроса клавиатуры с периодом ::POLL_PERIOD_MS. Счёт не запускается.
  * @return false при ошибке инициализации
- * @mermaidfile tim_basic_init.mmd "Блок-схема инициализации TIM4"
  */
 bool TIM4_Init (void);
 
@@ -94,7 +91,6 @@ void TIM4_Stop (void);
 /**
  * @brief Настроить TIM2 как таймер активности с периодом 1 минута. Счёт не запускается.
  * @return false при ошибке инициализации
- * @mermaidfile tim_basic_init.mmd "Блок-схема инициализации TIM2"
  */
 bool TIM2_Init (void);
 

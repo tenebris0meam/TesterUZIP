@@ -1,3 +1,8 @@
+/**
+ * @file idle_setting.c
+ * @brief Функции состояния ::Idle_Setting
+ */
+ 
 #include "states/idle_setting.h"
 #include "calc.h"
 #include "keyboard.h"

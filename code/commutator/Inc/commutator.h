@@ -1,3 +1,7 @@
+/**
+ * @file commutator.h
+ * @brief Модуль коммутатора
+ */
 #ifndef COMMUTATOR_H_
 #define COMMUTATOR_H_
 
@@ -76,7 +80,7 @@ void commutator_set_active_line (Commutator_ActiveLine new_line,
  *          только линии 1 и 2, у K1 - с 1 по 5. Процессор обязан
  *          убедиться, что коммутация в самом деле собрана, до того как подаст
  *          высокое напряжение, - для этого и нужен этот доступ.
- * @param line_type полюс: плюс или минус
+ * @param line_type полюс: плюс или минус @ref Commutator_LineType
  * @return Commutator_ActiveLine номер линии, которая подключена к указанному полюсу
  */
 Commutator_ActiveLine commutator_get_active_line (enum Commutator_LineType line_type);

@@ -1,3 +1,8 @@
+/**
+ * @file cursor.c
+ * @brief Функции курсора
+ */
+
 #include "cursor.h"
 #include "framebuffer.h"
 #include <stdlib.h>

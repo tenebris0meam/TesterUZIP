@@ -1,3 +1,8 @@
+/**
+ * @file commutation.h
+ * @brief Заголовочный файл функций состояния ::Commutation
+ */
+
 #ifndef COMMUTATION_H_
 #define COMMUTATION_H_
 
@@ -15,36 +20,36 @@
  */
 
 /** 
- * @brief Вход в State::Commutation для проверки прибора
+ * @brief Вход в ::Commutation для проверки прибора
  * @details Включает обновление экрана, готовит линии (proccessor_setup_lines()) и замыкает коммутацию
- *          если проверок нет - поднимает Event::TestSequenceFinished. 
+ *          если проверок нет - поднимает ::TestSequenceFinished. 
  * @note Если проверку выполнить нельзя, засчитывает её проваленной без подачи напряжения
  */
 void proccessor_commutation_on_enter_checkdevice (void);
 
 /** 
- * @brief Вход в State::Commutation для ручных режимов (только TESTER_MODES)
+ * @brief Вход в ::Commutation для ручных режимов (только TESTER_MODES)
  * @details Активный разъём - щупы, коммутация замыкается
  */
 void proccessor_commutation_on_enter_probe (void);
 
 /** 
- * @brief Выход из State::Commutation
+ * @brief Выход из ::Commutation
  * @note Приостанавливает обновление экрана на время генерации
  */
 void proccessor_commutation_on_exit (void);
 
 /**
- * @brief Рутина состояния State::Commutation
- * @note Каждый проход поднимает Event::CommutationComplete. */
+ * @brief Рутина состояния ::Commutation
+ * @note Каждый проход поднимает ::CommutationComplete. */
 void proccessor_commutation_proccess_default (void);
 
 /**
- * @brief Разобрать новое событие в состоянии State::Commutation
- * @details Event::CommutationComplete ведёт в Generation (для щупов - в MultiPoleWaitAlert, для разрядника только на первом пуске); 
- *          Event::TestSequenceFinished - в TestSequenceComplete;
- *          Event::ReturnToIdle и Event::TestDeniedByUser размыкают коммутацию и ведут в Idle_Setting;
- *          Event::AlertActive - в HardwareFail.
+ * @brief Разобрать новое событие в состоянии ::Commutation
+ * @details ::CommutationComplete ведёт в Generation (для щупов - в MultiPoleWaitAlert, для разрядника только на первом пуске); 
+ *          ::TestSequenceFinished - в TestSequenceComplete;
+ *          ::ReturnToIdle и ::TestDeniedByUser размыкают коммутацию и ведут в Idle_Setting;
+ *          ::AlertActive - в HardwareFail.
  * @param event текущее состояние для разбора
  * @return State следующее состояние; текущее, если переход не нужен
  */

@@ -1,3 +1,8 @@
+/**
+ * @file multi_pole_test.h
+ * @brief Заголовочный файл функций для многополюсного теста
+ */
+
 #ifndef MULTI_POLE_TEST_H_
 #define MULTI_POLE_TEST_H_
 

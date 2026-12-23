@@ -1,3 +1,8 @@
+/**
+ * @file fonts.c
+ * @brief Шрифты
+ */
+ 
 #include "fonts.h"
 #include "CGXYZLCD6x8.h"
 #include "LCDFont7x14.h"

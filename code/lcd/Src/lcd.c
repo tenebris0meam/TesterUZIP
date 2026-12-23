@@ -1,3 +1,8 @@
+/**
+ * @file lcd.c
+ * @brief Функции драйвера контроллера NT75451
+ */
+
 #include "spi.h"
 #include "lcd.h"
 #include "delay.h"
@@ -21,13 +26,13 @@ static inline void lcd_deselect (void) {
     return;
 }
 
-/** @brief LCD_ADDR0 = 0: дальше идёт команда. */
+/** @brief ::LCD_ADDR0 = 0: дальше идёт команда. */
 static inline void lcd_mode_command (void) {
     Pin_Set_State(&LCD_ADDR0, false);
     return;
 }
 
-/** @brief LCD_ADDR0 = 1: дальше идут данные. */
+/** @brief ::LCD_ADDR0 = 1: дальше идут данные. */
 static inline void lcd_mode_data (void) {
     Pin_Set_State(&LCD_ADDR0, true);
     return;

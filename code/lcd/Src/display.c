@@ -1,3 +1,8 @@
+/**
+ * @file display.c
+ * @brief Функции модуля дисплея
+ */
+ 
 #include "display.h"
 #include "cursor.h"
 #include "framebuffer.h"
@@ -84,7 +89,7 @@ static void display_proccess_input (void) {
     return;
 }
 
-/** @brief Вызвать on_exit предыдущего и on_enter текущего экрана. */
+/** @brief Вызвать Screen_TypeDef::on_exit предыдущего и Screen_TypeDef::on_enter текущего экрана. */
 static void display_refresh (void) {
     if (screens[previous_screen].on_exit) {
         screens[previous_screen].on_exit();

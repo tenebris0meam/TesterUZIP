@@ -1,3 +1,7 @@
+/**
+ * @file commutator.c
+ * @brief Функции модуля коммутатора
+ */
 #include "commutator.h"
 #include "mux.h"
 #include "params.h"

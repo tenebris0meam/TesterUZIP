@@ -1,3 +1,7 @@
+/**
+ * @file configurator.c
+ * @brief Функции модуля конфигуратора
+ */
 #include "configurator.h"
 #include "params.h"
 

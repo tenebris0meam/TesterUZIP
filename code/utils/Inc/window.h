@@ -1,3 +1,7 @@
+/**
+ * @file window.h
+ * @brief Заголовочный файл функций оконного буфера
+ */
 #ifndef MEDIAN_FILTER_H_
 #define MEDIAN_FILTER_H_
 

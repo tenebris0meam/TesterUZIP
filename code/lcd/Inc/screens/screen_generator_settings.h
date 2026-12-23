@@ -1,3 +1,8 @@
+/**
+ * @file screen_generator_settings.h
+ * @brief Заголовочный файл функций экрана ::ScreenGeneratorSettings
+ */
+ 
 #ifndef SCREEN_GENERATOR_SETTINGS_H_
 #define SCREEN_GENERATOR_SETTINGS_H_
 
@@ -11,14 +16,14 @@
 /** @brief Загрузить текущую уставку и выбрать старший разряд. */
 void screen_generator_settings_on_enter(void);
 
-/** @brief Вызывается при уходе с экрана «Настройка генератора». */
+/** @brief Вызывается при уходе с экрана ::ScreenGeneratorSettings. */
 void screen_generator_settings_on_exit(void);
 
-/** @brief Рисует экран «Настройка генератора»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenGeneratorSettings; вызывается для каждой полосы кадра. */
 void screen_generator_settings_render(void);
 
 /**
- * @brief Разбирает событие ввода на экране «Настройка генератора». 
+ * @brief Разбирает событие ввода на экране ::ScreenGeneratorSettings. 
  * @details Prev/Next меняют выбранный разряд уставки
  *          Enter переходит к следующему разряду, а после последнего применяет уставку; 
  *          Cancel возвращает в главный экран.

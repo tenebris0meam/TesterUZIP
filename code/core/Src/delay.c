@@ -1,3 +1,7 @@
+/**
+ * @file delay.c
+ * @brief Функции управления задержками
+ */
 #include "stm32f103xb.h"
 #include "delay.h"
 
@@ -9,9 +13,9 @@
 /** @brief Число задач отсчёта времени. */
 #define DELAY_MAX_TASKS (32)
 
-/** @brief Задача отсчёта времени по счётчику тактов DWT->CYCCNT. */
+/** @brief Задача отсчёта времени по счётчику тактов `DWT->CYCCNT`. */
 typedef struct {
-    uint32_t register_time;  /**< Значение CYCCNT в момент регистрации */
+    uint32_t register_time;  /**< Значение `DWT->CYCCNT` в момент регистрации */
     uint32_t requested_delay;  /**< Задержка, тактов ядра */
     bool is_expired;  /**< Задача свободна или время вышло */
 } DelayTask;

@@ -2,26 +2,26 @@
  * @file spi.h
  * @brief Контроллер разделяемой шины SPI2.
  *
- * @details На шине три ведомых: INA239 (измерение, обмен по DMA из
+ * @details На шине два ведомых: INA239 (измерение, обмен по DMA из
  *          прерывания TIM3), экран NT75451 (кадр из главного цикла).
  *
  *          ПРАВИЛА, на которых всё держится:
  *
  *          1. Дверь к шине одна. Кто бы ни обращался к SPI2 - через DMA или
- *             побайтно - он сначала берёт шину через capture(), а в конце
- *             отдаёт через release(). Второго пути нет.
- *          2. capture() атомарен относительно прерываний и НЕ отбирает шину
+ *             побайтно - он сначала берёт шину через SPIController_TypeDef::capture, а в конце
+ *             отдаёт через SPIController_TypeDef::release. Второго пути нет.
+ *          2. SPIController_TypeDef::capture атомарен относительно прерываний и НЕ отбирает шину
  *             у текущего владельца. Занято - значит занято.
- *          3. capture() сам настраивает шину под запрошенное устройство:
+ *          3. SPIController_TypeDef::capture сам настраивает шину под запрошенное устройство:
  *             режим CPOL/CPHA и направление обмена.
  *          4. Из прерывания шину не ждут. Занято - пропускаем такт и выходим.
- *             Ожидание wait_done() - только для главного цикла.
+ *             Ожидание SPIController_TypeDef::wait_done - только для главного цикла.
  *          5. Между транзакциями SPI2 остаётся ВКЛЮЧЁННЫМ и настроенным на
  *             INA239: синхронный обмен идёт без DMA и застаёт шину готовой.
  *          6. В обработчике прерывания НЕ ждут опустошения сдвигового
  *             регистра. Обработчик DMA только отмечает, что байты выложены,
- *             и взводит signal. Кто именно доводит обмен до конца - зависит
- *             от устройства, см. SPI2_Release_Policy.
+ *             и взводит `signal`. Кто именно доводит обмен до конца - зависит
+ *             от устройства, см. @ref SPI2_Release_Policy.
  */
 
 #ifndef SPI_H
@@ -91,7 +91,7 @@ typedef enum {
     /**
      * Полудуплекс на передачу: после прерывания DMA последний байт ещё в
      * сдвиговом регистре. Обработчик только отмечает завершение, а шину
-     * доводит и отпускает владелец из главного цикла через wait_done().
+     * доводит и отпускает владелец из главного цикла через SPIController_TypeDef::wait_done.
      */
     SPI2_ReleaseByOwner
 } SPI2_Release_Policy;
@@ -102,8 +102,8 @@ typedef struct {
      * @brief Взять шину атомарно, не отбирая её у владельца.
      * @param requested_device устройство, под которое настраивается шина
      * @return SPIController_Status статус контроллера шины SPI
-     * @retval SPIController_Status::SPICtrlStatus_Allow шина успешно захвачена
-     * @retval SPIController_Status::SPICtrlStatus_Deny контроллер отклонил
+     * @retval ::SPICtrlStatus_Allow шина успешно захвачена
+     * @retval ::SPICtrlStatus_Deny контроллер отклонил
      */
     SPIController_Status (*capture) (SPIDevices dev);
 
@@ -118,8 +118,8 @@ typedef struct {
      * @param anssize размер буфера для приёма ответа
      * @param timeout не используется
      * @return SPIController_Status статус выполнения операции
-     * @retval SPIController_Status::SPICtrlStatus_Allow DMA-запрос успешно передан
-     * @retval SPIController_Status::SPICtrlStatus_Deny 
+     * @retval ::SPICtrlStatus_Allow DMA-запрос успешно передан
+     * @retval ::SPICtrlStatus_Deny 
      *         - указатель на данные для передачи нулевой или имеет нулевую длину
      *         - указатель на буфер приёма нулевой или имеет нулевую длину
      *         - инициализация каналов 4 или 5 DMA контроллера завершилась с ошибкой
@@ -144,7 +144,7 @@ typedef struct {
 
     /** 
      * @brief Отдать время последнего взведения флага
-     * @return uint32_t значение регистра @c DWT->CYCCNT в момент последнего взведения флага
+     * @return uint32_t значение регистра `DWT->CYCCNT` в момент последнего взведения флага
      */
     uint32_t (*get_last_signalize_time) (void);
 
@@ -165,8 +165,8 @@ typedef struct {
      * @brief Дождаться конца обмена, довести его и отпустить шину.
      * @warning ТОЛЬКО из главного цикла: ожидание разбудит прерывание.
      * @param timeout_ms количество миллисекунд, которое можно ждать
-     * @retval SPICtrlStatus_Allow обмен завершён, шина отпущена
-     * @retval SPICtrlStatus_Timeout не дождались; шина отпущена принудительно
+     * @retval ::SPICtrlStatus_Allow обмен завершён, шина отпущена
+     * @retval ::SPICtrlStatus_Timeout не дождались; шина отпущена принудительно
      */
     SPIController_Status (*wait_done) (uint32_t timeout_ms);
 } SPIController_TypeDef;

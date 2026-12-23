@@ -1,3 +1,8 @@
+/**
+ * @file fonts.h
+ * @brief Заголовочный файл шрифтов
+ */
+ 
 #ifndef FONTS_H_
 #define FONTS_H_
 

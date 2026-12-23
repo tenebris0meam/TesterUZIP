@@ -1,3 +1,7 @@
+/**
+ * @file buzzer.c
+ * @brief Функции модуля звукового сигнала
+ */
 #include "buzzer.h"
 #include "delay.h"
 #include "keyboard.h"

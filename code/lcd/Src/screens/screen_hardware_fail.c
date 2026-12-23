@@ -1,3 +1,8 @@
+/**
+ * @file screen_hardware_fail.c
+ * @brief Функции экрана ::ScreenHardwareFail
+ */
+ 
 #include "screens/screen_hardware_fail.h"
 #include "fonts.h"
 #include "framebuffer.h"

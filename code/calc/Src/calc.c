@@ -1,3 +1,7 @@
+/**
+ * @file calc.c
+ * @brief Функции модуля вычислений 
+ */
 #include "calc.h"
 #include "critical_section.h"
 #include "delay.h"
@@ -26,7 +30,7 @@
 #define CALC_WINDOW_LENGTH_POWER2 (2)
 
 /** @brief Предельная скорость нарастания уставки, мкВ/с (500 В/с с учётом делителя). */
-#define CALC_DERIVATIVE_VOLTAGE_MAX (68807339LL) // 500 V/s с учётом делителя напряжения
+#define CALC_DERIVATIVE_VOLTAGE_MAX (68807339LL)
 
 /** @brief Сторожевой таймер шага уставки, мс. */
 #define CALC_SWEEP_TIMEOUT_MS (3000U)
@@ -38,10 +42,10 @@
 #define CALC_nA_TO_PPM(error_nA) ((error_nA) * 2)
 
 /** @brief Ток входа в режим стабилизации тока, нА (0.1 мА). */
-#define CALC_CC_ENTER_nA (100000L) // 0.1 мА
+#define CALC_CC_ENTER_nA (100000L)
 
 /** @brief Таймаут режима стабилизации тока, мс. */
-#define CALC_CC_TIMEOUT_MS (3000U) // 3 с
+#define CALC_CC_TIMEOUT_MS (3000U)
 
 /** @brief Какое значение извлекать из кадра INA239. */
 typedef enum {
@@ -53,7 +57,7 @@ typedef enum {
 typedef struct {
     uint32_t target_voltage_uV;  /**< Уставка после делителя, мкВ */
     uint32_t ramp_voltage_uV;  /**< Текущее значение рампы уставки, мкВ */
-    uint32_t start_time_integral;  /**< CYCCNT предыдущего шага интегратора */
+    uint32_t start_time_integral;  /**< `DWT->CYCCNT` предыдущего шага интегратора */
     int32_t integral; /**< Накопленное значение; скважность в миллионных долях (ppm) */
 } IntegratorTypeDef;
 
@@ -116,7 +120,7 @@ static uint32_t cc_enter_time = 0;
 /**
  * @brief Снимок кадра ответа INA239.
  * @details Читать answer_vbus_and_current напрямую нельзя: DMA переписывает
- *          его каждые 2*T_conv по прерыванию TIM3, и между чтением напряжения
+ *          его каждые \f$2T_{conv}\f$ по прерыванию TIM3, и между чтением напряжения
  *          и чтением тока может прийти новый кадр. Тогда регулятор получит
  *          напряжение из одного измерения, а ток из следующего.
  * @param frame Указатель на массив, куда нужно сохранить кадр ответа INA239
@@ -147,7 +151,7 @@ static int16_t calc_get_raw_val (const uint8_t *frame, RawValType type) {
 
 /** 
  * @brief Среднее значение окна (длина окна - степень двойки)
- * @param window Указатель на структуру Window_TypeDef, где хранится окно
+ * @param window Указатель на структуру @ref Window_TypeDef, где хранится окно
  * @return int32_t Значение арифметического среднего значения, рассчитанное по окну
  */
 static int32_t calc_get_average_from_window (Window_TypeDef *window) {
@@ -162,7 +166,7 @@ static int32_t calc_get_average_from_window (Window_TypeDef *window) {
 
 /**
  * @brief Стандартное отклонение значений окна.
- * @param window Указатель на структуру Window_TypeDef, где хранится окно
+ * @param window Указатель на структуру @ref Window_TypeDef, где хранится окно
  * @param mean_val Значение арифметического среднего значения, рассчитанное по окну
  * @return int32_t Значение стандартного отклонения, рассчитанное по окну
  */

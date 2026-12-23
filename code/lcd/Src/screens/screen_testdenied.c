@@ -1,3 +1,8 @@
+/**
+ * @file screen_testdenied.c
+ * @brief Функции экрана ::ScreenTestDenied
+ */
+ 
 #include "screens/screen_testdenied.h"
 #include "input_events.h"
 #include "screens.h"

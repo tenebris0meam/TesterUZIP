@@ -39,33 +39,33 @@
 /** @brief Длительность восстановления сброса дисплея */
 #define LCD_RESTORE_RESET_TIME_MS (40)
 
-/** @brief Ширина экрана в столбцах (равна FB_WIDTH). */
+/** @brief Ширина экрана в столбцах (равна ::FB_WIDTH). */
 #define LCD_COLUMNS (128)
 
-/** @brief Число полос по 8 пикселей (равно FB_BANKS). */
+/** @brief Число полос по 8 пикселей (равно ::FB_BANKS). */
 #define LCD_PAGES (8)
 
 /** @brief Аппаратный сброс и инициализация контроллера. */
 void lcd_init (void);
 
-/** @brief Аппаратный сброс контроллера: импульс LCD_RESET_TIME_MS и пауза восстановления. */
+/** @brief Аппаратный сброс контроллера: импульс ::LCD_RESET_TIME_MS и пауза восстановления. */
 void lcd_reset (void);
 
 /** 
  * @brief Послать команду контроллеру
  * @param cmd код команды для контроллера NT75451
  * @note Установка команды делается с помощью
- *       установки логического нуля на пине LCD_ADDR0
+ *       установки логического нуля на пине ::LCD_ADDR0
  */
 void lcd_command (uint8_t cmd);
 
 /**
  * @brief Выгрузить одну полосу на экран
- * @param bank номер полосы 0..LCD_PAGES-1
+ * @param bank номер полосы 0..::LCD_PAGES-1
  * @param data данные полосы
- * @param len сколько столбцов выгружать, не больше LCD_COLUMNS
+ * @param len сколько столбцов выгружать, не больше ::LCD_COLUMNS
  * @note Установка данных делается с помощью 
- *       установки логической единицы на пине LCD_ADDR0
+ *       установки логической единицы на пине ::LCD_ADDR0
  */
 void lcd_write_band (uint8_t bank, const uint8_t *data, uint8_t len);
 

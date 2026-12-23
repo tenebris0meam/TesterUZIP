@@ -1,3 +1,8 @@
+/**
+ * @file commutation.c
+ * @brief Функции состояния ::Commutation
+ */
+ 
 #include "states/commutation.h"
 #include "commutator.h"
 #include "display.h"

@@ -1,4 +1,8 @@
 #ifdef TESTER_MODES
+/**
+ * @file screen_generator_settings.c
+ * @brief Функции экрана ::ScreenGeneratorSettings
+ */
 
 #include "screens/screen_generator_settings.h"
 #include "framebuffer.h"

@@ -1,3 +1,8 @@
+/**
+ * @file screen_testresult.h
+ * @brief Заголовочный файл функций экрана ::ScreenTestResult
+ */
+ 
 #ifndef SCREEN_TESTRESULT_H_
 #define SCREEN_TESTRESULT_H_
 
@@ -12,14 +17,14 @@
 /** @brief Установить курсор на ранее выбранную проверку. */
 void screen_testresult_on_enter (void);
 
-/** @brief Вызывается при уходе с экрана «Итоги». */
+/** @brief Вызывается при уходе с экрана ::ScreenTestResult. */
 void screen_testresult_on_exit (void);
 
-/** @brief Рисует экран «Итоги»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenTestResult; вызывается для каждой полосы кадра. */
 void screen_testresult_render (void);
 
 /**
- * @brief Разбирает событие ввода на экране «Итоги». 
+ * @brief Разбирает событие ввода на экране ::ScreenTestResult. 
  * @details Первый Enter включает курсор;
  *          Prev/Next листают проверки, Enter открывает данные проверки;
  *          Cancel выключает курсор, повторный возвращает в главный экран.

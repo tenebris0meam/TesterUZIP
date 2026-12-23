@@ -1,3 +1,8 @@
+/**
+ * @file screen_checkdevice_series.h
+ * @brief Заголовочный файл функций экрана ::ScreenCheckdeviceSeries
+ */
+
 #ifndef SCREEN_CHECKDEVICE_SERIES_H_
 #define SCREEN_CHECKDEVICE_SERIES_H_
 
@@ -12,14 +17,14 @@
 /** @brief Скопировать выбор оператора и установить курсор на выбранную серию. */
 void screen_checkdevice_series_on_enter (void);
 
-/** @brief Вызывается при уходе с экрана «Выбор серии». */
+/** @brief Вызывается при уходе с экрана ::ScreenCheckdeviceSeries. */
 void screen_checkdevice_series_on_exit (void);
 
-/** @brief Рисует экран «Выбор серии»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenCheckdeviceSeries; вызывается для каждой полосы кадра. */
 void screen_checkdevice_series_render (void);
 
 /**
- * @brief Разбирает событие ввода на экране «Выбор серии». 
+ * @brief Разбирает событие ввода на экране ::ScreenCheckdeviceSeries. 
  * @details Prev/Next двигают курсор
  *          Enter открывает выбор группы (при смене серии группа и прибор сбрасываются)
  *          Cancel возвращает в главный экран.

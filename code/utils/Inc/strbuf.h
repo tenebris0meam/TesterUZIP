@@ -1,3 +1,7 @@
+/**
+ * @file strbuf.h
+ * @brief Заголовочный файл функций построителя строк
+ */
 #ifndef STRBUF_H_
 #define STRBUF_H_
 

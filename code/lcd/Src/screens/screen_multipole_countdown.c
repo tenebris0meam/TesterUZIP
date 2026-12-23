@@ -1,3 +1,8 @@
+/**
+ * @file screen_multipole_countdown.c
+ * @brief Функции экрана ::ScreenMultiPoleCountdown
+ */
+ 
 #include "screens/screen_multipole_countdown.h"
 #include "framebuffer.h"
 #include "fonts.h"

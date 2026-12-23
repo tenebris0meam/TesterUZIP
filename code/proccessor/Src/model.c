@@ -1,3 +1,8 @@
+/**
+ * @file model.c
+ * @brief Функции модели проверки
+ */
+
 #include "model.h"
 #include "calc.h"
 #include "hv_feedback.h"

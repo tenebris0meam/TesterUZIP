@@ -1,3 +1,8 @@
+/**
+ * @file testfailed.h
+ * @brief Заголовочный файл функций состояния ::TestFailed
+ */
+
 #ifndef TESTFAILED_H_
 #define TESTFAILED_H_
 
@@ -9,29 +14,29 @@
  */
 
 /** 
- * @brief Вход в состояние State::TestFailed
+ * @brief Вход в состояние ::TestFailed
  * @details Засчитывает результат проверки, используя model_handle_test_result()
  */
 void proccessor_testfailed_on_enter (void);
 
 /** 
- * @brief Выход из состояния State::TestFailed
+ * @brief Выход из состояния ::TestFailed
  * @note функция ничего не делает; управление сразу возвращается вызвавшей функции 
  */
 void proccessor_testfailed_on_exit (void);
 
 /** 
- * @brief Рутина состояния State::TestFailed
- * @details Поднимает Event::TestResultRecorded или, если проверок больше нет, Event::TestSequenceFinished. 
+ * @brief Рутина состояния ::TestFailed
+ * @details Поднимает ::TestResultRecorded или, если проверок больше нет, ::TestSequenceFinished. 
  */
 void proccessor_testfailed_proccess (void);
 
 /**
- * @brief Разобрать очередное событие в состоянии State::TestFailed
- * @details Event::TestResultRecorded ведёт в State::Commutation
- *          Event::TestSequenceFinished - в State::TestSequenceComplete
- *          Event::AlertActive - в State::HardwareFail
- *          Event::TestDeniedByUser - в State::Idle_Setting.
+ * @brief Разобрать очередное событие в состоянии ::TestFailed
+ * @details ::TestResultRecorded ведёт в ::Commutation
+ *          ::TestSequenceFinished - в ::TestSequenceComplete
+ *          ::AlertActive - в ::HardwareFail
+ *          ::TestDeniedByUser - в ::Idle_Setting.
  * @param event текущее событие для разбора
  * @return State следующее состояние; текущее, если переход не нужен
  */

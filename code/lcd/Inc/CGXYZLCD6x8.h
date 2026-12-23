@@ -1,3 +1,7 @@
+/**
+ * @file CGXYZLCD6x8.h
+ * @brief Заголовочный файл шрифта CGXYZ 6x8
+ */
 #ifndef CGXYZLCD6X8_H_
 #define CGXYZLCD6X8_H_
 

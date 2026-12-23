@@ -1,3 +1,7 @@
+/**
+ * @file CGXYZLCD6x8.c
+ * @brief Шрифт CGXYZ 6x8
+ */
 #include "CGXYZLCD6x8.h"
 
 /// @cond

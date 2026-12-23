@@ -1,3 +1,8 @@
+/**
+ * @file framebuffer.c
+ * @brief Функции построчного вывода на дисплей.
+ */
+
 #include "framebuffer.h"
 #include "lcd.h"
 

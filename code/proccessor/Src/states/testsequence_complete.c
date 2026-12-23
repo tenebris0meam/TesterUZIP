@@ -1,3 +1,8 @@
+/**
+ * @file testsequence_complete.c
+ * @brief Функции состояния ::TestSequenceComplete
+ */
+ 
 #include "states/testsequence_complete.h"
 #include "display.h"
 #include "input_events.h"

@@ -1,3 +1,7 @@
+/**
+ * @file resolver.c
+ * @brief Функции резолвера
+ */
 #include "resolver.h"
 #include "proccessor.h"
 #include "states/generation.h"

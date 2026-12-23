@@ -1,3 +1,7 @@
+/**
+ * @file resolver.h
+ * @brief Заголовочный файл резолвера
+ */
 #ifndef RESOLVER_H_
 #define RESOLVER_H_
 
@@ -24,17 +28,17 @@ typedef enum {
     Modes_Count /**< Служебное значение: количество режимов */
 } Modes_TypeDef;
 
-/** @brief Тип проверяемого компонента; от него зависят обработчики состояний State::Generation и State::HardwareFail. */
+/** @brief Тип проверяемого компонента; от него зависят обработчики состояний ::Generation и ::HardwareFail. */
 typedef enum {
     TransientVoltageSupressor, /**< Проверяемый компоенет - TVS-диод */
     Varistor, /**< Проверяемый компоенет - варистор */
     GasDischargeTube /**< Проверяемый компонент - газовый разрядник */
 } ResolveType;
 
-/** @brief Подключить обработчики состояний State::Generation и State::HardwareFail для газового разрядника. */
+/** @brief Подключить обработчики состояний ::Generation и ::HardwareFail для газового разрядника. */
 void resolver_set_GDT (void);
 
-/** @brief Подключить обработчики состояний State::Generation и State::HardwareFail для TVS-диода и варистора. */
+/** @brief Подключить обработчики состояний ::Generation и ::HardwareFail для TVS-диода и варистора. */
 void resolver_set_TVS_VAR (void);
 
 /**

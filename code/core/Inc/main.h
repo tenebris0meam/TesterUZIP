@@ -1,3 +1,7 @@
+/**
+ * @file main.h
+ * @brief Модуль ядра
+ */
 #ifndef MAIN_H_
 #define MAIN_H_
 

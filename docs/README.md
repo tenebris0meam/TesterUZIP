@@ -32,6 +32,6 @@
 
 - `config/new_config.json` — каталог приборов и параметров тестов;
 - `tools/minify_json.py` — генератор C-структур конфигурации;
-- `STM32F103XB_FLASH.ld` — скрипт линковщика (регион `CONFIG` под конфигурацию);
+- `STM32F103XB_FLASH.ld` — скрипт линковщика (регион `.config` под конфигурацию);
 - `firmware_stm32f103c8t6.ps1`, `erase_stm32f103c8t6.ps1`, `my_f103.cfg` — прошивка/стирание через OpenOCD + ST-Link;
 - `CMakeLists.txt`, `CMakePresets.json` — сборка.

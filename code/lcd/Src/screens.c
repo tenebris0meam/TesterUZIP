@@ -1,3 +1,8 @@
+/**
+ * @file screens.h
+ * @brief Функции экранов дисплея
+ */
+
 #include "screens.h"
 #include "fonts.h"
 #include "framebuffer.h"

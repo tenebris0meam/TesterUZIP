@@ -1,3 +1,8 @@
+/**
+ * @file input_events.h
+ * @brief Заголовочный файл событий ввода
+ */
+
 #ifndef INPUT_EVENTS_H_
 #define INPUT_EVENTS_H_
 
@@ -24,12 +29,12 @@ typedef enum {
      * @brief Системное событие
      * @details Используется в качестве сигнала дисплею, что нужно сменить экран
      *          Применяется:  
-     *          1. в состоянии State::Generation, 
-     *             когда у устройства @c connector_id==Param_Connector::Probe в случае, 
+     *          1. в состоянии ::Generation, 
+     *             когда у устройства Param_Device_TypeDef::connector_id == ::Probe в случае, 
      *             когда нужно уведомить дисплей о том, что тест завершён
-     *          2. в состоянии State::MultiPoleWaitAlert, 
+     *          2. в состоянии ::MultiPoleWaitAlert, 
      *             когда необходимо уведомить дисплей о том, что замыкание щупов случилось
-     *          3. в состоянии State::MultiPoleCountdown, 
+     *          3. в состоянии ::MultiPoleCountdown, 
      *             когда необходимо уведомить дисплей о том, что обратный отсчёт закончился
      */
     InputEvent_SystemEvent, 
@@ -43,7 +48,7 @@ void inputevent_testing_completed (void);
 /**
  * @brief Забрать ожидающее событие ввода и сбросить его.
  * @return InputEvent Событие ввода, ждущее разбора
- * @retval InputEvent::InputEvent_Count если ожидающих событий ввода нет
+ * @retval ::InputEvent_Count если ожидающих событий ввода нет
  */
 InputEvent inputevent_get_state (void);
 
@@ -58,11 +63,11 @@ void inputevent_routine (void);
 /** @brief Запустить показ приветствия */
 void inputevent_enable_init (void);
 
-/** @brief Выдать экрану событие InputEvent::InputEvent_SystemEvent. */
+/** @brief Выдать экрану событие ::InputEvent_SystemEvent. */
 void inputevent_enable_systemevent (void);
 
 /**
- * @brief Выдать экрану событие InputEvent::InputEvent_HardwareFail.
+ * @brief Выдать экрану событие ::InputEvent_HardwareFail.
  * @ingroup FAULT_HANDLING
  */
 void inputevent_enable_hardwarefail (void);

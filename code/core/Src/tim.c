@@ -1,3 +1,7 @@
+/**
+ * @file tim.c
+ * @brief Функции управления аппаратными таймерами
+ */
 #include "tim.h"
 #include "main.h"
 #include "stm32f103xb.h"

@@ -1,11 +1,15 @@
+/**
+ * @file window.c
+ * @brief Функции оконного буфера
+ */
 #include "window.h"
-
 #include <string.h>
 
 /**
  * @addtogroup UTILS_WINDOW
  * @{
  */
+ 
 void window_init (Window_TypeDef *hfilt, 
                   uint32_t el_size, 
                   uint32_t num_el, 

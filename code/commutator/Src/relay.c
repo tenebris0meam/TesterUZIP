@@ -1,3 +1,7 @@
+/**
+ * @file relay.c
+ * @brief Функции управления реле
+ */
 #include "relay.h"
 #include "gpio.h"
 #include "delay.h"
@@ -25,8 +29,8 @@ static volatile bool is_turn_on_rj45_enable = false;
 /**
  * @brief По реле найти его пин управления и флаг учёта состояния.
  * @param relay реле
- * @param nEnable [out] пин управления
- * @param is_turn_on [out] флаг состояния
+ * @param[out] nEnable пин управления
+ * @param[out] is_turn_on флаг состояния
  * @return false для неизвестного реле
  */
 static bool relay_resolve (const Relay_TypeDef relay, 

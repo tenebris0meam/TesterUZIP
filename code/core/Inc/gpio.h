@@ -1,3 +1,7 @@
+/**
+ * @file gpio.h
+ * @brief Заголовочный файл функций управления пинами
+ */
 #ifndef GPIO_H
 #define GPIO_H
 
@@ -9,7 +13,7 @@
 
 /**
  * @defgroup CORE_GPIO GPIO
- * @brief Инициализация портов и описание вывода (Pin_TypeDef).
+ * @brief Инициализация портов и описание вывода ::Pin_TypeDef.
  * @ingroup CORE
  */
 

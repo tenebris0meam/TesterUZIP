@@ -1,3 +1,8 @@
+/**
+ * @file testpassed.c
+ * @brief Функции состояния ::TestPassed
+ */
+ 
 #include "states/testpassed.h"
 #include "model.h"
 #include "input_events.h"

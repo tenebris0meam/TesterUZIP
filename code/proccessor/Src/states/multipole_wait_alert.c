@@ -1,5 +1,9 @@
-#include "states/multipole_wait_alert.h"
+/**
+ * @file multipole_wait_alert.c
+ * @brief Функции состояния ::MultiPoleWaitAlert
+ */
 
+#include "states/multipole_wait_alert.h"
 #include "buzzer.h"
 #include "commutator.h"
 #include "display.h"

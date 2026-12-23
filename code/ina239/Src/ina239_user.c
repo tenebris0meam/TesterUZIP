@@ -1,3 +1,8 @@
+/**
+ * @file ina239_user.h
+ * @brief Функции модуля INA239
+ */
+
 #include "main.h"
 #include "ina239_user.h"
 #include "ina239.h"

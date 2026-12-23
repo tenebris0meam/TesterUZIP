@@ -1,3 +1,8 @@
+/**
+ * @file screen_testrunning.c
+ * @brief Функции экрана ::ScreenTestRunning
+ */
+ 
 #include "screens/screen_testrunning.h"
 #include "input_events.h"
 #include "proccessor.h"

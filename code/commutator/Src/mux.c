@@ -1,3 +1,7 @@
+/**
+ * @file mux.c
+ * @brief Функции управления мультиплексорами
+ */
 #include "mux.h"
 #include "gpio.h"
 #include "delay.h"

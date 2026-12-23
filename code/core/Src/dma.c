@@ -1,3 +1,7 @@
+/**
+ * @file dma.c
+ * @brief Функции контроллера прямого доступа к памяти (DMA)
+ */
 #include "dma.h"
 #include "stm32f103xb.h"
 #include "stm32f1xx_ll_dma.h"

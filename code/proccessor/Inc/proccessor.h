@@ -1,3 +1,7 @@
+/**
+ * @file proccessor.h
+ * @brief Модуль процессора
+ */
 #ifndef PROCCESSOR_H_
 #define PROCCESSOR_H_
 
@@ -72,7 +76,7 @@ typedef enum {
     DeviceVoltageSettleTimeout, /**< Событие интегратора: уставка не была достигнута за установленное время */
     TestResultRecorded, /**< Событие завершения записи результатов очередного теста */
     TestSequenceFinished, /**< Событие завершения выполнения тестовой последовательности */
-    ReturnToIdle, /**< Событие возврата в состояние State::Idle_Setting */
+    ReturnToIdle, /**< Событие возврата в состояние ::Idle_Setting */
     TestDeniedByUser, /**< Событие отмены теста оператором */
     OutputData, /**< Событие начала обновления экрана */
     DataOutputed, /**< Событие завершения обновления экрана */
@@ -107,7 +111,7 @@ typedef struct {
 /** @brief Таблица состояний автомата, индекс - @ref State */
 extern FiniteStateMachine proccessor[State_Count];
 
-/** @brief Событие, ожидающее разбора; Event::Event_Count - события нет. */
+/** @brief Событие, ожидающее разбора; ::Event_Count - события нет. */
 extern volatile Event current_event;
 
 /**
@@ -116,7 +120,7 @@ extern volatile Event current_event;
  */
 extern volatile TypeFail typefail;
 
-/** @brief Сбросить сторону вычислений и перевести автомат в State::Idle_Setting. */
+/** @brief Сбросить сторону вычислений и перевести автомат в ::Idle_Setting. */
 void proccessor_init_state (void);
 
 /** 
@@ -127,10 +131,10 @@ State proccessor_get_state (void);
 
 /** 
  * @brief Записать новое состояние
- * @details Функция фиксирует уже изменённое состояние во внутренней переменной @c current_state
+ * @details Функция фиксирует уже изменённое состояние во внутренней переменной ::current_state
  * @param new_state Новое состояние
- * @note До вызова этой функции должна вызываться `on_exit()` старого состояния, 
- *       а после вызова этой функции должна вызываться `on_enter()` нового состояния
+ * @note До вызова этой функции должна вызываться FiniteStateMachine::on_exit старого состояния, 
+ *       а после вызова этой функции должна вызываться FiniteStateMachine::on_enter нового состояния
  */
 void proccessor_change_state (State new_state);
 
@@ -138,7 +142,7 @@ void proccessor_change_state (State new_state);
  * @brief Номер вывода конфигурации (с нуля) в линию коммутатора.
  * @param pin номер вывода в конфигурации 
  * @return Commutator_ActiveLine линия коммутатора
- * @retval Commutator_ActiveLine::ActiveLine_None если вывод вне диапазона
+ * @retval ::ActiveLine_None если вывод вне диапазона
  */
 Commutator_ActiveLine proccessor_line_from_pin (uint8_t pin);
 
@@ -156,7 +160,7 @@ bool proccessor_more_tests_left (void);
  */
 bool proccessor_setup_lines (void);
 
-/** @brief После записи результата поднять Event::TestResultRecorded или, если проверок больше нет, Event::TestSequenceFinished. */
+/** @brief После записи результата поднять ::TestResultRecorded или, если проверок больше нет, ::TestSequenceFinished. */
 void proccessor_raise_after_result (void);
 
 /** 
@@ -182,7 +186,7 @@ void proccessor_wait_cap_discharge (void);
  * @retval false если событие отклонено
  *
  * @details Проверка и запись неделимы относительно прерываний. Иначе
- *          TIM1_BRK_IRQHandler, поднимающий AlertActive, мог вклиниться между
+ *          TIM1_BRK_IRQHandler(), поднимающий ::AlertActive, мог вклиниться между
  *          ними, и главный цикл затёр бы аварию своим событием. Это защитный
  *          контур установки с высоким напряжением, терять его сообщения
  *          нельзя. Запрет прерываний здесь - это порядка десятка тактов.
@@ -201,7 +205,7 @@ static inline bool proccessor_raise_event (Event event) {
 
 /**
  * @brief Поднять событие, вытеснив то, что ждало разбора. Для аварии.
- * @param event вытесняющее событие Event::AlertActive
+ * @param event вытесняющее событие ::AlertActive
  * @ingroup FAULT_HANDLING
  */
 static inline void proccessor_force_raise_event (Event event) {
@@ -224,10 +228,11 @@ static inline void proccessor_request_mode_exit (void) {
 /**
  * @brief Забрать событие на разбор, освободив место для следующего.
  * @return Event забранное для разбора событие
- * @retval Event::Event_Count, если разбирать нечего.
+ * @retval ::Event_Count, если разбирать нечего.
  *
  * @details Главный цикл обязан пользоваться именно этим, а не читать
- *          current_event и гасить его после разбора. on_exit и on_enter
+ *          current_event и гасить его после разбора. 
+ *          FiniteStateMachine::on_exit и FiniteStateMachine::on_enter
  *          идут миллисекунды (реле), и авария, поднятая за это время,
  *          при отложенном гашении была бы стёрта не глядя.
  */

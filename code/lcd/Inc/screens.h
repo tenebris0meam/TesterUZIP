@@ -1,3 +1,8 @@
+/**
+ * @file screens.h
+ * @brief Экраны дисплея
+ */
+
 #ifndef SCREEN_H_
 #define SCREEN_H_
 
@@ -141,7 +146,7 @@ void screen_append_pins (StrBuf_TypeDef *sb,
 
 /**
  * @brief Координата x начала строки заданной длины, отцентрованной на экране.
- * @param center_x_px [out] координата x
+ * @param[out] center_x_px координата x
  * @param str_length длина строки в символах
  */
 void screen_get_center_from_string (uint8_t *center_x_px, 

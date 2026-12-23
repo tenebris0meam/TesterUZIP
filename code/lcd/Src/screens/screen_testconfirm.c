@@ -1,3 +1,8 @@
+/**
+ * @file screen_multipole_countdown.c
+ * @brief Функции экрана ::ScreenMultiPoleCountdown
+ */
+ 
 #include "screens/screen_testconfirm.h"
 #include "params.h"
 #include "screens.h"

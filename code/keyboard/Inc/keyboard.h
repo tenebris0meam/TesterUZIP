@@ -1,3 +1,8 @@
+/**
+ * @file keyboard.h
+ * @brief Модуль клавиатуры
+ */
+
 #ifndef KEYBOARD_H_
 #define KEYBOARD_H_
 
@@ -40,7 +45,7 @@ void keyboard_init (void);
 
 /** 
  * @brief Опрос кнопок с антидребезгом
- * @note Вызывается из TIM4_IRQHandler каждые POLL_PERIOD_MS
+ * @note Вызывается из TIM4_IRQHandler каждые ::POLL_PERIOD_MS
  */
 void keyboard_routine (void);
 

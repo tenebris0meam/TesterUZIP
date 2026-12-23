@@ -1,3 +1,8 @@
+/**
+ * @file screen_testresult.c
+ * @brief Функции экрана ::ScreenTestResult
+ */
+ 
 #include "screens/screen_testresult.h"
 #include "input_events.h"
 #include "screen_testdata.h"

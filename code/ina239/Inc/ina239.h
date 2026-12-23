@@ -300,13 +300,13 @@ typedef struct {
  * @brief Инициализация хэндла драйвера INA239.
  * @param hdev указатель на структуру хэндла (заполняется данной функцией)
  * @param hspi указатель на инициализированный SPI 
- *             (SPI_Modes::SPI01 , SPI_TransferDirection::SPI_FullDuplex , см. примечание в ina239.c)
+ *             (::SPI01 , ::SPI_FullDuplex , см. примечание в ina239.c)
  * @param cs_port GPIO порт линии CS
  * @param cs_pin GPIO пин линии CS
  * @param timeout_ms таймаут SPI операций в мс
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK при успехе
- * @retval INA239_Status_t::INA239_ERROR_PARAM если 
+ * @retval ::INA239_OK при успехе
+ * @retval ::INA239_ERROR_PARAM если 
  *         - @c hdev или
  *         - @c hspi или
  *         - @c cs_port
@@ -322,10 +322,10 @@ INA239_Status_t INA239_Init(INA239_Handle_t *hdev,
  * @brief  Проверка присутствия устройства на шине по MANUFACTURER_ID/DEVICE_ID.
  * @param hdev Указатель на хендл INA239
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK прочитанный идентификатор совпал с ожидаемым
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
- * @retval INA239_Status_t::INA239_ERROR_BAD_ID если прочитанный идентификатор не совпал с ожидаемым
+ * @retval ::INA239_OK прочитанный идентификатор совпал с ожидаемым
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_ERROR_BAD_ID если прочитанный идентификатор не совпал с ожидаемым
  */
 INA239_Status_t INA239_CheckDeviceId(INA239_Handle_t *hdev);
 
@@ -335,9 +335,9 @@ INA239_Status_t INA239_CheckDeviceId(INA239_Handle_t *hdev);
  *          по умолчанию (datasheet 7.4.2). Бит самоочищается.
  * @param hdev Указатель на хендл INA239
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK программный сброс успешно выполнен
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK программный сброс успешно выполнен
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_Reset(INA239_Handle_t *hdev);
 
@@ -351,9 +351,9 @@ INA239_Status_t INA239_Reset(INA239_Handle_t *hdev);
  * @param reg_addr адрес регистра (6 бит, INA239_REG_*)
  * @param[out] value указатель, куда будет записано прочитанное значение
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK значение успешно прочитано
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c value равны NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK значение успешно прочитано
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c value равны NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadRegister16(INA239_Handle_t *hdev, uint8_t reg_addr, uint16_t *value);
 
@@ -363,9 +363,9 @@ INA239_Status_t INA239_ReadRegister16(INA239_Handle_t *hdev, uint8_t reg_addr, u
  * @param reg_addr адрес регистра (6 бит, INA239_REG_*)
  * @param value значение для записи
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK значение успешно записано
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK значение успешно записано
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteRegister16(INA239_Handle_t *hdev, uint8_t reg_addr, uint16_t value);
 
@@ -376,9 +376,9 @@ INA239_Status_t INA239_WriteRegister16(INA239_Handle_t *hdev, uint8_t reg_addr, 
  * @param[out] value указатель на 32-битную переменную; итоговое значение занимает
  *                   младшие 24 бита (старшие 8 бит равны 0).
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK 24х-битное значение успешно прочитано
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c value равны NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK 24х-битное значение успешно прочитано
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c value равны NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadRegister24(INA239_Handle_t *hdev, uint8_t reg_addr, uint32_t *value);
 
@@ -392,9 +392,9 @@ INA239_Status_t INA239_ReadRegister24(INA239_Handle_t *hdev, uint8_t reg_addr, u
  * @param hdev Указатель на хендл INA239
  * @param config_value Значение регистра CONFIG для записи
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр CONFIG успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр CONFIG успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteConfig(INA239_Handle_t *hdev, uint16_t config_value);
 
@@ -403,9 +403,9 @@ INA239_Status_t INA239_WriteConfig(INA239_Handle_t *hdev, uint16_t config_value)
  * @param hdev Указатель на хендл INA239
  * @param[out] config_value Указатель на переменную для сохранения значения регистра CONFIG
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра CONFIG успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c config_value равны NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра CONFIG успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c config_value равны NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadConfig(INA239_Handle_t *hdev, uint16_t *config_value);
 
@@ -414,9 +414,9 @@ INA239_Status_t INA239_ReadConfig(INA239_Handle_t *hdev, uint16_t *config_value)
  * @param hdev Указатель на хендл INA239
  * @param adc_config_value Значение регистра ADC_CONFIG для записи
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр ADC_CONFIG успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр ADC_CONFIG успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteAdcConfig(INA239_Handle_t *hdev, uint16_t adc_config_value);
 
@@ -425,9 +425,9 @@ INA239_Status_t INA239_WriteAdcConfig(INA239_Handle_t *hdev, uint16_t adc_config
  * @param hdev Указатель на хендл INA239
  * @param[out] adc_config_value Указатель на переменную для сохранения значения регистра ADC_CONFIG
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра ADC_CONFIG успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c adc_config_value равны NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра ADC_CONFIG успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c adc_config_value равны NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadAdcConfig(INA239_Handle_t *hdev, uint16_t *adc_config_value);
 
@@ -441,9 +441,9 @@ INA239_Status_t INA239_ReadAdcConfig(INA239_Handle_t *hdev, uint16_t *adc_config
  * @param vshunt_ct Время оцифровки канала напряжения шунта @ref INA239_ConvTime_t
  * @param avg Количество выборок для усреднения @ref INA239_Avg_t
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK конфигурация АЦП INA239 успешно завершена
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK конфигурация АЦП INA239 успешно завершена
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ConfigureAdc(INA239_Handle_t *hdev,
                                     INA239_Mode_t mode,
@@ -456,9 +456,9 @@ INA239_Status_t INA239_ConfigureAdc(INA239_Handle_t *hdev,
  * @param hdev Указатель на хендл INA239
  * @param range Значение диапазона шунта @ref INA239_AdcRange_t
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK указанный диапазон успешно применён
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK указанный диапазон успешно применён
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_SetAdcRange(INA239_Handle_t *hdev, INA239_AdcRange_t range);
 
@@ -467,9 +467,9 @@ INA239_Status_t INA239_SetAdcRange(INA239_Handle_t *hdev, INA239_AdcRange_t rang
  * @param hdev Указатель на хендл INA239
  * @param[out] raw Указатель на переменную для сохранения значения регистра VSHNT
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра VSHNT успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c raw равны NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра VSHNT успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c raw равны NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadShuntVoltageRaw(INA239_Handle_t *hdev, int16_t *raw);
 
@@ -481,9 +481,9 @@ INA239_Status_t INA239_ReadShuntVoltageRaw(INA239_Handle_t *hdev, int16_t *raw);
  * @param range Текущий диапазон измерений канала шунта @ref INA239_AdcRange_t
  * @param[out] shunt_uV Актуальное значение падения напряжения в микровольтах
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра VSHNT и преобразование в микровольты успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c shunt_uV равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра VSHNT и преобразование в микровольты успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c shunt_uV равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadShuntVoltage_uV(INA239_Handle_t *hdev,
                                            INA239_AdcRange_t range,
@@ -494,9 +494,9 @@ INA239_Status_t INA239_ReadShuntVoltage_uV(INA239_Handle_t *hdev,
  * @param hdev Указатель на хендл INA239
  * @param[out] raw Указатель на переменную для сохранения значения регистра VBUS
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра VBUS успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра VBUS успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadBusVoltageRaw(INA239_Handle_t *hdev, int16_t *raw);
 
@@ -505,9 +505,9 @@ INA239_Status_t INA239_ReadBusVoltageRaw(INA239_Handle_t *hdev, int16_t *raw);
  * @param hdev Указатель на хендл INA239
  * @param[out] bus_mV Актуальное значение напряжения шины в милливольтах
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра VBUS и преобразование в милливольты успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c bus_mV равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра VBUS и преобразование в милливольты успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c bus_mV равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadBusVoltage_mV(INA239_Handle_t *hdev, float *bus_mV);
 
@@ -517,9 +517,9 @@ INA239_Status_t INA239_ReadBusVoltage_mV(INA239_Handle_t *hdev, float *bus_mV);
  * @param hdev Указатель на хендл INA239
  * @param[out] raw Указатель на переменную для сохранения значения регистра DIETEMP
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра DIETEMP успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра DIETEMP успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadTemperatureRaw(INA239_Handle_t *hdev, int16_t *raw);
 
@@ -530,9 +530,9 @@ INA239_Status_t INA239_ReadTemperatureRaw(INA239_Handle_t *hdev, int16_t *raw);
  * @param hdev Указатель на хендл INA239
  * @param[out] temp_mC Актуальное значение температуры в миллиградусах Цельсия
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра DIETEMP и преобразование в милливольты успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c temp_mC равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра DIETEMP и преобразование в милливольты успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c temp_mC равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadTemperature_mC(INA239_Handle_t *hdev, int32_t *temp_mC);
 
@@ -542,9 +542,9 @@ INA239_Status_t INA239_ReadTemperature_mC(INA239_Handle_t *hdev, int32_t *temp_m
  * @param hdev Указатель на хендл INA239
  * @param[out] raw Указатель на переменную для сохранения значения регистра CURRENT
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра CURRENT успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра CURRENT успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadCurrentRaw(INA239_Handle_t *hdev, int16_t *raw);
 
@@ -554,9 +554,9 @@ INA239_Status_t INA239_ReadCurrentRaw(INA239_Handle_t *hdev, int16_t *raw);
  * @param hdev Указатель на хендл INA239
  * @param[out] raw Указатель на переменную для сохранения значения регистра POWER
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра POWER успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра POWER успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c raw равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadPowerRaw(INA239_Handle_t *hdev, uint32_t *raw);
 
@@ -565,9 +565,9 @@ INA239_Status_t INA239_ReadPowerRaw(INA239_Handle_t *hdev, uint32_t *raw);
  * @param hdev Указатель на хендл INA239
  * @param[out] shunt_cal Указатель на переменную для сохранения значения регистра SHUNT_CAL
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра SHUNT_CAL успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c shunt_cal равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра SHUNT_CAL успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c shunt_cal равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_ReadShuntCal(INA239_Handle_t *hdev, uint16_t *shunt_cal);
 
@@ -577,9 +577,9 @@ INA239_Status_t INA239_ReadShuntCal(INA239_Handle_t *hdev, uint16_t *shunt_cal);
  * @param hdev Указатель на хендл INA239
  * @param shunt_cal Значение для записи в регистр SHUNT_CAL
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр SHUNT_CAL успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр SHUNT_CAL успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteShuntCal(INA239_Handle_t *hdev, uint16_t shunt_cal);
 
@@ -589,9 +589,9 @@ INA239_Status_t INA239_WriteShuntCal(INA239_Handle_t *hdev, uint16_t shunt_cal);
  * @param hdev Указатель на хендл INA239
  * @param[out] diag_alrt Указатель на переменную для сохранения значения регистра DIAG_ALRT
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK чтение регистра DIAG_ALRT успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c diag_alrt равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK чтение регистра DIAG_ALRT успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c diag_alrt равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  * @ingroup FAULT_HANDLING
  */
 INA239_Status_t INA239_ReadDiagAlert(INA239_Handle_t *hdev, uint16_t *diag_alrt);
@@ -601,9 +601,9 @@ INA239_Status_t INA239_ReadDiagAlert(INA239_Handle_t *hdev, uint16_t *diag_alrt)
  * @param hdev Указатель на хендл INA239
  * @param diag_alrt Значение для записи в регистр DIAG_ALRT
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр DIAG_ALRT успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр DIAG_ALRT успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  * @ingroup FAULT_HANDLING
  */
 INA239_Status_t INA239_WriteDiagAlert(INA239_Handle_t *hdev, uint16_t diag_alrt);
@@ -613,9 +613,9 @@ INA239_Status_t INA239_WriteDiagAlert(INA239_Handle_t *hdev, uint16_t diag_alrt)
  * @param hdev Указатель на хендл INA239
  * @param sovl_raw Значение для записи в регистр SOVL
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр SOVL успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр SOVL успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteShuntOvervoltageLimit(INA239_Handle_t *hdev, int16_t sovl_raw);
 
@@ -624,9 +624,9 @@ INA239_Status_t INA239_WriteShuntOvervoltageLimit(INA239_Handle_t *hdev, int16_t
  * @param hdev Указатель на хендл INA239
  * @param suvl_raw Значение для записи в регистр SUVL
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр SUVL успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр SUVL успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteShuntUndervoltageLimit(INA239_Handle_t *hdev, int16_t suvl_raw);
 
@@ -635,9 +635,9 @@ INA239_Status_t INA239_WriteShuntUndervoltageLimit(INA239_Handle_t *hdev, int16_
  * @param hdev Указатель на хендл INA239
  * @param bovl_raw Значение для записи в регистр BOVL
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр BOVL успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр BOVL успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteBusOvervoltageLimit(INA239_Handle_t *hdev, uint16_t bovl_raw);
 
@@ -646,9 +646,9 @@ INA239_Status_t INA239_WriteBusOvervoltageLimit(INA239_Handle_t *hdev, uint16_t 
  * @param hdev Указатель на хендл INA239
  * @param buvl_raw Значение для записи в регистр BUVL
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр BUVL успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр BUVL успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteBusUndervoltageLimit(INA239_Handle_t *hdev, uint16_t buvl_raw);
 
@@ -657,9 +657,9 @@ INA239_Status_t INA239_WriteBusUndervoltageLimit(INA239_Handle_t *hdev, uint16_t
  * @param hdev Указатель на хендл INA239
  * @param temp_limit_raw Значение для записи в регистр TEMP_LIMIT
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр TEMP_LIMIT успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр TEMP_LIMIT успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WriteTempLimit(INA239_Handle_t *hdev, int16_t temp_limit_raw);
 
@@ -668,9 +668,9 @@ INA239_Status_t INA239_WriteTempLimit(INA239_Handle_t *hdev, int16_t temp_limit_
  * @param hdev Указатель на хендл INA239
  * @param pwr_limit_raw Значение для записи в регистр PWR_LIMIT
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр PWR_LIMIT успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр PWR_LIMIT успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  */
 INA239_Status_t INA239_WritePowerLimit(INA239_Handle_t *hdev, uint16_t pwr_limit_raw);
 
@@ -679,9 +679,9 @@ INA239_Status_t INA239_WritePowerLimit(INA239_Handle_t *hdev, uint16_t pwr_limit
  * @param hdev Указатель на хендл INA239
  * @param[out] manuf_id Указатель на переменную для сохранения значения MANUFACTURER_ID
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр MANUFACTURER_ID успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c manuf_id равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр MANUFACTURER_ID успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c manuf_id равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  * @note ожидается 0x5449 ("TI")
  */
 INA239_Status_t INA239_ReadManufacturerId(INA239_Handle_t *hdev, uint16_t *manuf_id);
@@ -691,9 +691,9 @@ INA239_Status_t INA239_ReadManufacturerId(INA239_Handle_t *hdev, uint16_t *manuf
  * @param hdev Указатель на хендл INA239
  * @param[out] device_id Указатель на переменную для сохранения значения DEVICE_ID
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK запись в регистр DEVICE_ID успешно
- * @retval INA239_Status_t::INA239_ERROR_PARAM если @c hdev или @c device_id равен NULL
- * @retval INA239_Status_t::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
+ * @retval ::INA239_OK запись в регистр DEVICE_ID успешно
+ * @retval ::INA239_ERROR_PARAM если @c hdev или @c device_id равен NULL
+ * @retval ::INA239_ERROR_SPI если контроллер SPI запретил захват шины или возникла ошибка SPI
  * @note ожидается 0x2391
  */
 INA239_Status_t INA239_ReadDeviceId(INA239_Handle_t *hdev, uint16_t *device_id);

@@ -1,3 +1,8 @@
+/**
+ * @file multi_pole_test.c
+ * @brief Функции многополюсного теста
+ */
+ 
 #include "multi_pole_test.h"
 #include "params.h"
 #include "stm32f103xb.h"
@@ -8,7 +13,7 @@
  * @{
  */
 
-/** @brief CYCCNT начала отсчёта. */
+/** @brief `DWT->CYCCNT` начала отсчёта. */
 static uint32_t countdown_started_cycles;
 
 /** @brief Запущен ли отсчёт. */

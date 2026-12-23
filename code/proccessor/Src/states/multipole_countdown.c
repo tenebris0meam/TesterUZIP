@@ -1,5 +1,9 @@
+/**
+ * @file multipole_countdown.c
+ * @brief Функции состояния ::MultiPoleCountdown
+ */
+ 
 #include "states/multipole_countdown.h"
-
 #include "buzzer.h"
 #include "commutator.h"
 #include "display.h"

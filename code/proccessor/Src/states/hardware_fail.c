@@ -1,3 +1,8 @@
+/**
+ * @file hardware_fail.c
+ * @brief Функции состояния ::HardwareFail
+ */
+ 
 #include "states/hardware_fail.h"
 #include "calc.h"
 #include "display.h"

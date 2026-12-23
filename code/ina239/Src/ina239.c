@@ -85,8 +85,8 @@ static inline uint8_t INA239_BuildCmdByte(uint8_t reg_addr, bool is_read) {
  * @param len Длина данных для приёма/передачи
  * @param timeout Значение таймаута абстрактных единицах
  * @return INA239_Status_t статус выполнения операции
- * @retval INA239_Status_t::INA239_OK приём/передача выполнена
- * @retval INA239_Status_t::INA239_ERROR_SPI таймаут истёк
+ * @retval ::INA239_OK приём/передача выполнена
+ * @retval ::INA239_ERROR_SPI таймаут истёк
  */
 static INA239_Status_t INA239_LL_SpiTransmitReceive (SPI_TypeDef *spix,
                                                      const uint8_t *tx,

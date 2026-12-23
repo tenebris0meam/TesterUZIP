@@ -1,4 +1,8 @@
 #ifdef TESTER_MODES
+/**
+ * @file screen_modes.c
+ * @brief Функции экрана ::ScreenModes
+ */
 
 #include "screens/screen_modes.h"
 #include "proccessor.h"

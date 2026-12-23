@@ -1,3 +1,8 @@
+/**
+ * @file utils.c
+ * @brief Утилиты
+ */
+
 #include "utils.h"
 #include "ina239.h"
 #include <stdint.h>

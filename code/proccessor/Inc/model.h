@@ -1,3 +1,8 @@
+/**
+ * @file model.h
+ * @brief Заголовочный файл модели проверки
+ */
+
 #ifndef MODEL_H_
 #define MODEL_H_
 
@@ -19,11 +24,6 @@
  * @{
  */
 
-/**
- * @file model.h
- * @brief Состояние текущей проверки прибора.
- */
-
 /** @brief Разрядность масок результатов: столько позиций проверки помещается. */
 #define MODEL_MAX_TESTS (32)
 
@@ -41,7 +41,7 @@ typedef struct {
 /** @brief Результат одной проверки, передаётся в model_handle_test_result(). */
 typedef struct {
     CalcMetrics_TypeDef res; /**< данные проверки (теста): напряжение теста и ток устройства */
-    uint8_t sequence_pos; /**< позиция проверки, 0..MODEL_MAX_TESTS-1 */
+    uint8_t sequence_pos; /**< позиция проверки, 0..::MODEL_MAX_TESTS-1 */
     bool pass; /**< Пройден ли тест */
     uint8_t type; /**< Тип проверки @ref ResolveType */
 } TestResult_TypeDef;

@@ -215,7 +215,7 @@ void SysTick_Handler (void) {
  * @brief Аппаратная авария: Break TIM1 по ALERT INA239
  * @details - Запрещает собственное прерывание 
  * 			- мгновенно размыкает коммутацию (commutator_forcedeny_commutation())
- * 			- поднимает State::AlertActive поверх любого события.
+ * 			- поднимает ::AlertActive поверх любого события.
  * @ingroup FAULT_HANDLING
  */
 void TIM1_BRK_IRQHandler (void) {
@@ -300,7 +300,7 @@ void DMA1_Channel5_IRQHandler (void) {
 	}
 }
 
-/** @brief Опрос клавиатуры каждые POLL_PERIOD_MS. */
+/** @brief Опрос клавиатуры каждые ::POLL_PERIOD_MS. */
 void TIM4_IRQHandler (void) {
 	/* сбрасываем флаг обновления таймера */
 	LL_TIM_ClearFlag_UPDATE(TIM4);
@@ -332,7 +332,7 @@ void EXTI3_IRQHandler (void) {
 	return;
 }
 
-/** @brief Таймер активности: считает количество минут без нажатий на кнопку в состоянии State::Idle_Setting */
+/** @brief Таймер активности: считает количество минут без нажатий на кнопку в состоянии ::Idle_Setting */
 void TIM2_IRQHandler (void) {
 	LL_TIM_ClearFlag_UPDATE(TIM2);
 	cnt_minutes++;

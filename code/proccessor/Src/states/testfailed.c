@@ -1,3 +1,8 @@
+/**
+ * @file testfailed.c
+ * @brief Функции состояния ::TestFailed
+ */
+
 #include "states/testfailed.h"
 #include "model.h"
 #include "input_events.h"

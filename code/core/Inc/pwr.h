@@ -1,3 +1,7 @@
+/**
+ * @file pwr.h
+ * @brief Заголовочный файл функций управления питанием
+ */
 #ifndef POWER_MANAGER_H_
 #define POWER_MANAGER_H_
 
@@ -31,7 +35,7 @@ bool power_manager_init (void);
  * @brief Сбросить таймер активности
  * @details Функция должна вызываться: 
  *          - при любом событии нажатия кнопки
- *          - только из состояния State::Idle_Setting
+ *          - только из состояния ::Idle_Setting
  */
 void power_manager_kick(void);
 

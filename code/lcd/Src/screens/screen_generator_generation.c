@@ -1,4 +1,8 @@
 #ifdef TESTER_MODES
+/**
+ * @file screen_generator_generation.c
+ * @brief Функции экрана ::ScreenGeneratorGeneration
+ */
 
 #include "screens/screen_generator_generation.h"
 #include "calc.h"

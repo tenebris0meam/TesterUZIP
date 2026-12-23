@@ -1,3 +1,7 @@
+/**
+ * @file hardware_fail.h
+ * @brief Заголовочный файл функций состояния ::HardwareFail
+ */
 #ifndef HARDWARE_FAIL_H_
 #define HARDWARE_FAIL_H_
 
@@ -21,58 +25,58 @@
  */
 
 /** 
- * @brief Вход в состояние State::HardwareFail
+ * @brief Вход в состояние ::HardwareFail
  * @details Обесточивает генерацию и коммутацию, читает DIAG_ALRT (до 3 с), снимает флаг Break и заполняет typefail; включает дисплей и зуммер
  */
 void proccessor_hardwarefail_on_enter_default (void);
 
 /** 
- * @brief Выход из состояния State::HardwareFail
+ * @brief Выход из состояния ::HardwareFail
  * @details Сбрасывает причины аварии; 
- *          при TypeFail::MathOverflow и TypeFail::MemoryError переинициализирует INA239 (при неудаче вызывает Error_Handler())
+ *          при ::MathOverflow и ::MemoryError переинициализирует INA239 (при неудаче вызывает Error_Handler())
  */
 void proccessor_hardwarefail_on_exit_default (void);
 
 /** 
- * @brief Рутина состояния State::HardwareFail
+ * @brief Рутина состояния ::HardwareFail
  * @note функция ничего не делает; управление сразу возвращается вызвавшей функции
  */
 void proccessor_hardwarefail_proccess_default (void);
 
 /**
- * @brief Разобрать очередное собфтие в состоянии State::Hardwarefail
- * @details Event::EnterAccepted ведёт в State::Idle_Setting.
+ * @brief Разобрать очередное собфтие в состоянии ::Hardwarefail
+ * @details ::EnterAccepted ведёт в ::Idle_Setting.
  * @param event текущее состояние для разбора
  * @return State следующее состояние; текущее, если переход не нужен
  */
 State proccessor_hardwarefail_handle_event_default (Event event);
 
 /** 
- * @brief Вход в состояние State::HardwareFail для разрядника
+ * @brief Вход в состояние ::HardwareFail для разрядника
  * @details ALERT здесь - ожидаемое срабатывание. 
- *          Читает DIAG_ALRT, при TypeFail::MathOverflow и TypeFail::OverCurrent переинициализирует INA239, 
+ *          Читает DIAG_ALRT, при ::MathOverflow и ::OverCurrent переинициализирует INA239, 
  *          дожидается разряда и записывает напряжение пуска;
- *          остальные причины - настоящая авария (повторно поднимается Event::AlertActive)
+ *          остальные причины - настоящая авария (повторно поднимается ::AlertActive)
  */
 void proccessor_hardwarefail_on_enter_for_GDT (void);
 
 /** 
- * @brief Выход из состояния State::HardwareFail для разрядника
+ * @brief Выход из состояния ::HardwareFail для разрядника
  * @note функция ничего не делает; управление сразу возвращается вызвавшей функции
  */
 void proccessor_hardwarefail_on_exit_for_GDT (void);
 
 /** 
- * @brief Рутина состояния State::HardwareFail для разрядника
- * @details После MAX_TESTS_FOR_ONE_GDT пусков записывает среднее напряжение и результат; 
- *          иначе поднимает Event::DeviceCurrentWithinTheRange для следующего пуска
+ * @brief Рутина состояния ::HardwareFail для разрядника
+ * @details После ::MAX_TESTS_FOR_ONE_GDT пусков записывает среднее напряжение и результат; 
+ *          иначе поднимает ::DeviceCurrentWithinTheRange для следующего пуска
  */
 void proccessor_hardwarefail_proccess_for_GDT (void);
 
 /**
  * @brief 
- * @details Event::TestSequenceFinished ведёт в State::TestSequenceComplete
- *          Event::DeviceCurrentWithinTheRange и Event::TestResultRecorded - в State::Commutation.
+ * @details ::TestSequenceFinished ведёт в ::TestSequenceComplete
+ *          ::DeviceCurrentWithinTheRange и ::TestResultRecorded - в ::Commutation.
  * @param event текущее событие для разбора
  * @return State следующее состояние; текущее, если переход не нужен
  */

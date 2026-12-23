@@ -1,3 +1,8 @@
+/**
+ * @file tachyon_logo.c
+ * @brief Логотип экрана приветствия
+ */
+
 #include "tachyon_logo.h"
 
 /*

@@ -1,3 +1,7 @@
+/**
+ * @file utils.h
+ * @brief Заголовочный файл утилит
+ */
 #ifndef UTILS_H
 #define UTILS_H
 

@@ -1,3 +1,7 @@
+/**
+ * @file main.h
+ * @brief Функции модуля ядра
+ */
 #include "main.h"
 #include <stdbool.h>
 

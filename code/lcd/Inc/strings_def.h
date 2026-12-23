@@ -1,3 +1,7 @@
+/**
+ * @file strings_def.h
+ * @brief Определения кириллических строк в ASCII-кодах
+ */
 #ifndef STRINGS_DEF_H_
 #define STRINGS_DEF_H_ 
 

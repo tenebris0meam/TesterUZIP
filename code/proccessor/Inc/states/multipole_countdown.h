@@ -1,3 +1,8 @@
+/**
+ * @file multipole_countdown.h
+ * @brief Заголовочный файл функций состояния ::MultiPoleCountdown
+ */
+
 #ifndef MULTIPOLE_COUNTDOWN_H_
 #define MULTIPOLE_COUNTDOWN_H_
 
@@ -9,28 +14,28 @@
  */
 
 /** 
- * @brief Вход в состояние State::MultiPoleCountdown
- * @details Запустить неблокирующий отсчёт MULTI_POLE_TEST_COUNTDOWN_SECONDS с
+ * @brief Вход в состояние ::MultiPoleCountdown
+ * @details Запустить неблокирующий отсчёт ::MULTI_POLE_TEST_COUNTDOWN_SECONDS с
  */
 void proccessor_multipole_countdown_on_enter(void);
 
 /** 
- * @brief Выход из состояния State::MultiPoleCountdown
+ * @brief Выход из состояния ::MultiPoleCountdown
  * @details Приостановить обновление экрана на время генерации
  */
 void proccessor_multipole_countdown_on_exit(void);
 
 /** 
- * @brief Рутина состояния State::MultiPoleCountdown
- * @details По окончании отсчёта поднимает State::CountdownComplete и событие экрану
+ * @brief Рутина состояния ::MultiPoleCountdown
+ * @details По окончании отсчёта поднимает ::CountdownComplete и событие экрану
  */
 void proccessor_multipole_countdown_process(void);
 
 /**
- * @brief Разобрать очередное событие в состоянии State::MultiPoleCountdown
- * @details Event::CountdownComplete ведёт в State::Generation
- *          Event::AlertActive - в State::HardwareFail (повторный ALERT не считается подтверждением)
- *          Event::TestDeniedByUser и Event::ReturnToIdle размыкают коммутацию и ведут в State::Idle_Setting.
+ * @brief Разобрать очередное событие в состоянии ::MultiPoleCountdown
+ * @details ::CountdownComplete ведёт в ::Generation
+ *          ::AlertActive - в ::HardwareFail (повторный ALERT не считается подтверждением)
+ *          ::TestDeniedByUser и ::ReturnToIdle размыкают коммутацию и ведут в ::Idle_Setting.
  * @param event текущее событие для разбора
  * @return State следующее состояние; текущее, если переход не нужен
  */

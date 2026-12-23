@@ -1,3 +1,8 @@
+/**
+ * @file cursor.h
+ * @brief Заголовочный файл функций курсора
+ */
+ 
 #ifndef CURSOR_H_
 #define CURSOR_H_
 
@@ -81,14 +86,14 @@ uint8_t cursor_get_current_selected_index (void);
 
 /**
  * @brief Подсветить выбранный пункт короткого меню.
- * @details Годится там, где пунктов не больше CURSOR_VISIBLE_ROWS и каждый
+ * @details Годится там, где пунктов не больше ::CURSOR_VISIBLE_ROWS и каждый
  *          пункт стоит на своей строке. Для длинных списков с прокруткой
  *          использовать cursor_draw_highlight_row().
  */
 void cursor_draw_highlight (void);
 
 /**
- * @brief Подсветить строку экрана по её номеру, 0..CURSOR_VISIBLE_ROWS-1.
+ * @brief Подсветить строку экрана по её номеру, 0..::CURSOR_VISIBLE_ROWS-1.
  * @details Нужна для списков длиннее трёх пунктов: там номер выбранного
  *          элемента и номер строки на экране - разные вещи.
  * @param row номер строки, которую нужно подсветить (инвертировать)
@@ -97,7 +102,7 @@ void cursor_draw_highlight_row (uint8_t row);
 
 /**
  * @brief Номер первого видимого элемента списка при прокрутке.
- * @details Окно из CURSOR_VISIBLE_ROWS строк сдвигается так, чтобы выбранный
+ * @details Окно из ::CURSOR_VISIBLE_ROWS строк сдвигается так, чтобы выбранный
  *          элемент всегда оставался виден.
  * @return uint8_t номер опции, которая видна первой в списке прокрутки
  */

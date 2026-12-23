@@ -1,3 +1,7 @@
+/**
+ * @file flash.h
+ * @brief Заголовочный файл функций управления FLASH-памятью
+ */
 #ifndef FLASH_H_
 #define FLASH_H_
 
@@ -34,16 +38,16 @@ typedef enum {
 /**
  * @brief Снять защиту записи Flash ключами KEY1/KEY2.
  * @return FlashStatus статус выполнения операции
- * @retval FlashStatus::Flash_OK блокировка FLASH снята (в том числе если FLASH уже был разблокирован)
- * @retval FlashStatus::Flash_ErrorLocked блокировка FLASH не снята
+ * @retval ::Flash_OK блокировка FLASH снята (в том числе если FLASH уже был разблокирован)
+ * @retval ::Flash_ErrorLocked блокировка FLASH не снята
  */
 FlashStatus flash_unlock (void);
 
 /**
  * @brief Вернуть защиту записи Flash.
  * @return FlashStatus статус выполнения операции
- * @retval FlashStatus::Flash_OK блокировка FLASH включена (в том числе если FLASH уже был заблокирован)
- * @retval FlashStatus::Flash_ErrorLocked блокировка FLASH не включена
+ * @retval ::Flash_OK блокировка FLASH включена (в том числе если FLASH уже был заблокирован)
+ * @retval ::Flash_ErrorLocked блокировка FLASH не включена
  */
 FlashStatus flash_lock (void);
 
@@ -51,8 +55,8 @@ FlashStatus flash_lock (void);
  * @brief Ждать сброса флага BSY
  * @param timeout предельное время, мкс
  * @return FlashStatus статус выполнения операции
- * @retval FlashStatus::Flash_OK флаг @c BSY был снят до истечения таймаута
- * @retval FlashStatus::Flash_Timeout флаг @c BSY не был снят
+ * @retval ::Flash_OK флаг BSY был снят до истечения таймаута
+ * @retval ::Flash_Timeout флаг BSY не был снят
  */
 FlashStatus flash_wait_operation_ends (uint32_t timeout);
 
@@ -61,8 +65,8 @@ FlashStatus flash_wait_operation_ends (uint32_t timeout);
  * @param page_id номер страницы
  * @param timeout предельное время ожидания, мкс
  * @return FlashStatus статус выполнения операции
- * @retval FlashStatus::Flash_OK страница была успешно стёрта
- * @retval FlashStatus::Flash_Timeout страница не была стёрта за @c timeout мкс
+ * @retval ::Flash_OK страница была успешно стёрта
+ * @retval ::Flash_Timeout страница не была стёрта за `timeout` мкс
  */
 FlashStatus flash_erase_page (uint8_t page_id, uint32_t timeout);
 
@@ -72,8 +76,8 @@ FlashStatus flash_erase_page (uint8_t page_id, uint32_t timeout);
  * @param data значение для записи во FLASH
  * @param timeout предельное время ожидания, мкс
  * @return FlashStatus статус выполнения операции
- * @retval FlashStatus::Flash_OK полуслово успешно записано
- * @retval FlashStatus::Flash_Timeout полуслово не было записано за @c timeout мкс
+ * @retval ::Flash_OK полуслово успешно записано
+ * @retval ::Flash_Timeout полуслово не было записано за `timeout` мкс
  * @note Адрес должен быть чётным, а ячейка для записи - стёртой
  */
 FlashStatus flash_write16 (void *address, uint16_t data, uint32_t timeout);
@@ -82,18 +86,18 @@ FlashStatus flash_write16 (void *address, uint16_t data, uint32_t timeout);
  * @brief Записать буфер полусловами.
  * @param address начальный адрес для записи
  * @param data источник данных для записи
- * @param length длина массива @c data , байт
+ * @param length длина массива `data`, байт
  * @param timeout предельное время ожидания на полуслово, мкс
  * @return FlashStatus статус выполнения операции
- * @retval FlashStatus::Flash_OK переданный массив записан по указанному адресу
- * @retval FlashStatus::Flash_Timeout время ожидания записи полуслова истекло
+ * @retval ::Flash_OK переданный массив записан по указанному адресу
+ * @retval ::Flash_Timeout время ожидания записи полуслова истекло
  * @note Адрес и длина массива должны быть чётными
  */
 FlashStatus flash_write_buffer (void *address, void *data, uint32_t length, uint32_t timeout);
 
 /**
  * @brief Прочитать буфер из FLASH полусловами.
- * @param[in] address начальный адрес для чтения
+ * @param address начальный адрес для чтения
  * @param[out] data приёмник
  * @param length длина запрашиваемых данных, байт
  * @note Адрес и длина массива должны быть чётными

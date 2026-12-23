@@ -1,3 +1,7 @@
+/**
+ * @file gpio.c
+ * @brief Функции управления пинами
+ */
 #include "gpio.h"
 #include "main.h"
 #include "stm32f1xx.h"

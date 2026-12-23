@@ -1,3 +1,8 @@
+/**
+ * @file screen_modes.h
+ * @brief Заголовочный файл функций экрана ::ScreenModes
+ */
+ 
 #ifndef SCREEN_MODES_H_
 #define SCREEN_MODES_H_
 
@@ -12,14 +17,14 @@
 /** @brief Установить курсор на текущий режим. */
 void screen_modes_on_enter (void);
 
-/** @brief Рисует экран «Выбор режима»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenModes; вызывается для каждой полосы кадра. */
 void screen_modes_render (void);
 
-/** @brief Вызывается при уходе с экрана «Выбор режима». */
+/** @brief Вызывается при уходе с экрана ::ScreenModes. */
 void screen_modes_on_exit (void);
 
 /**
- * @brief Разбирает событие ввода на экране «Выбор режима». 
+ * @brief Разбирает событие ввода на экране ::ScreenModes. 
  * @details Prev/Next двигают курсор
  *          Enter применяет режим (для вольтметра и омметра сразу запускает измерение)
  *          Cancel возвращает в главный экран.

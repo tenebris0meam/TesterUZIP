@@ -102,16 +102,16 @@
 
 | Структура | Где определена | Назначение |
 |---|---|---|
-| `TestConfig_TypeDef` | `model.c` (глобальная `test_config`) | Выбранный прибор, группа, режим (`CheckDevice` и др.). |
+| `TestConfig_TypeDef` | `model.c` (глобальная `::test_config`) | Выбранный прибор, группа, режим (`CheckDevice` и др.). |
 | `TestConfig_TypeDef test_config_dirty` | `model.c` | Буфер для неподтверждённых оператором изменений конфигурации. |
-| `TestRuntime_TypeDef` | `model.c` (глобальная `test_runtime`) | Текущее состояние выполнения: `current_device`, `current_type`, `current_sequence`, `passed_cnt`, `failed_cnt`, `done_mask`. |
-| `TestResult_TypeDef *test_results` | `model.c` | Динамический массив результатов проверок (выделяется через `model_alloc_test_results`). |
+| `TestRuntime_TypeDef` | `model.c` (глобальная `::test_runtime`) | Текущее состояние выполнения: `TestRuntime_TypeDef::current_device`, `TestRuntime_TypeDef::current_type`, `TestRuntime_TypeDef::current_sequence`, `TestRuntime_TypeDef::passed_cnt`, `TestRuntime_TypeDef::failed_cnt`, `TestRuntime_TypeDef::done_mask`. |
+| `TestResult_TypeDef *test_results` | `model.c` | Динамический массив результатов проверок (выделяется через `model_alloc_test_results()`). |
 
 ### Параметры из конфигурации
 
 | Структура | Назначение |
 |---|---|
-| `Params_Device_TypeDef` | Описание прибора: количество последовательностей каждого типа (`num_seqs_type0/1/2` — TVS, VAR, GDT). |
+| `Params_Device_TypeDef` | Описание прибора: количество последовательностей каждого типа (TVS, VAR, GDT). |
 | `Params_TestSequence_TypeDef` | Описание последовательности: `seq_idx` для доступа к параметрам. |
 | `Params_TestParam_TypeDef` | Параметры конкретной проверки (напряжение, ток и т.д.). |
 
@@ -119,16 +119,16 @@
 
 | Структура | Назначение |
 |---|---|
-| `FiniteStateMachine` | Четыре указателя на обработчики: `on_enter`, `on_exit`, `proccess`, `handle_event`. |
-| `State` (enum) | `Idle_Setting`, `Commutation`, `Generation`, `TestPassed`, `TestFailed`, `TestSequenceComplete`, `HardwareFail`, `MultiPoleWaitAlert`, `MultiPoleCountdown`, `State_Count`. |
-| `Event` (enum) | `AlertActive`, `CountdownComplete`, `TestDeniedByUser`, `ReturnToIdle` и др. |
+| `FiniteStateMachine` | Четыре указателя на обработчики: `FiniteStateMachine::on_enter`, `FiniteStateMachine::on_exit`, `FiniteStateMachine::proccess`, `FiniteStateMachine::handle_event`. |
+| `State` (enum) | `::Idle_Setting`, `::Commutation`, `::Generation`, `::TestPassed`, `::TestFailed`, `::TestSequenceComplete`, `::HardwareFail`, `::MultiPoleWaitAlert`, `::MultiPoleCountdown`, `::State_Count`. |
+| `Event` (enum) | `::AlertActive`, `::CountdownComplete`, `::TestDeniedByUser`, `::ReturnToIdle` и др. |
 
 ### Переменные, общие для прерываний и главного цикла
 
 | Переменная | Тип | Назначение |
 |---|---|---|
 | `current_event` | `volatile Event` | Событие, которое главный цикл забирает через `proccessor_take_event()`. |
-| `have_new_data` | флаг (в `spi2ctrl`) | Устанавливается в `TIM3_IRQHandler`, сигнализирует о новых данных INA239. |
+| `have_new_data` | флаг (в `spi2ctrl`) | Устанавливается в `TIM3_IRQHandler()`, сигнализирует о новых данных INA239. |
 | `typefail` | `volatile TypeFail` | Тип аппаратной ошибки. |
 
 ## Разделение кода по слоям
@@ -156,7 +156,7 @@
 
 | Обработчик | Источник | Что делает |
 |---|---|---|
-| `TIM1_BRK_IRQHandler` | Аппаратная авария (ALERT INA239) | Запрещает собственное прерывание, принудительно размыкает коммутацию (`commutator_forcedeny_commutation`), вызывает `proccessor_force_raise_event(AlertActive)`. |
+| `TIM1_BRK_IRQHandler` | Аппаратная авария (ALERT INA239) | Запрещает собственное прерывание, принудительно размыкает коммутацию (`commutator_forcedeny_commutation`), вызывает `proccessor_force_raise_event()` с аргументом ::AlertActive. |
 | `TIM3_IRQHandler` | Переполнение TIM3 (каждые 100 мкс) | Сбрасывает флаг, проверяет занятость SPI. Если шина свободна — инициирует SPI DMA для чтения INA239, устанавливает флаг `have_new_data`. |
 | `DMA1_Channel4_IRQHandler` | Завершение приёма SPI (RX) | Сбрасывает флаг, вызывает `spi2ctrl.complete()`. |
 | `DMA1_Channel5_IRQHandler` | Завершение передачи SPI (TX) | Аналогично. |
@@ -164,7 +164,7 @@
 
 ### Как главный цикл получает данные
 
-**События.** `proccessor_force_raise_event()` и `proccessor_raise_event()` записывают событие в `volatile Event current_event`. Главный цикл вызывает `proccessor_take_event()`, который атомарно забирает событие и сбрасывает `current_event` в `Event_Count`. Это классическая модель «прерывание выставляет флаг — главный цикл обрабатывает».
+**События.** `proccessor_force_raise_event()` и `proccessor_raise_event()` записывают событие в ::current_event. Главный цикл вызывает `proccessor_take_event()`, который атомарно забирает событие и сбрасывает ::current_event в `Event_Count`. Это классическая модель «прерывание выставляет флаг — главный цикл обрабатывает».
 
 **Данные INA239.** `TIM3_IRQHandler` инициирует DMA-транзакцию, результат которой складывается в буфер `answer_vbus_and_current`. Флаг `have_new_data` сигнализирует, что буфер обновлён. Модули `calc` и `model` читают этот буфер в основном цикле (через `spi2ctrl`), а не в прерывании. Это снижает время нахождения в прерывании и упрощает отладку.
 
@@ -191,6 +191,6 @@ sequenceDiagram
 
 ## Что дальше
 
-- \ref modules "Модули" — детали реализации `model`, `calc`, `ina239`, `lcd` и других.
+- \ref modules "Модули" — детали реализации model, calc, ina239, lcd и других.
 - \ref algorithms "Процесс измерения" — методика и критерии годности.
 - \ref platform "Аппаратная платформа" — из чего состоит прибор.

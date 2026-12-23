@@ -1,3 +1,8 @@
+/**
+ * @file screen_multipole_wait.c
+ * @brief Функции экрана ::ScreenMultiPoleWait
+ */
+ 
 #include "screens/screen_multipole_wait.h"
 #include "framebuffer.h"
 #include "fonts.h"

@@ -1,3 +1,8 @@
+/**
+ * @file screen_hello.c
+ * @brief Функции экрана ::ScreenHello
+ */
+ 
 #include "screens/screen_hello.h"
 #include "screens.h"
 #include "tachyon_logo.h"

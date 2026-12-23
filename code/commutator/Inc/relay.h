@@ -1,3 +1,7 @@
+/**
+ * @file relay.h
+ * @brief Заголовочный файл функций управления реле
+ */
 #ifndef RELAY_H_
 #define RELAY_H_
 
@@ -32,7 +36,7 @@ bool relay_get_state (const Relay_TypeDef relay);
 
 /**
  * @brief Переключить реле и выждать время срабатывания.
- * @warning Содержит delay_ms(RELAY_SETTLE_TIME_MS). Из обработчика прерывания
+ * @warning Содержит delay_ms() на ::RELAY_SETTLE_TIME_MS мс. Из обработчика прерывания
  *          вызывать нельзя - для аварийного пути есть relay_force_off().
  * @param relay состояние какого реле нужно изменить
  * @param new_state состояние в которое нужно приветси указанное реле

@@ -1,3 +1,8 @@
+/**
+ * @file screen_main.c
+ * @brief Функции экрана ::ScreenMain
+ */
+ 
 #include "screens/screen_main.h"
 #include "cursor.h"
 #include "params.h"

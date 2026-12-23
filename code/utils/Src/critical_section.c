@@ -1,3 +1,7 @@
+/**
+ * @file critical_section.c
+ * @brief Критическая секция
+ */
 #include "critical_section.h"
 
 /**

@@ -1,3 +1,8 @@
+/**
+ * @file generation.c
+ * @brief Функции состояния ::Generation
+ */
+ 
 #include "states/generation.h"
 #include "calc.h"
 #include "ina239.h"
@@ -224,9 +229,9 @@ static inline int32_t get_average_from_buf (int32_t *buf, uint32_t num_el_buf) {
 
 /** 
  * @brief Получить стандартное отклонение значений буфера
- * @param buf 
- * @param num_el_buf
- * @param mean_val
+ * @param buf буфер для расчёта стандартного отклонения
+ * @param num_el_buf количество элементов в буфере
+ * @param mean_val арифметическое среднее значение по буферу
  * @return int32_t Стандартное отклонение значений буфера
  */
 static inline int32_t get_standard_deviation_from_buf (int32_t *buf, uint32_t num_el_buf, int32_t mean_val) {

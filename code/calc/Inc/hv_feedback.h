@@ -44,13 +44,13 @@
 /** @brief Значение нижнего плеча резистивного делителя в Омах, с учётом импеданса пина VBUS */
 #define HV_FEEDBACK_R2_Ohm (76212L) // 82.5k || 1M
 
-/** @brief Коэффициент резистивного делителя напряжения K = 1 + R1/R2 */
-#define HV_FEEDBACK_DIVIDER (7.80995f) // K = 1 + R1/R2
+/** @brief Коэффициент резистивного делителя напряжения \f$K = 1 + \frac{R_1}{R_2}\f$ */
+#define HV_FEEDBACK_DIVIDER (7.80995f)
 
 /** @brief Максимальное напряжение теста, допускаемое схемой конфигурации, В. */
 #define HV_FEEDBACK_MAX_TEST_V (550UL)
 
-/** @brief Предел шины INA239, мкВ. Соответствует BOVL_RAW из ina239.h. */
+/** @brief Предел шины INA239, мкВ. Соответствует ::BOVL_RAW из ina239.h. */
 #define HV_FEEDBACK_BUS_LIMIT_uV (82500000UL)
 
 /**
@@ -106,7 +106,7 @@ _Static_assert((HV_FEEDBACK_MAX_TEST_V * 1000000UL) / HV_FEEDBACK_DIVIDER
 
 /** 
  * @brief Получить ток устройства по падению напряжения на шунте
- * @details Формула I[нА] = U[мкВ] / R[кОм] = U[мкВ] * 1000 / R[Ом]
+ * @details Формула \f$\text{I[нА]} = \frac{\text{U[мкВ]}}{\text{R[кОм]}} = \frac{1000\text{U[мкВ]}}{\text{R[Ом]}}\f$
  * @param measured_uV Падение напряжения на шунте, мкВ
  * @return uint32_t Ток устройства, в наноамперах
  */
@@ -116,7 +116,7 @@ static inline int32_t hv_shunt_uV_to_nA (int32_t measured_uV) {
 
 /**
  * @brief Получить падение напряжения по току устройства
- * @details Формула U[мкВ] = I[нА] * R[кОм] = I[нА] * R[Ом] / 1000
+ * @details Формула \f$\text{U[мкВ]} = \text{I[нА]} \cdot \text{R[кОм]} = \frac{\text{I[нА]} \cdot \text{R[Ом]}}{1000}\f$
  * @param current_nA Ток устройства, нА
  * @return uint32_t Падение напряжения на шунте, мкВ
  */

@@ -1,3 +1,7 @@
+/**
+ * @file calc.h
+ * @brief Модуль вычислений
+ */
 #ifndef CALC_H
 #define CALC_H
 
@@ -115,7 +119,7 @@ bool calc_integrator_Init (void);
  */
 void calc_integrator_set_target_voltage (uint32_t target_voltage_after_div_uV);
 
-/** @brief Запомнить текущее значение DWT->CYCCNT как момент предыдущего шага интегратора. */
+/** @brief Запомнить текущее значение `DWT->CYCCNT` как момент предыдущего шага интегратора. */
 void calc_integrator_set_start_time (void);
 
 /**

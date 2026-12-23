@@ -1,3 +1,7 @@
+/**
+ * @file flash.c
+ * @brief Функции управления FLASH-памятью
+ */
 #include "flash.h"
 #include "delay.h"
 #include "stm32f103xb.h"

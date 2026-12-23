@@ -1,3 +1,8 @@
+/**
+ * @file screen_testrunning.h
+ * @brief Заголовочный файл функций экрана ::ScreenTestRunning
+ */
+ 
 #ifndef SCREEN_TESTRUNNING_H_
 #define SCREEN_TESTRUNNING_H_
 
@@ -9,17 +14,17 @@
  * @{
  */
 
-/** @brief Вызывается при переходе на экран «Тест идёт». */
+/** @brief Вызывается при переходе на экран ::ScreenTestRunning. */
 void screen_testrunning_on_enter (void);
 
-/** @brief Вызывается при уходе с экрана «Тест идёт». */
+/** @brief Вызывается при уходе с экрана ::ScreenTestRunning. */
 void screen_testrunning_on_exit (void);
 
-/** @brief Рисует экран «Тест идёт»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenTestRunning; вызывается для каждой полосы кадра. */
 void screen_testrunning_render (void);
 
 /**
- * @brief Разбирает событие ввода на экране «Тест идёт». 
+ * @brief Разбирает событие ввода на экране ::ScreenTestRunning. 
  * @details Аппаратная ошибка открывает экран ошибки; 
  *          системное событие - ожидание щупов;
  *          завершение прогона - итоги;

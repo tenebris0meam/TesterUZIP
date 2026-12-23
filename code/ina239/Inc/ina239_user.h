@@ -1,3 +1,8 @@
+/**
+ * @file ina239_user.h
+ * @brief Модуль INA239
+ */
+
 #ifndef INA239_USER_H
 #define INA239_USER_H
 
@@ -33,8 +38,8 @@ bool INA239_MainInit (void);
  * @brief Прочитать режим АЦП.
  * @param[out] res прочитанный режим
  * @return INA239_Status_t статус чтения режима 
- * @retval INA239_Status_t::INA239_OK если режим успешно прочитан
- * @retval INA239_Status_t::INA239_ERROR_SPI если возникла ошибка шины SPI
+ * @retval ::INA239_OK если режим успешно прочитан
+ * @retval ::INA239_ERROR_SPI если возникла ошибка шины SPI
  */
 INA239_Status_t INA239_GetMode (INA239_Mode_t* res);
 
@@ -42,8 +47,8 @@ INA239_Status_t INA239_GetMode (INA239_Mode_t* res);
  * @brief Установить режим АЦП, остальные поля ADC_CONFIG сохраняются.
  * @param new_mode новый режим
  * @return INA239_Status_t статус записи режима 
- * @retval INA239_Status_t::INA239_OK если режим успешно установлен
- * @retval INA239_Status_t::INA239_ERROR_SPI если возникла ошибка шины SPI
+ * @retval ::INA239_OK если режим успешно установлен
+ * @retval ::INA239_ERROR_SPI если возникла ошибка шины SPI
  */
 INA239_Status_t INA239_SetMode (INA239_Mode_t new_mode);
 

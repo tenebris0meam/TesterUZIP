@@ -1,3 +1,8 @@
+/**
+ * @file screen_checkdevice_devices.h
+ * @brief Заголовочный файл функций экрана ::ScreenCheckdeviceDevices
+ */
+
 #ifndef SCREEN_CHECKDEVICE_DEVICES_H_
 #define SCREEN_CHECKDEVICE_DEVICES_H_
 
@@ -12,14 +17,14 @@
 /** @brief Установить курсор на выбранный прибор группы. */
 void screen_checkdevice_devices_on_enter (void);
 
-/** @brief Вызывается при уходе с экрана «Выбор устройства». */
+/** @brief Вызывается при уходе с экрана ::ScreenCheckdeviceDevices. */
 void screen_checkdevice_devices_on_exit (void);
 
-/** @brief Рисует экран «Выбор устройства»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenCheckdeviceDevices; вызывается для каждой полосы кадра. */
 void screen_checkdevice_devices_render (void);
 
 /**
- * @brief Разбирает событие ввода на экране «Выбор устройства». 
+ * @brief Разбирает событие ввода на экране ::ScreenCheckdeviceDevices. 
  * @details Prev/Next двигают курсор. 
  *          Enter применяет выбор через model_select_device() и открывает главный экран
  *          Cancel возвращает к выбору группы.

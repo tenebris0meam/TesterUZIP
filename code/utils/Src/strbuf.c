@@ -1,3 +1,8 @@
+/**
+ * @file strbuf.c
+ * @brief Функции построителя строк
+ */
+ 
 #include "strbuf.h"
 
 /**

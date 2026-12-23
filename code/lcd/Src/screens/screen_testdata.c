@@ -1,3 +1,8 @@
+/**
+ * @file screen_testdata.c
+ * @brief Функции экрана ::ScreenTestData
+ */
+ 
 #include "screens/screen_testdata.h"
 #include "calc.h"
 #include "fonts.h"

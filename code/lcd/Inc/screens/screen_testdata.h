@@ -1,3 +1,8 @@
+/**
+ * @file screen_testdata.h
+ * @brief Заголовочный файл функций экрана ::ScreenTestData
+ */
+ 
 #ifndef SCREEN_TESTDATA_H_
 #define SCREEN_TESTDATA_H_
 
@@ -9,17 +14,17 @@
  * @{
  */
 
-/** @brief Вызывается при переходе на экран «Данные проверки». */
+/** @brief Вызывается при переходе на экран ::ScreenTestData. */
 void screen_testdata_on_enter (void);
 
-/** @brief Вызывается при уходе с экрана «Данные проверки». */
+/** @brief Вызывается при уходе с экрана ::ScreenTestData. */
 void screen_testdata_on_exit (void);
 
-/** @brief Рисует экран «Данные проверки»; вызывается для каждой полосы кадра. */
+/** @brief Рисует экран ::ScreenTestData; вызывается для каждой полосы кадра. */
 void screen_testdata_render (void);
 
 /**
- * @brief Разбирает событие ввода на экране «Данные проверки». 
+ * @brief Разбирает событие ввода на экране ::ScreenTestData. 
  * @details Cancel возвращает к итогам.
  * @param event текущее событие для разбора
  * @return ScreenID следующий экран; текущий, если переход не нужен

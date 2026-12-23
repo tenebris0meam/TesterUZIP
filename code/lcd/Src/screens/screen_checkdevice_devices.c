@@ -1,3 +1,8 @@
+/**
+ * @file screen_checkdevice_devices.c
+ * @brief Функции экрана ::ScreenCheckdeviceDevices
+ */
+
 #include "screens/screen_checkdevice_devices.h"
 #include "cursor.h"
 #include "params.h"

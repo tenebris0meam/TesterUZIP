@@ -1,3 +1,7 @@
+/**
+ * @file delay.h
+ * @brief Заголовочный файл функций управления задержками
+ */
 #ifndef DELAY_H_
 #define DELAY_H_
 
@@ -6,7 +10,7 @@
 
 /**
  * @defgroup CORE_DELAY Задержки и таймауты
- * @brief Неблокирующий отсчёт времени по DWT->CYCCNT и блокирующие задержки.
+ * @brief Неблокирующий отсчёт времени по `DWT->CYCCNT` и блокирующие задержки.
  * @ingroup CORE
  */
  
@@ -22,16 +26,16 @@ typedef enum {
 } DelayTimeType;
 
 /**
- * @brief Включить счётчик тактов DWT->CYCCNT, рассчитать коэффициенты пересчёта и освободить все задачи.
+ * @brief Включить счётчик тактов `DWT->CYCCNT`, рассчитать коэффициенты пересчёта и освободить все задачи.
  * @param SystemCoreClock_Hz частота ядра, Гц
  */
 void delay_init (uint32_t SystemCoreClock_Hz);
 
 /**
  * @brief Зарегистрировать задачу отсчёта времени.
- * @param task_id [out] номер задачи
+ * @param[out] task_id  номер задачи
  * @param delay длительность
- * @param type_delay единицы: мс или мкс
+ * @param type_delay единицы: мс или мкс @ref DelayTimeType
  * @retval false если длительность не помещается в 32 бита тактов или нет свободной задачи
  * @retval true если регистрация успешна
  * @note Всего единовременно может быть активно 32 задачи отсчёта времени
@@ -55,7 +59,7 @@ void delay_unregister_task (uint8_t task_id);
  * @param task_id номер задачи
  * @retval true, пока время не вышло
  * @retval false, если время вышло
- * @note Если функция вернула false, то задача помечается, как expired
+ * @note Если функция вернула false, то задача помечается, как просроченный
  *       и становится недоступна для обновления
  */
 bool delay_is_not_yet_expired (uint8_t task_id);

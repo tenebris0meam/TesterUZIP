@@ -1,3 +1,8 @@
+/**
+ * @file LCDFont7x14.c
+ * @brief Шрифт JetBrains Mono 7x13
+ */
+
 #include "LCDFont7x14.h"
 
 /*

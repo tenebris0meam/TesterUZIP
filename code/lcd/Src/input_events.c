@@ -1,3 +1,8 @@
+/**
+ * @file input_events.c
+ * @brief Функции событий ввода
+ */
+
 #include "input_events.h"
 #include "delay.h"
 #include "display.h"

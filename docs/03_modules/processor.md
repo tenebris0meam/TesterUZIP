@@ -1,2 +1,2 @@
-\page proccessor Процессор
+\page proc_module Процессор
 

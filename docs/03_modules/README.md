@@ -9,7 +9,7 @@
 7. \subpage ina239_module  
 8. \subpage keyboard  
 9. \subpage lcd  
-10. \subpage proccessor  
+10. \subpage proc_module 
 11. \subpage utils  
 
 ## Измерения и обратная связь

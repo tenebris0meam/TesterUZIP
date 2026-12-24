@@ -1,1 +1,62 @@
-﻿
+﻿flowchart TB
+    subgraph app["Прикладная логика"]
+        direction TB
+        processor["proccessor<br/>FSM / model / resolver"]
+    end
+
+    subgraph functional["Функциональные модули"]
+        direction TB
+        calc["calc"]
+        commutator["commutator"]
+        lcd["lcd"]
+        keyboard["keyboard"]
+        buzzer["buzzer"]
+        configurator["configurator"]
+    end
+
+    subgraph drivers["Драйверы и аппаратные интерфейсы"]
+        direction TB
+        ina["INA239"]
+        spi["SPI2"]
+        dma["DMA"]
+        timers["TIM"]
+        gpio["GPIO"]
+        relay["relay / mux"]
+    end
+
+    subgraph hw["Аппаратная платформа"]
+        direction TB
+        mcu["STM32F103"]
+        components["INA239 / LCD /<br/>реле / мультиплексоры"]
+    end
+
+    processor --> calc
+    processor --> commutator
+    processor --> lcd
+    processor --> buzzer
+    processor --> ina
+    processor --> timers
+
+    calc --> ina
+    calc -->|"события"| processor
+    calc --> timers
+
+    commutator --> relay
+    lcd --> spi
+    lcd --> gpio
+    keyboard --> gpio
+    keyboard --> timers
+    buzzer --> gpio
+
+    ina --> spi
+    spi --> dma
+
+    timers --> mcu
+    gpio --> mcu
+    dma --> mcu
+    spi --> mcu
+    relay --> components
+    ina --> components
+    lcd --> components
+
+    classDef default fill:#fff,stroke:#555,color:#222

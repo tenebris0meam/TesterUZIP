@@ -19,14 +19,14 @@
 От нажатия кнопки RESET до первого вызова `FiniteStateMachine::proccess()` проходят четыре этапа. Три из них — «аппаратно-ассемблерные», один C-код в `main.c`.
 
 ```mermaid
-flowchart TB
+flowchart LR
     RESET["Сброс / подача питания"] --> VTOR["Вектор сброса →<br/>Reset_Handler<br/>(startup_stm32f103xb.s)"]
     VTOR --> SYSINIT["SystemInit()<br/>(system_stm32f1xx.c)"]
     SYSINIT --> LIBC["__libc_init_array()<br/>(инициализация C-рантайма)"]
     LIBC --> MAIN["main()"]
 
     subgraph MAIN_STEPS["main()"]
-        direction TB
+        direction LR
         JTAG["disable_JTAG()"]
         CLK["SystemClock_Config()"]
         HW["Hardware_Init()"]

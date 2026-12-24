@@ -316,76 +316,7 @@
 
 Следующая диаграмма показывает основные направления взаимодействия между логическими группами модулей.
 
-\dot
-digraph ModuleDependencies {
-    rankdir=TB;
-    node [shape=box, style="rounded"];
-
-    subgraph cluster_app {
-        label="Прикладная логика";
-        style=rounded;
-        processor [label="proccessor\nFSM / model / resolver"];
-    }
-
-    subgraph cluster_functional {
-        label="Функциональные модули";
-        style=rounded;
-        calc [label="calc"];
-        commutator [label="commutator"];
-        lcd [label="lcd"];
-        keyboard [label="keyboard"];
-        buzzer [label="buzzer"];
-        configurator [label="configurator"];
-    }
-
-    subgraph cluster_drivers {
-        label="Драйверы и аппаратные интерфейсы";
-        style=rounded;
-        ina [label="INA239"];
-        spi [label="SPI2"];
-        dma [label="DMA"];
-        timers [label="TIM"];
-        gpio [label="GPIO"];
-        relay [label="relay / mux"];
-    }
-
-    subgraph cluster_hw {
-        label="Аппаратная платформа";
-        style=rounded;
-        mcu [label="STM32F103"];
-        components [label="INA239 / LCD /\nреле / мультиплексоры"];
-    }
-
-    processor -> calc;
-    processor -> commutator;
-    processor -> lcd;
-    processor -> buzzer;
-    processor -> ina;
-    processor -> timers;
-
-    calc -> ina;
-    calc -> processor [label="события"];
-    calc -> timers;
-
-    commutator -> relay;
-    lcd -> spi;
-    lcd -> gpio;
-    keyboard -> gpio;
-    keyboard -> timers;
-    buzzer -> gpio;
-
-    ina -> spi;
-    spi -> dma;
-
-    timers -> mcu;
-    gpio -> mcu;
-    dma -> mcu;
-    spi -> mcu;
-    relay -> components;
-    ina -> components;
-    lcd -> components;
-}
-\enddot
+\mermaidfile module_dependencies.mmd
 
 Диаграмма схематична: она отражает основные функциональные связи, а не полный граф всех `#include` и вызовов функций.
 
